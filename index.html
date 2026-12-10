@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split-Klima Montagetrainer</title>
+<meta name="claude:search" content="Interaktiver Montage- und Inbetriebnahmetrainer für eine Mono-Split-Klimaanlage, auf Deutsch, Russisch oder beidem. Startseite zeigt die ganze Anlage mit Soll-Zustand; man tippt Leitungen, Kondensatpumpe oder Elektrik an und montiert dort, ohne feste Reihenfolge. Danach Inbetriebnahme mit Monteurhilfe, Stickstoff-Druckprobe, Vakuumpumpe und zufälligen Lecks oder Feuchtigkeit. Eingestreute Wissensfragen mit Lernkartei, Merkheft und Lernstand. Lernspiel bzw. Schulungssimulator für Klimamonteure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@500;600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   everyday training tool for a trainee fitter; short, plain German or Russian
+   IDEA    the installation diagram page of a split-AC manual, made live
+   PICTURE section room / wall / outside: indoor unit, condensate pump, outdoor unit, distribution board, refrigerant circuit that runs when all is right
+   COLOUR  white ground, ink #14212b, copper, hot red, cold blue, status green; dark = same idea at night
+   TYPE    Fira Sans Condensed 700 + Fira Sans (both with Cyrillic)
+   LAYOUT  overview first (target state faded, done parts solid, tap areas), then one area at a time; laptop: scene left, dock right; phone: dock fixed at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1519);--ink:light-dark(#14212b,#e6ecef);--mut:light-dark(#56636e,#9fadb7);--line:light-dark(#d6dce0,#2b363e);--card:light-dark(#f4f6f7,#172128);--in:light-dark(#f3efe9,#192026);--sky1:light-dark(#cbe5f4,#0f2130);--sky2:light-dark(#eef7fc,#172b3b);--gnd:light-dark(#a7bf8a,#2b3e26);--wall:light-dark(#d9d0c3,#39342e);--hatch:light-dark(#bcae9c,#4e473f);--hole:light-dark(#4f473f,#07090b);--halo:light-dark(#fff,#cfd7dc);--okt:light-dark(#0e7a3b,#45d184);--red:#e2412e;--grn:#169a4d;--blue:#1f6fe0;--amb:#e8a317;--cu:#c87533}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2{font-family:"Fira Sans Condensed","Fira Sans",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px)}
+.top h1{font-size:clamp(22px,3vw,32px);text-wrap:balance}
+.menu-b,.btn,.back{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-weight:600}
+.menu-b{display:inline-flex;align-items:center;gap:8px;flex:none}
+.menu-b svg{width:20px;height:20px}
+.hb{display:flex;gap:8px;flex:none}.help-b{background:var(--amb);border-color:var(--amb);color:#1b1300;gap:6px}.help-b b{font-size:20px;line-height:1}
+.help-b.nudge{animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amb) 75%,transparent);transform:scale(1)}50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--amb) 0%,transparent);transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.help-b.nudge{outline:3px solid var(--red);outline-offset:2px}}
+.gd summary{font:700 18px "Fira Sans Condensed","Fira Sans",sans-serif}.gd ol,.gd ul{padding-left:22px;margin:8px 0;display:grid;gap:8px;line-height:1.45}.gd li{white-space:normal}.gd p{margin:8px 0;line-height:1.45}.gd .l2{font-size:.92em}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg:empty{display:none}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;font-weight:600;white-space:pre-line;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar{position:sticky;top:0;z-index:8;background:var(--bg);border-block:1px solid var(--line);padding:8px max(4vw,16px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.lamp{width:20px;height:20px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 22%,transparent)}
+.lamp.ok{background:var(--grn);box-shadow:0 0 0 4px color-mix(in srgb,var(--grn) 25%,transparent);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--grn) 10%,transparent)}}
+#st{font-weight:600;font-size:16px;line-height:1.25;white-space:pre-line}
+#meta{color:var(--mut);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#msg{grid-column:1/-1;font-size:15px;line-height:1.35;white-space:pre-line}
+#msg:empty{display:none}
+.l2{display:block;font-size:.86em;font-weight:500;opacity:.72;margin-top:1px}
+.tip{display:block;margin-top:8px;color:var(--mut);font-size:15px}
+#msg.err{color:var(--red);font-weight:600}#msg.ok{color:var(--okt);font-weight:600}
+</style>
+<header class="top"><h1 data-t="title" data-one></h1><div class="hb"><button class="menu-b help-b" id="helpB" aria-label="Hilfe / Помощь"><b>?</b><span data-t="hilfe" data-one></span></button><button class="menu-b" id="menuB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-t="menu" data-one></span></button></div></header>
+<div class="bar" id="bar" role="status" aria-live="polite"><span class="lamp" id="lamp"></span><span id="st"></span><span id="meta"></span><div id="msg"></div></div>
+
+<style>
+.wrap{display:grid;gap:22px;padding:12px max(4vw,16px) 28px}
+.stage{display:flex;justify-content:center}
+.scene{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+@media(min-width:640px){.wrap{grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);align-items:start}.stage{position:sticky;top:66px}.scene{width:min(100%,calc((100svh - 84px)*var(--ar,.52)))}}
+body.v-ibn #sc{display:none}body:not(.v-ibn) #sc2{display:none}
+.gh{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.3;stroke-dasharray:8 7}
+.dimg{opacity:.18}
+.hubv .pt{pointer-events:none}
+.hz{fill:transparent}.hs{cursor:pointer}
+.bdg rect{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.bdg.ok rect{fill:var(--grn);stroke:var(--grn)}.bdg.ok text{fill:#fff}
+.hs:hover .bdg rect,.hs:focus .bdg rect{stroke:var(--blue);stroke-width:3}
+.hs.lock .bdg{opacity:.65}
+.t{font:600 15px "Fira Sans Condensed","Fira Sans",sans-serif;fill:var(--ink)}
+.tm{text-anchor:middle}.te{text-anchor:end}
+.u{fill:#1d2830}.s{font-size:13px}.b{font-weight:700}
+.zl{font-size:13px;font-weight:700;fill:var(--mut)}
+.ci{fill:none;stroke:#8f9ba3;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.run .ci.hot{stroke:var(--red)}.run .ci.liq{stroke:#f08c1e}.run .ci.cold{stroke:var(--blue)}.run .ci.suc{stroke:#6aa9ef}
+.fl,.fx{fill:none;stroke-linecap:round;display:none}
+.fl{stroke:#fff;stroke-width:2.2;stroke-dasharray:1 9}
+.fx{stroke-width:3.5;stroke-dasharray:3 7}
+.fx.cold{stroke:#2f86ff}.fx.suc{stroke:#8cc4ff}.fx.wat{stroke:#3d97f0;stroke-width:2.6;stroke-dasharray:2 8}
+.run .fl,.run .fx{display:inline;animation:flow .9s linear infinite}
+.run .fx.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-20}}
+#fan{transform-box:fill-box;transform-origin:center}
+.run #fan{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#air{display:none}.run #air{display:inline}
+#air path{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 8;opacity:.7;animation:flow 1.2s linear infinite}
+.cu,.cuh,.iso,.dr0,.dr,.w,.wh,.bad{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cu{stroke:var(--cu)}.cuh{stroke:#f6c29a;stroke-width:1.4;opacity:.85}
+.iso{stroke:#202427;stroke-width:15}
+.dr0{stroke:#8d9aa3}.dr{stroke:#eef3f5}
+.wh{stroke:var(--halo);stroke-width:7}.w{stroke-width:3.6}.gy{stroke:#f2cf1d;stroke-dasharray:7 7}
+.bad{stroke:var(--red);stroke-width:13;opacity:.45;animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.12}}
+.pt{cursor:pointer;outline:none}
+.hit{fill:transparent}
+.nut{fill:#c9a227;stroke:#8a6d12;stroke-width:1.5}.bore{fill:#3a3020}
+.drp{fill:#eef3f5;stroke:#7d8a93;stroke-width:2}
+.tb{fill:#e8ecef;stroke:#6b7780;stroke-width:1.5}.scr{fill:#b9c2c8;stroke:#56626b}.slot{stroke:#3d464d;stroke-width:1.8}
+.tl{font-size:16px;font-weight:700}
+.ring{fill:none;stroke:var(--blue);stroke-width:3;animation:pulse 1.1s ease-in-out infinite}
+.ring.first{stroke:var(--grn);stroke-width:4;animation:none}
+@keyframes pulse{50%{stroke-opacity:.2}}
+</style>
+<main class="wrap">
+<div class="stage">
+<svg id="sc" class="scene" style="aspect-ratio:520/1000;--ar:.52" viewBox="0 0 520 1000" role="img" aria-label="Schnittansicht: Innenraum, Außenwand, Außenbereich">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+    <linearGradient id="ug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e8eb"/></linearGradient>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" style="fill:var(--wall)"/><rect width="2.5" height="9" style="fill:var(--hatch)"/></pattern>
+    <path id="blade" d="M0 0C8-28 32-56 60-52C58-24 30-6 0 0Z" fill="#b9c3c9"/>
+  </defs>
+  <!-- zones and wall -->
+  <rect width="520" height="490" style="fill:var(--in)"/>
+  <rect y="530" width="520" height="425" fill="url(#sky)"/>
+  <rect y="955" width="520" height="45" style="fill:var(--gnd)"/>
+  <rect y="490" width="520" height="40" fill="url(#hatch)"/>
+  <rect x="382" y="490" width="90" height="40" style="fill:var(--hole)"/>
+  <rect x="66" y="490" width="48" height="40" style="fill:var(--hole)"/>
+  <rect x="186" y="499" width="120" height="22" rx="4" style="fill:var(--wall)"/>
+  <text x="246" y="515" class="t tm s" data-t="wall">Außenwand</text>
+  <text x="16" y="20" class="t zl" data-t="zIn">Innen</text>
+  <text x="16" y="549" class="t zl" data-t="zOut">Außen</text>
+  <!-- indoor unit -->
+  <rect x="30" y="30" width="460" height="110" rx="12" fill="url(#ug)" stroke="#9aa6ae" stroke-width="1.5"/>
+  <path d="M31 118H489V128a11 11 0 0 1-11 11H42a11 11 0 0 1-11-11Z" fill="#d9e0e4"/>
+  <path d="M60 129H360" stroke="#aab5bc" stroke-width="3" stroke-linecap="round"/>
+  <path d="M340 139V158" stroke="#8d9aa3" stroke-width="10"/><path d="M340 139V158" stroke="#eef3f5" stroke-width="7"/>
+  <g id="circI"></g>
+  <text x="48" y="54" class="t u b" data-t="iu">Innengerät</text>
+  <text x="230" y="94" class="t u s tm" data-t="evap">Verdampfer</text>
+  <text x="395" y="134" class="t u s te">3/8″</text>
+  <text x="435" y="134" class="t u s te">1/4″</text>
+  <circle id="led" cx="466" cy="128" r="5" fill="var(--red)"/>
+  <g id="air"><path d="M120 146q10 14 0 27q-10 14 0 27"/><path d="M155 146q10 14 0 27q-10 14 0 27"/><path d="M190 146q10 14 0 27q-10 14 0 27"/></g>
+  <!-- drain / sewage -->
+  <text x="16" y="214" class="t s b" data-t="abw">Abwasser</text>
+  <rect x="16" y="222" width="18" height="64" rx="3" fill="#9aa6ae" stroke="#6f7c85"/>
+  <rect x="33" y="238" width="11" height="14" fill="#9aa6ae" stroke="#6f7c85"/>
+  <!-- condensate pump -->
+  <rect x="215" y="205" width="150" height="95" rx="8" style="fill:var(--card)" stroke="#8b979f" stroke-width="1.5"/>
+  <text x="290" y="232" class="t s b tm" data-t="pump">Kondensatpumpe</text>
+  <circle id="pled" cx="354" cy="226" r="4" fill="var(--red)"/>
+  <!-- indoor terminal panel -->
+  <rect x="206" y="330" width="196" height="90" rx="8" style="fill:var(--card);stroke:var(--line)" stroke-width="1.5"/>
+  <text x="218" y="352" class="t s b" data-t="kli">Klemmen Innengerät</text>
+  <!-- distribution board -->
+  <rect x="15" y="375" width="155" height="95" rx="8" style="fill:var(--card);stroke:var(--line)" stroke-width="1.5"/>
+  <text x="25" y="398" class="t s b" data-t="uv">Unterverteilung</text>
+  <rect x="140" y="382" width="22" height="32" rx="4" fill="#fbfcfc" stroke="#8b979f"/>
+  <rect id="lever" x="145" y="398" width="12" height="12" rx="2" fill="var(--red)"/>
+  <!-- outside, all shifted down by 60 -->
+  <g transform="translate(0 60)">
+    <rect x="20" y="495" width="390" height="100" rx="8" style="fill:var(--card);stroke:var(--line)" stroke-width="1.5"/>
+    <path d="M168 505V585" style="stroke:var(--line)" stroke-width="1.5"/>
+    <text x="90" y="584" class="t s b tm" data-t="net">Netz 230 V</text>
+    <text x="295" y="584" class="t s b tm" data-t="zi">zum Innengerät</text>
+    <ellipse cx="210" cy="896" rx="205" ry="5" fill="rgba(0,0,0,.18)"/>
+    <rect x="48" y="878" width="44" height="17" fill="#66727b"/><rect x="330" y="878" width="44" height="17" fill="#66727b"/>
+    <rect x="20" y="615" width="380" height="265" rx="10" fill="url(#ug)" stroke="#9aa6ae" stroke-width="1.5"/>
+    <path d="M21 858H399V870a9 9 0 0 1-9 9H30a9 9 0 0 1-9-9Z" fill="#d9e0e4"/>
+    <g id="circO"></g>
+    <text x="150" y="638" class="t u s tm" data-t="cond">Verflüssiger</text>
+    <text x="392" y="638" class="t u b te" data-t="ou">Außengerät</text>
+    <g transform="translate(160 752)">
+      <circle r="88" fill="#eef1f3" stroke="#a3adb4" stroke-width="2"/>
+      <g id="fan"><circle r="80" fill="none"/><use href="#blade"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/><circle r="11" fill="#7f8b93"/></g>
+      <circle r="62" fill="none" stroke="#c3ccd2" stroke-width="1.5"/><circle r="36" fill="none" stroke="#c3ccd2" stroke-width="1.5"/>
+      <path d="M-88 0H88M0-88V88" stroke="#c3ccd2" stroke-width="1.5"/>
+    </g>
+    <rect x="315" y="730" width="55" height="110" rx="14" fill="#4b5661"/>
+    <rect x="321" y="738" width="7" height="94" rx="3.5" fill="#6e7b86"/>
+    <text transform="translate(350 785) rotate(-90)" class="t s tm" style="fill:#fff" data-t="comp">Verdichter</text>
+    <path d="M318 857L342 873V857L318 873Z" fill="#2c3238"/>
+    <text x="312" y="853" class="t u s te" data-t="eev">EEV</text>
+    <rect x="411" y="700" width="18" height="42" rx="3" fill="#c9a227" stroke="#8a6d12"/><rect x="429" y="712" width="9" height="12" rx="2" fill="#8a6d12"/>
+    <rect x="454" y="735" width="16" height="42" rx="3" fill="#c9a227" stroke="#8a6d12"/><rect x="470" y="748" width="8" height="11" rx="2" fill="#8a6d12"/>
+    <text x="398" y="676" class="t u s te b" data-t="saug">Saug</text>
+    <text x="398" y="693" class="t u s te">3/8″</text>
+    <text x="398" y="710" class="t u s te" data-t="d952">9,52 mm</text>
+    <text x="450" y="812" class="t s te b" data-t="flu">Flüssig</text>
+    <text x="450" y="829" class="t s te">1/4″</text>
+    <text x="450" y="846" class="t s te" data-t="d635">6,35 mm</text>
+  </g>
+  <g id="ghost"></g>
+  <g id="conns"></g>
+  <g id="ports"></g>
+  <g id="hot"></g>
+</svg>
+<svg id="sc2" class="scene" style="aspect-ratio:520/700;--ar:.743" viewBox="0 0 520 700" role="img" aria-label="Inbetriebnahme: Monteurhilfe, Außengerät, Stickstoffflasche, Vakuumpumpe">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+    <linearGradient id="ug2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e8eb"/></linearGradient>
+  </defs>
+  <rect width="520" height="680" fill="url(#sky2)"/>
+  <rect y="680" width="520" height="20" style="fill:var(--gnd)"/>
+  <!-- gauge manifold -->
+  <rect x="120" y="20" width="280" height="270" rx="18" fill="#2b3440"/>
+  <rect x="128" y="28" width="264" height="178" rx="10" fill="#1e252e"/>
+  <rect x="140" y="38" width="240" height="160" rx="6" fill="#cfdcc6"/>
+  <text id="dTL" x="150" y="56" class="lcs"></text>
+  <text id="dTR" x="372" y="56" class="lcs" text-anchor="end"></text>
+  <text id="dBig" x="300" y="94" class="lcd" text-anchor="end"></text>
+  <text id="dUnit" x="306" y="94" class="lcs" style="font-size:15px"></text>
+  <text id="dSec" x="150" y="114" class="lcs"></text>
+  <g id="dChart"></g>
+  <text id="dBot" x="372" y="190" class="lcs" text-anchor="end"></text>
+  <g transform="translate(170 242)"><circle r="21" fill="#2a6fdb" stroke="#173f80" stroke-width="2"/><rect id="kLoI" x="-3" y="-16" width="6" height="32" rx="3" fill="#fff" transform="rotate(90)"/></g>
+  <g transform="translate(350 242)"><circle r="21" fill="#d83a2c" stroke="#7d1f16" stroke-width="2"/><rect x="-3" y="-16" width="6" height="32" rx="3" fill="#fff" transform="rotate(90)"/></g>
+  <text x="170" y="281" class="t s tm b" style="fill:#fff">LOW</text>
+  <text x="350" y="281" class="t s tm b" style="fill:#fff">HIGH</text>
+  <text x="260" y="247" class="t s tm b" style="fill:#fff" data-t="mh">Monteurhilfe</text>
+  <!-- outdoor unit with nameplate and valves -->
+  <rect x="15" y="430" width="190" height="250" rx="10" fill="url(#ug2)" stroke="#9aa6ae" stroke-width="1.5"/>
+  <rect x="28" y="445" width="164" height="92" rx="4" fill="#e3e8ec" stroke="#8b979f"/>
+  <text x="38" y="465" class="t s b u" data-t="tsT"></text>
+  <text x="38" y="486" class="t s u" data-t="tsK"></text>
+  <text id="tsP" x="38" y="507" class="t s b" style="fill:#b03a2e"></text>
+  <text x="38" y="528" class="t s u" data-t="tsV"></text>
+  <text x="180" y="568" class="t s u te" data-t="spl">Serviceanschluss</text>
+  <rect x="186" y="578" width="32" height="36" rx="4" fill="#c9a227" stroke="#8a6d12"/>
+  <text x="180" y="601" class="t s u te" data-t="saug"></text>
+  <rect x="186" y="632" width="28" height="30" rx="4" fill="#c9a227" stroke="#8a6d12"/>
+  <text x="180" y="652" class="t s u te" data-t="flu"></text>
+  <text id="vst" x="28" y="670" class="t s b"></text>
+  <!-- nitrogen bottle -->
+  <rect x="385" y="450" width="50" height="230" rx="22" fill="#7c868f"/>
+  <rect x="385" y="440" width="50" height="44" rx="22" fill="#1f2326"/>
+  <rect x="403" y="428" width="14" height="14" fill="#8a6d12"/>
+  <rect x="392" y="408" width="36" height="22" rx="4" fill="#c9a227" stroke="#8a6d12"/>
+  <circle cx="428" cy="419" r="8" fill="#fff" stroke="#555"/>
+  <text transform="translate(416 580) rotate(-90)" class="t s tm b" style="fill:#fff" data-t="n2l">Stickstoff N₂</text>
+  <!-- vacuum pump -->
+  <path d="M325 608V594H362V608" fill="none" stroke="#1d3b59" stroke-width="5"/>
+  <rect x="258" y="606" width="114" height="68" rx="10" fill="#2f5f8f"/>
+  <rect x="266" y="614" width="58" height="52" rx="8" fill="#3d77b0"/>
+  <rect x="285" y="598" width="10" height="10" fill="#8a6d12"/>
+  <text x="315" y="660" class="t s tm b" style="fill:#fff" data-t="vpl">Vakuumpumpe</text>
+  <g id="hoses"></g>
+  <g id="ports2"></g>
+</svg>
+</div>
+
+<style>
+.side{display:grid;gap:22px;align-content:start}
+.side h2{font-size:24px;white-space:pre-line}
+.note{margin:0;color:var(--mut);font-size:14px;line-height:1.45;white-space:pre-line}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.chip{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:0 10px;text-align:left;padding:10px 12px;min-height:60px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.chip .sw{grid-row:span 2;width:30px;height:6px;border-radius:4px}
+.chip b{font-size:15px;font-weight:600;line-height:1.2;white-space:pre-line}
+.chip small{font-size:13px;color:var(--mut);line-height:1.25;white-space:pre-line}
+.chip.sel{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 28%,transparent)}
+.chip.on{background:transparent;border-style:dashed}.chip.on small{color:var(--okt);font-weight:600}
+.chip.rm{border-color:var(--red);border-style:solid}.chip.rm small{color:var(--red)}
+.steps{display:grid;gap:8px}
+.step{display:flex;gap:12px;align-items:center;text-align:left;min-height:52px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.step b{font-weight:600;font-size:15px;display:block;line-height:1.3;white-space:pre-line}
+.step small{display:block;color:var(--mut);font-size:13px;line-height:1.3;white-space:pre-line}
+.step .n{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700}
+.step.done{border-color:color-mix(in srgb,var(--grn) 55%,var(--line))}.step.done .n{background:var(--grn);border-color:var(--grn);color:#fff}
+.step:disabled{opacity:.55;cursor:wait}.opt{min-height:50px}
+.leg,.log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;line-height:1.35}
+.leg li{display:flex;gap:10px;align-items:center;white-space:pre-line}.leg i{flex:none;width:28px;height:5px;border-radius:3px}
+.log li{padding-left:16px;position:relative;white-space:pre-line}
+.log li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.log li.err::before{background:var(--red)}.log li.ok::before{background:var(--grn)}.prog li.ok{font-weight:600}
+.dim{border-collapse:collapse;font-size:15px;margin:8px 0;width:100%}
+.dim th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;padding:4px 10px 4px 0;border-bottom:1px solid var(--line);white-space:pre-line}
+.dim td{padding:5px 10px 5px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.dim td:nth-child(2),.dim th:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+.dim tr.here td{font-weight:600}.dim td:last-child{white-space:pre-line;color:var(--okt)}
+.win{background:var(--grn);color:#fff;border-radius:14px;padding:18px}
+.win h2{font-size:28px}.win p{margin:4px 0;white-space:pre-line}.wb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.win .btn{background:#fff;color:#14212b;border:0}
+.dock{display:grid;gap:12px}
+.dv{display:none;gap:14px}
+body.v-hub #dHub,body.v-area #dArea,body.v-ibn #dIbn{display:grid}
+.ibnonly{display:none}body.v-ibn .ibnonly{display:block}.ibnonly h2{margin-bottom:10px}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.area{display:grid;gap:3px;align-content:center;text-align:left;padding:14px 16px;min-height:76px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+.area b{font-size:17px;font-weight:600;line-height:1.2;white-space:pre-line}.area small{color:var(--mut);font-size:14px;line-height:1.25;white-space:pre-line}
+.area.ok{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 10%,var(--card))}.area.ok small{color:var(--okt);font-weight:600}
+.area[aria-disabled=true]{opacity:.5}.ibnb{grid-column:1/-1}
+.dh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dh h2{font-size:22px}.back{flex:none;white-space:pre-line;line-height:1.15}
+.cnt{margin-left:auto;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
+.q{margin:0;font-size:16px;line-height:1.45;white-space:pre-line}
+#dIbn .chips{grid-template-columns:repeat(3,minmax(0,1fr))}#dIbn .chip{grid-template-columns:1fr}#dIbn .chip .sw{grid-row:auto}
+@media(max-width:639px){
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));max-height:52svh;overflow:auto;box-shadow:0 -6px 18px rgba(0,0,0,.1)}
+  #dHub>h2,#dHub>.note{display:none}
+  .area{min-height:62px;padding:10px 12px}.area b{font-size:16px}.ibnb{grid-column:auto}
+  #dArea .chips{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:2px}#dArea .chip{flex:0 0 180px;scroll-snap-align:start}
+  .dh h2{font-size:19px}.dv{gap:10px}
+  body.v-hub{padding-bottom:170px}body.v-area{padding-bottom:210px}body.v-ibn{padding-bottom:54svh}
+}
+</style>
+<aside class="side">
+  <section class="win" id="win" hidden><h2 data-t="win"></h2><p id="wt"></p><p id="wq"></p><p data-t="winH"></p><div class="wb"><button class="btn" id="again" data-t="again"></button><button class="btn" id="wls" data-t="lst"></button></div></section>
+  <section class="dock" id="dock">
+    <div class="dv" id="dHub"><h2 data-t="ov"></h2><p class="note" data-t="ovn"></p><div class="areas" id="areas"></div></div>
+    <div class="dv" id="dArea"><div class="dh"><button class="back" data-v="hub">← <span data-t="back"></span></button><h2 id="aT"></h2><span class="cnt" id="aC"></span></div><div class="seg" id="cab"></div><div class="chips" id="chips"></div></div>
+    <div class="dv" id="dIbn"><div class="dh"><button class="back" data-v="hub">← <span data-t="back"></span></button><h2 id="shT"></h2></div><p class="q" id="shQ"></p><div id="shO"></div></div>
+  </section>
+  <section class="ibnonly"><h2 data-t="abl"></h2><ul class="log prog" id="prog"></ul></section>
+</aside>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:20;background:rgba(8,14,18,.55);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.box{background:var(--bg);color:var(--ink);border-radius:16px;width:min(100%,480px);max-height:calc(100svh - 32px);overflow:auto;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.box h2{font-size:24px;white-space:pre-line}.box p{margin:6px 0 12px;white-space:pre-line}
+.dm{min-height:2.6em;font-weight:600;margin:10px 0 0!important}.dm.err{color:var(--red)}.dm.ok{color:var(--okt)}
+.box .btn{margin-top:6px;width:100%}
+.qbox{width:min(100%,520px);border-top:6px solid var(--blue)}
+.qtop{color:var(--mut);font-weight:600;font-size:14px;margin:0 0 6px!important}
+#qT{font-size:22px;line-height:1.25;margin-bottom:14px}
+.opt.right{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 16%,var(--card))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.opt.right:disabled,.opt.wrong:disabled{opacity:1}
+#qF p{font-weight:700;margin:14px 0 8px}#qF p.ok{color:var(--okt)}#qF p.err{color:var(--red)}
+.memo{background:color-mix(in srgb,var(--amb) 18%,var(--bg));border-left:4px solid var(--amb);padding:10px 12px;border-radius:8px;white-space:pre-line;line-height:1.45}
+.go{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--grn);color:#fff;font-weight:600;font-size:17px;margin-top:14px;white-space:pre-line}
+.d2b .dh{position:sticky;top:-20px;z-index:2;background:var(--bg);margin:-20px -20px 6px;padding:12px 20px 8px;border-bottom:1px solid var(--line)}.x{margin-left:auto;min-width:44px;min-height:44px;border:0;background:transparent;font-size:22px;line-height:1}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.mbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:14px 0}.mbtns .btn{margin:0;white-space:pre-line}
+details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:600;cursor:pointer;padding:6px 0}
+#d2b h3{font:700 18px "Fira Sans Condensed","Fira Sans",sans-serif;margin:16px 0 6px;white-space:pre-line}
+.memo-l{margin:0;padding-left:20px;display:grid;gap:5px;line-height:1.4}.memo-l li{white-space:pre-line;color:var(--mut)}.memo-l li.seen{color:var(--ink)}.memo-l li.seen::marker{color:var(--grn)}
+.lrow{padding:10px 0;border-bottom:1px solid var(--line)}.lrow small{color:var(--mut);white-space:pre-line}.lrow b{white-space:pre-line}.pc{float:right;font-weight:700;font-variant-numeric:tabular-nums}
+.lbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0}.lbar i{display:block;height:100%}
+</style>
+<div class="dlg" id="dlg" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt"></h2><p data-t="dlgP"></p><div class="steps" id="dl"></div><p id="dm" class="dm"></p><button class="btn" id="dx" data-t="dx"></button></div></div>
+<div class="dlg" id="qz" hidden><div class="box qbox" role="dialog" aria-modal="true" aria-labelledby="qT"><p class="qtop" id="qTop"></p><h2 id="qT"></h2><div class="steps" id="qO"></div><div id="qF"></div><button class="go" id="qN" hidden data-t="weiter"></button></div></div>
+<div class="dlg" id="d2" hidden><div class="box d2b" role="dialog" aria-modal="true" aria-labelledby="d2t"><div class="dh"><h2 id="d2t"></h2><button class="x" id="d2x" aria-label="Schließen / Закрыть">✕</button></div><div id="d2b"></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const sc=$('sc');
+const WI=490,WO=530,O=60;
+let S=null,sel=null,first=null,rm=null,fx=null,msg={k:'',id:'pick'};
+let FORCE=null;
+const LG=()=>FORCE!==null?FORCE:(S&&S.lang==='ru'?1:0);
+const BOTH=()=>FORCE===null&&!!S&&S.lang==='both';
+const tx=a=>Array.isArray(a)?(BOTH()?a[0]+'\n'+a[1]:a[LG()]):a;
+const txs=a=>Array.isArray(a)?a[S&&S.lang==='ru'?1:0]:a;
+
+/* ---------- data ---------- */
+const GN={in:['Innengerät','Внутренний блок'],innen:['Außengerät, zum Innengerät','Наружный блок, к внутр. блоку'],netz:['Außengerät, Netz 230 V','Наружный блок, сеть 230 В'],uvk:['Unterverteilung, Abgang Klima','Электрощит, линия кондиционера'],uvp:['Unterverteilung, Abgang Pumpe','Электрощит, линия насоса'],pump:['Kondensatpumpe','Дренажный насос']};
+const TLD={L:['Phase','фаза'],N:['Neutralleiter','нейтраль'],PE:['Schutzleiter','защитный проводник'],S1:['Kommunikation','связь'],S2:['Kommunikation','связь']};
+const P={
+  i_suc:{x:400,y:165,dev:'in',k:'pipe',sz:'3/8',dir:[0,1],n:['Innengerät: Sauganschluss, dick 3/8″ (9,52 mm)','Внутренний блок: всасывающий штуцер, толстый 3/8″ (9,52 мм)']},
+  i_liq:{x:440,y:165,dev:'in',k:'pipe',sz:'1/4',dir:[0,1],n:['Innengerät: Flüssigkeitsanschluss, dünn 1/4″ (6,35 mm)','Внутренний блок: жидкостный штуцер, тонкий 1/4″ (6,35 мм)']},
+  i_drn:{x:340,y:165,dev:'in',k:'drain',dir:[0,1],n:['Innengerät: Kondensatablauf (dick)','Внутренний блок: дренаж (толстый)']},
+  pu_in:{x:340,y:205,dev:'pump',k:'drain',dir:[0,-1],n:['Kondensatpumpe: Zulauf (dick)','Дренажный насос: вход (толстый)']},
+  pu_out:{x:215,y:245,dev:'pump',k:'press',dir:[-1,0],n:['Kondensatpumpe: Druckausgang (dünn)','Дренажный насос: выход (тонкий)']},
+  ab:{x:46,y:245,dev:'abw',k:'press',dir:[1,0],n:['Abwasser mit Siphon','Канализация с сифоном']},
+  o_suc:{x:420,y:690+O,dev:'out',k:'pipe',sz:'3/8',dir:[0,-1],n:['Außengerät: Saugventil, dick 3/8″ (9,52 mm)','Наружный блок: всасывающий (газовый) вентиль, толстый 3/8″ (9,52 мм)']},
+  o_liq:{x:462,y:725+O,dev:'out',k:'pipe',sz:'1/4',dir:[0,-1],n:['Außengerät: Flüssigkeitsventil, dünn 1/4″ (6,35 mm)','Наружный блок: жидкостный вентиль, тонкий 1/4″ (6,35 мм)']}
+};
+['L','N','PE','S1','S2'].forEach((l,i)=>{
+  P['i_'+l]={x:228+40*i,y:396,dev:'in',k:'term',g:'in',l,dir:[0,1],cap:i<3?2:1};
+  P['o_'+l]={x:205+45*i,y:522+O,dev:'out',k:'term',g:'innen',l,dir:[0,-1]};
+});
+['L','N','PE'].forEach((l,i)=>{
+  P['uk_'+l]={x:42+38*i,y:448,dev:'uv',k:'term',g:'uvk',l,dir:[0,1]};
+  P['n_'+l]={x:45+45*i,y:522+O,dev:'out',k:'term',g:'netz',l,dir:[0,-1]};
+  P['pu_'+l]={x:245+45*i,y:278,dev:'pump',k:'term',g:'pump',l,dir:[0,1]};
+});
+const pname=k=>{const p=P[k];return p.n?tx(p.n):`${tx(GN[p.g])}: ${LG()?'клемма':'Klemme'} ${p.l} (${tx(TLD[p.l])})`};
+
+const WCOL={gnge:'#1f9d45',bl:'#2563c9',br:'#7a4a25',sw:'#1b1d1f',gr:'#8e949a'};
+const CN={gnge:['grün-gelb','жёлто-зелёная'],bl:['blau','синяя'],br:['braun','коричневая'],sw:['schwarz','чёрная'],gr:['grau','серая']};
+const WH={gnge:['Grün-gelb ist immer PE.','Жёлто-зелёная — всегда PE.'],bl:['Blau ist N.','Синяя — N (ноль).'],br:['Braun ist die Phase L.','Коричневая — фаза L.'],sw:['Schwarz und grau sind hier für S1 und S2.','Чёрная и серая здесь для S1 и S2.'],gr:['Schwarz und grau sind hier für S1 und S2.','Чёрная и серая здесь для S1 и S2.']};
+const CABN={verb:['Verbindungsleitung','Межблочный кабель'],netz:['Netzzuleitung','Кабель питания'],pump:['Pumpenleitung','Кабель насоса']};
+const CABS={verb:['Verbindungsleitung 5G1,5','Межблочный кабель 5×1,5'],netz:['Netzzuleitung 3G2,5','Кабель питания 3×2,5'],pump:['Pumpenleitung 3G1,5','Кабель насоса 3×1,5']};
+const CABH={verb:['Verbindungsleitung: Innengerät ↔ Außengerät, Klemmen „zum Innengerät“.','Межблочный кабель: внутренний блок ↔ наружный блок, клеммы «к внутр. блоку».'],netz:['Netzzuleitung: Unterverteilung „Klima“ ↔ Außengerät „Netz 230 V“.','Кабель питания: электрощит «Кондиц.» ↔ наружный блок «Сеть 230 В».'],pump:['Pumpenleitung: parallel an L, N, PE vom Innengerät ↔ Kondensatpumpe. Keine extra Leitung aus der Unterverteilung.','Кабель насоса: параллельно на L, N, PE внутреннего блока ↔ дренажный насос. Отдельная линия из щита не нужна.']};
+const CABT={verb:['zwischen Innengerät und Außengerät (Klemmen „zum Innengerät“)','между внутренним и наружным блоком (клеммы «к внутр. блоку»)'],netz:['von der Unterverteilung „Klima“ zum Außengerät „Netz 230 V“','от электрощита «Кондиц.» к наружному блоку «Сеть 230 В»'],pump:['von den Klemmen L, N, PE am Innengerät zur Kondensatpumpe','от клемм L, N, PE внутреннего блока к дренажному насосу']};
+const CABG={verb:['in','innen'],netz:['uvk','netz'],pump:['in','pump']};
+const wire=(cab,c)=>({id:cab[0]+'_'+c,k:'wire',c,cab,name:[`Ader ${CN[c][0]}`,`Жила ${CN[c][1]}`],sub:CABS[cab],hint:[CABH[cab][0]+' '+WH[c][0],CABH[cab][1]+' '+WH[c][1]]});
+const PARTS=[
+  {id:'liq',k:'pipe',sz:'1/4',name:['Flüssigkeitsleitung','Жидкостная линия'],sub:['Einspritzleitung · Cu 1/4″ (6,35 mm) · dünn','тонкая · Cu 1/4″ (6,35 мм)'],hint:['Dünne Leitung: vom dünnen Anschluss am Innengerät zum Flüssigkeitsventil am Außengerät.','Тонкая труба: от тонкого штуцера внутреннего блока к жидкостному вентилю наружного блока.']},
+  {id:'suc',k:'pipe',sz:'3/8',name:['Saugleitung','Всасывающая линия'],sub:['Cu 3/8″ (9,52 mm) · dick','толстая · Cu 3/8″ (9,52 мм)'],hint:['Dicke Leitung: vom dicken Anschluss am Innengerät zum Saugventil am Außengerät.','Толстая труба: от толстого штуцера внутреннего блока к всасывающему (газовому) вентилю наружного блока.']},
+  {id:'drn',k:'drain',name:['Kondensatschlauch','Дренажный шланг'],sub:['dick · mit Gefälle','толстый · с уклоном'],hint:['Vom Kondensatablauf am Innengerät zum Zulauf der Kondensatpumpe. Mit Gefälle verlegen.','От дренажа внутреннего блока ко входу дренажного насоса. Прокладывать с уклоном.']},
+  {id:'dps',k:'press',name:['Druckschlauch','Напорный шланг'],sub:['dünn · Pumpe → Abwasser','тонкий · насос → канализация'],hint:['Vom Druckausgang der Pumpe zum Abwasser mit Siphon.','От выхода насоса к канализации с сифоном.']},
+  ...['gnge','bl','br','sw','gr'].map(c=>wire('verb',c)),
+  ...['gnge','bl','br'].map(c=>wire('netz',c)),
+  ...['gnge','bl','br'].map(c=>wire('pump',c))
+];
+const PART=Object.fromEntries(PARTS.map(p=>[p.id,p]));
+const pn=id=>tx(PART[id].name);
+const LU={v_gnge:395,v_bl:404,v_br:413,v_sw:422,v_gr:431,suc:444,liq:458};
+const LP={n_gnge:80,n_bl:90,n_br:100};
+
+const STEPS=[
+  {id:'iso',t:['Rohre und Bördel isolieren','Утеплить трубы и развальцовки'],d:['Lückenlos, Stöße verkleben','Без щелей, стыки проклеить'],pre:[],ok:['Isoliert. Kein Schwitzwasser.','Утеплено. Конденсат на трубах не появится.']},
+  {id:'elek',t:['Elektrik prüfen','Проверить электрику'],d:['Klemmen fest, PE durchgängig, Isolation messen','Клеммы затянуты, PE прозвонен, изоляция измерена'],pre:['wires'],ok:['Elektrik in Ordnung.','Электрика в порядке.']},
+  {id:'ein',t:['Spannung ein (LS-Schalter)','Подать напряжение (включить автомат)'],pre:['elek'],ok:['Spannung liegt an. Anlage im Standby.','Напряжение есть. Система в режиме ожидания.']},
+  {id:'pump',t:['Kondensatpumpe testen','Проверить дренажный насос'],d:['Wasser in die Kondensatwanne gießen, Pumpe muss abpumpen','Налить воду в поддон, насос должен откачать'],pre:['drain','ein'],ok:['Pumpe läuft an und pumpt das Wasser ab.','Насос включается и откачивает воду.']},
+  {id:'nach',t:['Kältemittel nach Gefühl nachfüllen','Дозаправить хладагент на глаз'],bad:['Nein! Nachgefüllt wird nur nach Herstellerangabe und Leitungslänge, und zwar gewogen.','Нет! Дозаправка только по инструкции производителя и длине трассы, со взвешиванием.']},
+  {id:'test',t:['Probelauf Kühlen','Пробный пуск на охлаждение'],d:['Fernbedienung auf Kühlen, Ausblasluft prüfen','Пульт на охлаждение, проверить воздух на выходе'],pre:['iso','pump'],ok:['Anlage läuft und kühlt!','Система работает и охлаждает!']}
+];
+const STEP=Object.fromEntries(STEPS.map(s=>[s.id,s]));
+const PRE={
+  wires:['Erst alle 11 Adern anklemmen.','Сначала подключи все 11 жил.'],
+  drain:['Kondensatschlauch oder Druckschlauch fehlt! Das Wasser läuft sonst in die Wohnung.','Не подключён дренажный или напорный шланг! Иначе вода потечёт в квартиру.'],
+  iso:['Erst isolieren. Sonst tropft Schwitzwasser.','Сначала утепли трубы. Иначе будет капать конденсат.'],
+  elek:['Nie ungeprüft einschalten! Erst Elektrik prüfen.','Никогда не включай без проверки! Сначала проверь электрику.'],
+  ein:['Keine Spannung. Erst den LS-Schalter einschalten.','Нет напряжения. Сначала включи автомат.'],
+  pump:['Erst die Kondensatpumpe testen.','Сначала проверь дренажный насос.']
+};
+const FL=[
+  {id:'cut',t:['Rohr mit Rohrabschneider ablängen','Отрезать трубу труборезом']},
+  {id:'saw',t:['Rohr mit Metallsäge ablängen','Отрезать трубу ножовкой по металлу'],bad:['Nein: Die Säge macht Späne und eine schiefe Kante. Immer Rohrabschneider.','Нет: ножовка даёт стружку и косой срез. Только труборез.']},
+  {id:'deb',t:['Entgraten, Öffnung nach unten','Снять заусенцы, отверстием вниз']},
+  {id:'nut',t:['Bördelmutter aufschieben','Надеть накидную гайку']},
+  {id:'flr',t:['Bördeln mit Bördelgerät','Развальцевать вальцовкой']},
+  {id:'chk',t:['Bördel prüfen: rund, glatt, ohne Risse','Проверить развальцовку: ровная, гладкая, без трещин']},
+  {id:'tq',t:['Mit Drehmomentschlüssel anziehen','Затянуть динамометрическим ключом']}
+];
+const FLT=Object.fromEntries(FL.map(f=>[f.id,f]));
+const FO=['cut','deb','nut','flr','chk','tq'];
+
+/* ---------- texts ---------- */
+const U={
+  title:['Split-Klima Montagetrainer','Тренажёр монтажа сплит-системы'],
+  sub:['Mono-Split anschließen, prüfen und in Betrieb nehmen.','Подключить, проверить и запустить сплит-систему.'],
+  lern:['Lernen','Обучение'],pruef:['Prüfung','Экзамен'],reset:['Neu starten','Заново'],
+  bin:['Teilekiste','Детали'],ib:['Inbetriebnahme','Пусконаладка'],
+  ibn:['Wenn alles angeschlossen ist: Schritte in der richtigen Reihenfolge antippen. Im Prüfungsmodus sind sie gemischt.','Когда всё подключено, нажимай шаги в правильном порядке. В режиме экзамена они перемешаны.'],
+  rd:['Rohrdimensionen','Размеры труб'],d952:['9,52 mm','9,52 мм'],d635:['6,35 mm','6,35 мм'],rdh1:['Zoll','Дюймы'],rdh2:['mm','мм'],rdh3:['in dieser Anlage','в этой системе'],
+  rdl:['Flüssigkeitsleitung','жидкостная линия'],rds:['Saugleitung','всасывающая линия'],
+  rdn:['Welche Rohrgröße ein Gerät braucht, steht in der Montageanleitung des Herstellers.','Какой размер труб нужен, указано в инструкции по монтажу производителя.'],
+  kk:['Kältekreis','Холодильный контур'],
+  leg1:['Heißgas: Verdichter → Verflüssiger','Горячий газ: компрессор → конденсатор'],
+  leg2:['Flüssig, warm: Verflüssiger → EEV','Жидкость, тёплая: конденсатор → ЭРВ'],
+  leg3:['Eingespritzt, kalt: EEV → Verdampfer','После ЭРВ, холодная: ЭРВ → испаритель'],
+  leg4:['Sauggas: Verdampfer → Verdichter','Всасываемый газ: испаритель → компрессор'],
+  leg5:['Kondensat: Innengerät → Pumpe → Abwasser','Конденсат: внутр. блок → насос → канализация'],
+  kkn:['EEV = elektronisches Expansionsventil. Klemmen S1/S2 sind ein Beispiel, je nach Hersteller anders.','ЭРВ = электронный расширительный вентиль. Клеммы S1/S2 — пример, у разных производителей по-разному.'],
+  mel:['Meldungen','Сообщения'],empty:['Noch nichts passiert.','Пока ничего.'],
+  win:['Anlage läuft.','Система работает.'],again:['Nochmal als Prüfung','Ещё раз как экзамен'],
+  winT:[a=>`Zeit ${a.t} · ${a.n} Fehler`,a=>`Время ${a.t} · ошибок: ${a.n}`],
+  meta:[a=>`Fehler ${a.n} · ${a.t}`,a=>`Ошибки ${a.n} · ${a.t}`],
+  dlgT:[a=>'Bördeln: '+pn(a.p),a=>'Развальцовка: '+pn(a.p)],
+  dlgP:['Gilt für beide Enden. Tippe die Arbeitsschritte in der richtigen Reihenfolge.','Для обоих концов. Нажимай рабочие шаги в правильном порядке.'],
+  dx:['Abbrechen, Leitung ausbauen','Отмена, снять трубу'],right:['Richtig.','Правильно.'],
+  built:['✓ verbaut','✓ установлено'],rmc:['Nochmal tippen = ausbauen','Ещё раз = снять'],
+  zIn:['Innen','Внутри'],zOut:['Außen','Снаружи'],wall:['Außenwand','Наружная стена'],iu:['Innengerät','Внутренний блок'],evap:['Verdampfer','Испаритель'],cond:['Verflüssiger','Конденсатор'],ou:['Außengerät','Наружный блок'],comp:['Verdichter','Компрессор'],eev:['EEV','ЭРВ'],saug:['Saug','Всас.'],flu:['Flüssig','Жидк.'],kli:['Klemmen Innengerät','Клеммы внутр. блока'],uv:['Unterverteilung','Электрощит'],uvp:['Pumpe','Насос'],uvk:['Klima','Кондиц.'],net:['Netz 230 V','Сеть 230 В'],zi:['zum Innengerät','к внутр. блоку'],pump:['Kondensatpumpe','Дренажный насос'],abw:['Abwasser','Канализация'],
+  st_run:['Anlage läuft und kühlt','Система работает и охлаждает'],
+  st_miss:[a=>`Anlage aus · noch ${a.n} ${a.n===1?'Teil':'Teile'} anschließen`,a=>`Система выключена · осталось подключить: ${a.n}`],
+  st_bad:['Anlage aus · Elektrik fehlerhaft','Система выключена · ошибка в электрике'],
+  st_ib:[a=>`Anlage aus · Inbetriebnahme ${a.d} von ${a.n}`,a=>`Система выключена · пусконаладка ${a.d} из ${a.n}`],
+  pick:['Wähle ein Teil aus der Teilekiste.','Выбери деталь из списка деталей.'],
+  info:[a=>{const u=usedAll(a.k).map(id=>pn(id)+' ('+PART[id].sub[0]+')').join(' + ');return pname(a.k)+(P[a.k].cap>1?' (2 Adern möglich)':'')+(u?' · belegt: '+u:' · frei')},a=>{const u=usedAll(a.k).map(id=>pn(id)+' ('+PART[id].sub[1]+')').join(' + ');return pname(a.k)+(P[a.k].cap>1?' (можно 2 жилы)':'')+(u?' · занято: '+u:' · свободно')}],
+  n_term:['Ein Kupferrohr kommt nicht an eine Klemme.','Медная труба не подключается к клемме.'],
+  n_hp:['Das ist ein Anschluss für einen Schlauch.','Это штуцер для шланга.'],
+  size:[a=>`Passt nicht: Die ${a.a}″-Bördelmutter passt nicht auf den ${a.b}″-Anschluss. Dünn an dünn, dick an dick.`,a=>`Не подходит: гайка ${a.a}″ не подходит к штуцеру ${a.b}″. Тонкая к тонкой, толстая к толстой.`],
+  n_hose:['Ein Schlauch gehört an einen Schlauchanschluss.','Шланг подключается к штуцеру для шланга.'],
+  n_dp:['Passt nicht: Der Kondensatschlauch ist zu dick für den Druckausgang. Hier kommt der dünne Druckschlauch dran.','Не подходит: дренажный шланг слишком толстый для выхода насоса. Сюда идёт тонкий напорный шланг.'],
+  n_pd:['Passt nicht: Der Druckschlauch ist zu dünn. Hier kommt der dicke Kondensatschlauch dran.','Не подходит: напорный шланг слишком тонкий. Сюда идёт толстый дренажный шланг.'],
+  n_wire:['Eine Ader gehört auf eine Klemme.','Жила подключается к клемме.'],
+  busy:['Dieser Anschluss ist schon belegt.','Это место уже занято.'],
+  other:['Gut. Jetzt das andere Ende anschließen.','Хорошо. Теперь подключи другой конец.'],
+  again1:[a=>pn(a.p)+': ersten Anschluss antippen.',a=>pn(a.p)+': нажми первое место подключения.'],
+  same:['Beide Enden am selben Gerät? Das andere Ende gehört woanders hin.','Оба конца на одном устройстве? Второй конец должен идти в другое место.'],
+  conn:[a=>pn(a.p)+' angeschlossen.'+(a.p==='drn'?' Gefälle beachten!':''),a=>pn(a.p)+': подключено.'+(a.p==='drn'?' Соблюдай уклон!':'')],
+  rem:[a=>pn(a.p)+' ausgebaut.',a=>pn(a.p)+': снято.'],
+  rmq:[a=>'Nochmal tippen, um '+pn(a.p)+' auszubauen.',a=>'Нажми ещё раз, чтобы снять: '+pn(a.p)+'.'],
+  hint:[a=>tx(PART[a.p].hint)+' Tippe den ersten Anschluss an.',a=>tx(PART[a.p].hint)+' Нажми первое место подключения.'],
+  chosen:[a=>pn(a.p)+' gewählt. Tippe den ersten Anschluss an.',a=>'Выбрано: '+pn(a.p)+'. Нажми первое место подключения.'],
+  fl_ok:[a=>'Bördel sauber. '+pn(a.p)+' angeschlossen.',a=>'Развальцовка в порядке. '+pn(a.p)+': подключено.'],
+  nut:['Bördelmutter vergessen! Der Bördel ist fertig, aber die Mutter geht nicht mehr drauf. Abschneiden und von vorn.','Забыл накидную гайку! Развальцовка готова, а гайку уже не надеть. Отрезать и заново.'],
+  notyet:[a=>'Noch nicht. Zuerst: '+tx(FLT[a.f].t)+'.',a=>'Ещё нет. Сначала: '+tx(FLT[a.f].t)+'.'],
+  order:['Falsche Reihenfolge.','Неправильный порядок.'],
+  flbad:a=>tx(FLT[a.f].bad),
+  cancel:[a=>pn(a.p)+' wieder ausgebaut.',a=>pn(a.p)+': снято.'],
+  changed:['Montage geändert. Inbetriebnahme beginnt von vorn.','Монтаж изменён. Пусконаладка начинается заново.'],
+  done:[a=>tx(STEP[a.s].t)+': schon erledigt.',a=>tx(STEP[a.s].t)+': уже сделано.'],
+  vstop:['Stopp! Die Absperrventile sind noch zu. Der Verdichter würde gegen geschlossene Ventile laufen.','Стоп! Сервисные вентили ещё закрыты. Компрессор работал бы на закрытые вентили.'],
+  efail:[a=>`Elektrik: ${a.n} Fehler gefunden. Rot blinkende Adern prüfen, Details unter Meldungen.`,a=>`Электрика: найдено ошибок: ${a.n}. Проверь жилы, мигающие красным. Подробности в сообщениях.`],
+  sok:a=>tx(STEP[a.s].ok),sbad:a=>tx(STEP[a.s].bad),pre:a=>tx(PRE[a.q]),
+  rs_p:['Prüfung gestartet: keine Tipps, Schritte gemischt.','Экзамен начат: без подсказок, шаги перемешаны.'],
+  rs_l:['Neu gestartet. Wähle ein Teil aus der Teilekiste.','Начато заново. Выбери деталь из списка деталей.'],
+  m_l:['Lernmodus: mit Tipps.','Режим обучения: с подсказками.'],
+  lang:['Sprache: Deutsch.','Язык: русский.'],
+  el:a=>`${pn(a.p)} (${tx(CABN[a.c])}): ${T(a.m,a)}`,
+  e_route:[a=>`Falsch angeklemmt. Die ${CABN[a.c][0]} gehört ${CABT[a.c][0]}.`,a=>`Неправильно подключено. ${CABN[a.c][1]}: ${CABT[a.c][1]}.`],
+  e_ln:['L und N vertauscht. Teile bleiben trotz „Aus“ unter Spannung, Platine in Gefahr.','L и N перепутаны. Части остаются под напряжением даже при «выкл.», плата под угрозой.'],
+  e_pel:['Phase auf PE! Gehäuse unter Spannung, Lebensgefahr.','Фаза на PE! Корпус под напряжением — опасно для жизни.'],
+  e_pen:['N auf PE. Der Schutzleiter führt Strom, der FI löst aus.','N на PE. По защитному проводнику идёт ток, УЗО отключит.'],
+  e_pes:['PE auf Kommunikationsklemme. Kein Schutzleiter, keine Kommunikation.','PE на клемме связи. Нет заземления, нет связи.'],
+  e_bus:['230 V auf S1/S2! Die Platine wird zerstört.','230 В на S1/S2! Плата сгорит.'],
+  e_s12:['S1 und S2 vertauscht. Kommunikationsfehler.','S1 и S2 перепутаны. Ошибка связи.'],
+  e_gn:['Grün-gelb darf nur PE sein.','Жёлто-зелёная жила — только PE.'],
+  e_pe:['PE muss grün-gelb sein.','PE должен быть жёлто-зелёным.'],
+  e_bl:['Blau ist für N reserviert.','Синяя жила — только для N.'],
+  e_n:['N muss blau sein.','N должен быть синим.']
+};
+function T(key,a){if(BOTH()){FORCE=0;const d=T(key,a);FORCE=1;const r=T(key,a);FORCE=null;return d===r?d:d+'\n'+r}const v=U[key];const e=typeof v==='function'?v:v[LG()];return typeof e==='function'?e(a||{}):e}
+function Ts(key,a){if(S&&S.lang==='both'){FORCE=0;const d=T(key,a);FORCE=null;return d}return T(key,a)}
+Object.assign(U,{
+  menu:['Menü','Меню'],ov:['Montage','Монтаж'],
+  ovn:['Tippe einen Bereich an, im Bild oder hier. Die Reihenfolge bestimmst du, wie auf der Baustelle.','Выбери участок на картинке или здесь. Порядок выбираешь сам, как на объекте.'],
+  back:['Übersicht','Обзор'],
+  a_rohr:['Leitungen','Трубы'],a_kond:['Kondensat & Pumpe','Дренаж и насос'],a_elek:['Elektrik','Электрика'],a_ibn:['Inbetriebnahme','Пусконаладка'],
+  a_cnt:[a=>`${a.n} von ${a.t} montiert`,a=>`смонтировано ${a.n} из ${a.t}`],
+  a_done:['fertig ✓','готово ✓'],a_lock:['erst Montage fertig machen','сначала закончи монтаж'],a_ready:['bereit','можно начинать'],
+  a_go:[a=>`bei: ${a.s}`,a=>`этап: ${a.s}`],a_run:['Anlage läuft ✓','система работает ✓'],
+  pick0:['Tippe einen Bereich an: Leitungen, Kondensat oder Elektrik. Neu hier? Oben auf ? tippen für die Anleitung.','Выбери участок: трубы, дренаж или электрика. Впервые здесь? Нажми ? сверху — там инструкция.'],
+  help:['Anleitung','Инструкция'],hilfe:['Hilfe','Помощь'],
+  stuck:['Kommst du nicht weiter? Tippe oben auf „? Hilfe“.','Не получается? Нажми сверху «? Помощь».'],g_ader:['Ader','Жила'],g_kl:['Klemme','Клемма'],
+  weiter:['Weiter','Дальше'],
+  qTop:[a=>`Frage · ${TOP[a.tp][0]}`,a=>`Вопрос · ${TOP[a.tp][1]}`],
+  q_ok:['Richtig!','Правильно!'],
+  q_no:['Leider falsch. Die richtige Antwort ist grün markiert.','Неправильно. Правильный ответ отмечен зелёным.'],
+  merke:['Merke:','Запомни:'],merk:['Merkheft','Шпаргалка'],lst:['Lernstand','Прогресс'],
+  lstN:['Gespeichert auf diesem Gerät, alle Durchgänge zusammen.','Сохраняется на этом устройстве, все попытки вместе.'],
+  lstRow:[a=>`${a.r} von ${a.a} richtig · ${a.s} von ${a.t} Fragen gesehen`,a=>`верно ${a.r} из ${a.a} · видел ${a.s} из ${a.t} вопросов`],
+  lstNone:['Noch keine Fragen beantwortet.','Ещё нет ответов.'],
+  lstRes:['Lernstand löschen','Сбросить прогресс'],lstResQ:['Nochmal tippen zum Löschen','Нажми ещё раз для сброса'],
+  lang_l:['Sprache','Язык'],mode_l:['Modus','Режим'],
+  winQ:[a=>`Fragen: ${a.r} von ${a.a} richtig`,a=>`Вопросы: верно ${a.r} из ${a.a}`]
+});
+Object.assign(U,{
+  tab1:['1 · Montage','1 · Монтаж'],tab2:['2 · Inbetriebnahme','2 · Пусконаладка'],
+  go:['Weiter zur Inbetriebnahme →','Дальше к пусконаладке →'],
+  gon:['Geht, sobald alle Teile angeschlossen sind. Dort kommt das Kältewerkzeug dran.','Станет доступно, когда все детали подключены. Там подключаешь инструмент.'],
+  st_mok:['Montage fertig · weiter zur Inbetriebnahme','Монтаж готов · дальше к пусконаладке'],
+  st_ib2:[a=>`Anlage aus · Inbetriebnahme: ${a.s}`,a=>`Система выключена · пусконаладка: ${a.s}`],
+  need_m:['Erst die Montage fertig machen.','Сначала закончи монтаж.'],
+  abl:['Ablauf','Этапы'],
+  ms_h:['Schläuche angeschlossen','Шланги подключены'],ms_d:['Druckprobe bestanden','Опрессовка пройдена'],ms_v:['Vakuum und Standprobe in Ordnung','Вакуум и проверка в порядке'],ms_o:['Ventile offen, Kappen drauf','Вентили открыты, колпачки на месте'],ms_f:['Probelauf: Anlage läuft','Пробный пуск: система работает'],
+  mh:['Monteurhilfe','Коллектор'],n2l:['Stickstoff N₂','Азот N₂'],vpl:['Vakuumpumpe','Вакуумный насос'],
+  tsT:['Außengerät (Beispiel)','Наружный блок (пример)'],tsK:['Kältemittel: R32','Хладагент: R32'],tsV:['230 V ~ 50 Hz','230 В ~ 50 Гц'],
+  spl:['Serviceanschluss','Сервисный порт'],vz:['Ventile zu','Вентили закрыты'],va:['Ventile offen','Вентили открыты'],
+  q_h1:['Schläuche anschließen: Monteurhilfe an den Serviceanschluss, Stickstoffflasche an die Monteurhilfe.','Подключи шланги: коллектор к сервисному порту, баллон азота к коллектору.'],
+  t_h1:['Tipp: Blau = LOW an den Serviceanschluss, Gelb = Mitte an die Flasche.','Подсказка: синий = LOW к сервисному порту, жёлтый = середина к баллону.'],
+  q_h2:['Gelben Schlauch von der Stickstoffflasche auf die Vakuumpumpe umstecken.','Переставь жёлтый шланг с баллона азота на вакуумный насос.'],
+  t_h2:['Tipp: Gelben Schlauch antippen = abnehmen, dann neu anschließen.','Подсказка: нажми на жёлтый шланг = снять, потом подключить заново.'],
+  h_on:['✓ angeschlossen · antippen = abnehmen','✓ подключён · нажать = снять'],
+  q_fin:['Letzte Schritte in der richtigen Reihenfolge:','Последние шаги в правильном порядке:'],
+  meas:['Messung läuft …','Идёт измерение …'],run2:['Anlage läuft','Система работает'],
+  winH:['Tipp: Unter „1 · Montage“ siehst du den Kältekreis laufen.','Подсказка: во вкладке «1 · Монтаж» видно, как работает контур.'],
+  raw:a=>a.p[LG()],
+  h_mm:['Ein Schlauch geht von der Monteurhilfe zu einem Gerät.','Шланг идёт от коллектора к устройству.'],
+  h_red:['Rot (Hochdruck) wird hier nicht gebraucht: Das Klimagerät hat nur einen Serviceanschluss.','Красный (высокое давление) здесь не нужен: у кондиционера только один сервисный порт.'],
+  h_blo:['Blau gehört an LOW (blau) der Monteurhilfe.','Синий шланг подключается к LOW (синий) коллектора.'],
+  h_bsp:['Blau kommt an den Serviceanschluss der Anlage.','Синий шланг идёт на сервисный порт системы.'],
+  h_ymid:['Gelb ist der Mittelschlauch der Monteurhilfe.','Жёлтый — средний шланг коллектора.'],
+  h_ysp:['Am Serviceanschluss kommt Blau dran. Gelb geht zur Flasche oder zur Vakuumpumpe.','На сервисный порт идёт синий. Жёлтый — к баллону или вакуумному насосу.'],
+  h_yn2:['Erst die Druckprobe: Gelb an die Stickstoffflasche.','Сначала опрессовка: жёлтый к баллону с азотом.'],
+  h_yvp:['Jetzt wird evakuiert: Gelb an die Vakuumpumpe.','Теперь вакуумирование: жёлтый к вакуумному насосу.'],
+  h_lock:['Schläuche jetzt nicht umstecken. Folge dem Ablauf.','Шланги сейчас не трогай. Следуй этапам.'],
+  efail:[a=>`Elektrik: ${a.n} Fehler gefunden. Rot blinkende Adern unter „1 · Montage“ korrigieren, Details unter Meldungen.`,a=>`Электрика: найдено ошибок: ${a.n}. Исправь жилы, мигающие красным, во вкладке «1 · Монтаж». Подробности в сообщениях.`],
+  changed:['Kältekreis geändert. Inbetriebnahme beginnt von vorn.','Контур изменён. Пусконаладка начинается заново.'],
+  chg_w:['Elektrik geändert. Letzte Schritte beginnen von vorn.','Электрика изменена. Последние шаги начинаются заново.']
+});
+
+
+/* ---------- drawing helpers ---------- */
+const zh=(x1,x2,y,a=5,s=10)=>{const n=Math.max(2,Math.round(Math.abs(x2-x1)/s)),dx=(x2-x1)/n;let d='';for(let i=1;i<=n;i++)d+=`L${(x1+dx*i).toFixed(1)} ${i===n?y:(i%2?y-a:y+a)}`;return d};
+const zv=(x,y1,y2,a=5,s=10)=>{const n=Math.max(2,Math.round(Math.abs(y2-y1)/s)),dy=(y2-y1)/n;let d='';for(let i=1;i<=n;i++)d+=`L${i===n?x:(i%2?x-a:x+a)} ${(y1+dy*i).toFixed(1)}`;return d};
+const circ=a=>a.map(([c,d])=>`<path d="${d}" class="ci ${c}"/><path d="${d}" class="fl"/>`).join('');
+$('circI').innerHTML=circ([['cold',`M440 165V70${zh(440,60,70)}L60 108${zh(60,400,108)}`],['suc','M400 108V165']]);
+$('circO').innerHTML=circ([['hot',`M330 730V648H270${zh(270,45,648)}`],['liq',`M45 648${zv(45,648,862)}L45 865H318`],['cold','M342 865H462V777'],['suc','M420 742V770H370']]);
+
+const ins=d=>d!=='out';
+const orth=(pts,r=7)=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length-1;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],[x2,y2]=pts[i+1],d1=Math.hypot(x1-x0,y1-y0)||1,d2=Math.hypot(x2-x1,y2-y1)||1,rr=Math.min(r,d1/2,d2/2);d+=`L${(x1+(x0-x1)/d1*rr).toFixed(1)} ${(y1+(y0-y1)/d1*rr).toFixed(1)}Q${x1} ${y1} ${(x1+(x2-x1)/d2*rr).toFixed(1)} ${(y1+(y2-y1)/d2*rr).toFixed(1)}`}const l=pts[pts.length-1];return d+`L${l[0]} ${l[1]}`};
+function route(id,a,b){
+  let A=P[a],B=P[b];
+  if(A.g==='pump'&&B.g==='in')[A,B]=[B,A];
+  if(A.g==='in'&&B.g==='pump'){const i=Math.round((A.x-228)/40),W=196-i*7,yb=428+i*7,yt=308+i*6;return orth([[A.x,A.y],[A.x,yb],[W,yb],[W,yt],[B.x,yt],[B.x,B.y]])}
+  if(!ins(A.dev)&&ins(B.dev))[A,B]=[B,A];
+  if(ins(B.dev)){const k=Math.min(35,Math.hypot(B.x-A.x,B.y-A.y)*.4);return `M${A.x} ${A.y}C${A.x+A.dir[0]*k} ${A.y+A.dir[1]*k} ${B.x+B.dir[0]*k} ${B.y+B.dir[1]*k} ${B.x} ${B.y}`}
+  const lx=A.dev==='in'?(LU[id]??386):(LP[id]??90);
+  const k1=Math.min(70,Math.max(20,(WI-A.y)*.45)),k2=Math.min(70,Math.max(18,(B.y-WO)*.45));
+  return `M${A.x} ${A.y}C${A.x+A.dir[0]*k1} ${A.y+A.dir[1]*k1} ${lx} ${WI-k1} ${lx} ${WI}L${lx} ${WO}C${lx} ${WO+k2} ${B.x+B.dir[0]*k2} ${B.y+B.dir[1]*k2} ${B.x} ${B.y}`;
+}
+
+/* ---------- state ---------- */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=(m,l)=>({v:4,lang:l||'de',view:'hub',cab:'verb',conn:{},fl:{},st:{},err:0,mode:m||'lern',log:[],t0:0,t1:0,bad:[],run:false,order:shuffle(FIN),ib:freshIb(),q:{n:0,tp:{}},qs:{a:0,r:0}});
+const usedBy=k=>Object.keys(S.conn).find(id=>S.conn[id].includes(k));
+const usedAll=k=>Object.keys(S.conn).filter(id=>S.conn[id].includes(k));
+const full=k=>usedAll(k).length>=(P[k].cap||1);
+const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function say(id,a,k=''){msg={k,id,a,t:Date.now()};trackMsg(k)}
+function log(id,a,k){S.log.unshift({k,id,a});if(S.log.length>40)S.log.length=40}
+function bad(id,a){S.err++;say(id,a,'err');log(id,a,'err')}
+function good(id,a){say(id,a,'ok');log(id,a,'ok')}
+function meta(){$('meta').textContent=Ts('meta',{n:S.err,t:fmt(S.t0?(S.t1||Date.now())-S.t0:0)})}
+
+function fits(part,p){
+  if(part.k==='pipe'){
+    if(p.k==='term')return{id:'n_term'};
+    if(p.k!=='pipe')return{id:'n_hp'};
+    if(p.sz!==part.sz)return{e:1,id:'size',a:{a:part.sz,b:p.sz}};
+  }else if(part.k==='drain'||part.k==='press'){
+    if(p.k==='pipe'||p.k==='term')return{id:'n_hose'};
+    if(p.k!==part.k)return{e:1,id:part.k==='drain'?'n_dp':'n_pd'};
+  }else if(p.k!=='term')return{id:'n_wire'};
+  return null;
+}
+function changed(kind){
+  const had=Object.keys(S.st).length||S.run;
+  S.st={};S.run=false;S.bad=[];S.t1=0;
+  if(kind==='pipe'){const ib=S.ib;if(ib&&(ib.stage!=='h1'||Object.keys(ib.hoses).length))log('changed',null,'info');cancelAnimationFrame(raf);S.ib=freshIb();sel2=first2=null}
+  else if(had)log('chg_w',null,'info');
+  if(S.view==='ibn'&&!montageDone())S.view='hub';
+}
+function tapPort(k){
+  rm=null;
+  const p=P[k];
+  if(!sel){say('info',{k});render();return}
+  const part=PART[sel],no=fits(part,p);
+  if(no){if(no.e)bad(no.id,no.a);else say(no.id,no.a,'err');render();return}
+  if(full(k)){say('busy',null,'err');render();return}
+  if(!first){first=k;say('other');render();return}
+  if(first===k){first=null;say('again1',{p:sel});render();return}
+  if(P[first].dev===p.dev){say('same',null,'err');render();return}
+  connect(sel,first,k);
+}
+function connect(id,a,b){
+  S.conn[id]=[a,b];if(!S.t0)S.t0=Date.now();
+  changed(PART[id].k);sel=null;first=null;
+  if(PART[id].k==='pipe'){openFlare(id);return}
+  good('conn',{p:id});quiz(PART[id].k==='wire'&&PART[id].cab!=='pump'?'elek':'kond');render();
+}
+function removePart(id){delete S.conn[id];delete S.fl[id];changed(PART[id].k);sel=null;first=null;say('rem',{p:id});log('rem',{p:id},'info');render()}
+function tapChip(id){
+  if(S.conn[id]){if(rm===id){rm=null;removePart(id)}else{rm=id;say('rmq',{p:id});render()}return}
+  rm=null;
+  if(sel===id){sel=null;first=null;say('pick')}
+  else{sel=id;first=null;say(S.mode==='lern'?'hint':'chosen',{p:id})}
+  render();
+}
+
+function openFlare(id){fx={id,i:0,list:shuffle(FL.map(f=>f.id)),m:null};$('dlg').hidden=false;render()}
+function drawFlare(){
+  if(!fx){$('dlg').hidden=true;return}
+  $('dlg').hidden=false;
+  $('dt').innerHTML=HT('dlgT',{p:fx.id});
+  $('dl').innerHTML=fx.list.map(f=>{const n=FO.indexOf(f),d=n>-1&&n<fx.i;return `<button class="step${d?' done':''}" data-f="${f}"${d?' disabled':''}><span class="n">${d?n+1:''}</span><span><b>${HX(FLT[f].t)}</b></span></button>`}).join('');
+  $('dm').innerHTML=fx.m?HT(fx.m.id,fx.m.a):'';$('dm').className='dm '+(fx.m?fx.m.k:'');
+}
+function tapFlare(f){
+  const exp=FO[fx.i],it=FLT[f];
+  if(it.bad){S.err++;log('flbad',{f},'err');fx.m={id:'flbad',a:{f},k:'err'};render();return}
+  if(f===exp){
+    fx.i++;
+    if(fx.i===FO.length){const id=fx.id;S.fl[id]=true;fx=null;good('fl_ok',{p:id});quiz('rohr');render();return}
+    fx.m={id:'right',k:'ok'};render();return;
+  }
+  S.err++;
+  if(f==='flr'&&fx.i>0&&fx.i<3){fx.i=0;log('nut',null,'err');fx.m={id:'nut',k:'err'};render();return}
+  const m=S.mode==='lern'?{id:'notyet',a:{f:exp},k:'err'}:{id:'order',k:'err'};
+  log(m.id,m.a,'err');fx.m=m;render();
+}
+function cancelFlare(){const id=fx.id;fx=null;delete S.conn[id];changed('pipe');say('cancel',{p:id});render()}
+
+const okPre=q=>q==='pipes'?!!(S.conn.liq&&S.conn.suc&&S.fl.liq&&S.fl.suc):q==='wires'?PARTS.every(p=>p.k!=='wire'||S.conn[p.id]):q==='drain'?!!(S.conn.drn&&S.conn.dps):!!S.st[q];
+function checkElec(){
+  const out=[];
+  for(const p of PARTS.filter(p=>p.k==='wire')){
+    const [a,b]=S.conn[p.id].map(k=>P[k]),[g1,g2]=CABG[p.cab],ms=[];
+    if(!((a.g===g1&&b.g===g2)||(a.g===g2&&b.g===g1)))ms.push('e_route');
+    const la=a.l,lb=b.l;
+    if(la!==lb){
+      const s=new Set([la,lb]),bus=s.has('S1')||s.has('S2');
+      if(s.has('L')&&s.has('N'))ms.push('e_ln');
+      else if(s.has('PE')&&s.has('L'))ms.push('e_pel');
+      else if(s.has('PE')&&s.has('N'))ms.push('e_pen');
+      else if(s.has('PE'))ms.push('e_pes');
+      else if((s.has('L')||s.has('N'))&&bus)ms.push('e_bus');
+      else if(s.has('S1')&&s.has('S2'))ms.push('e_s12');
+    }
+    for(const l of new Set([la,lb])){
+      if(p.c==='gnge'&&l!=='PE')ms.push('e_gn');
+      if(l==='PE'&&p.c!=='gnge')ms.push('e_pe');
+      if(p.c==='bl'&&l!=='N')ms.push('e_bl');
+      if(l==='N'&&p.c!=='bl')ms.push('e_n');
+    }
+    [...new Set(ms)].forEach(m=>out.push({p:p.id,m,c:p.cab}));
+  }
+  return out;
+}
+function tapStep(id){
+  rm=null;
+  const s=STEP[id];
+  if(S.st[id]){say('done',{s:id});render();return}
+  if(s.bad){bad('sbad',{s:id});render();return}
+  for(const q of s.pre){if(!okPre(q)){if(id==='ein'&&q==='vent')bad('vstop');else bad('pre',{q});render();return}}
+  if(id==='elek'){
+    const e=checkElec();
+    if(e.length){S.bad=[...new Set(e.map(x=>x.p))];S.err+=e.length;e.forEach(x=>log('el',x,'err'));say('efail',{n:e.length},'err');render();return}
+    S.bad=[];
+  }
+  S.st[id]=true;good('sok',{s:id});
+  if(id==='test'){S.run=true;S.t1=Date.now();quiz('kreis',S.q.n<2)}else quiz('ibn');
+  render();
+}
+
+/* ---------- phase 2: commissioning with refrigeration tools ---------- */
+const HOLD=15,STAND=10,TGT=500,R32P=13.7,PSL=[3.5,4.0,4.15,4.2];
+const FIN=['iso','elek','ein','pump','nach','test'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sc2=$('sc2');
+const nf=(v,d)=>v.toFixed(d).replace('.',',');
+const f1=v=>nf(v,1);
+const fps=v=>nf(v,Math.round(v*100)%10?2:1);
+const num=v=>Math.round(v).toLocaleString(LG()?'ru-RU':'de-DE');
+const mbar=v=>{const m=v*0.0013332;return nf(m,m<10?2:m<100?1:0)};
+const I=()=>S.ib;
+const PT=()=>S.ib.ps*10;
+const pr=x=>typeof x==='function'?x():x;
+const Q={
+  m_lo:{x:180,y:300,dir:[0,1],dev:'m',rc:'#2a6fdb',n:['Monteurhilfe: LOW (blau, Niederdruck)','Коллектор: LOW (синий, низкое давление)']},
+  m_mid:{x:260,y:300,dir:[0,1],dev:'m',rc:'#e8b90f',n:['Monteurhilfe: Mitte (gelb, Service)','Коллектор: середина (жёлтый, сервис)']},
+  m_hi:{x:340,y:300,dir:[0,1],dev:'m',rc:'#d83a2c',n:['Monteurhilfe: HIGH (rot, Hochdruck)','Коллектор: HIGH (красный, высокое давление)']},
+  sp:{x:228,y:595,dir:[1,0],k:25,dev:'u',rc:'#8b979f',n:['Außengerät: Serviceanschluss am Saugventil','Наружный блок: сервисный порт на всасывающем вентиле']},
+  n2:{x:410,y:402,dir:[0,-1],dev:'n2',rc:'#8b979f',n:['Stickstoffflasche: Ausgang Druckminderer','Баллон азота: выход редуктора']},
+  vp:{x:290,y:596,dir:[0,-1],dev:'vp',rc:'#8b979f',n:['Vakuumpumpe: Sauganschluss','Вакуумный насос: входной штуцер']}
+};
+const HO={blau:{c:'#2a6fdb',n:['Schlauch blau','Шланг синий'],s:['Niederdruck (LOW)','низкое давление (LOW)']},gelb:{c:'#e8b90f',n:['Schlauch gelb','Шланг жёлтый'],s:['Mitte / Service','середина / сервис']},rot:{c:'#d83a2c',n:['Schlauch rot','Шланг красный'],s:['Hochdruck (HIGH)','высокое давление (HIGH)']}};
+const LOC=[['Bördel der Saugleitung am Innengerät','развальцовке всасывающей линии у внутреннего блока'],['Bördel der Flüssigkeitsleitung am Außengerät','развальцовке жидкостной линии у наружного блока'],['Bördel der Saugleitung am Außengerät','развальцовке всасывающей линии у наружного блока'],['Bördel der Flüssigkeitsleitung am Innengerät','развальцовке жидкостной линии у внутреннего блока']];
+const STL={h1:['Schläuche anschließen','Подключить шланги'],ps:['Prüfdruck festlegen','Давление опрессовки'],fill:['Druckprobe','Опрессовка'],hold:['Druckprobe','Опрессовка'],pd:['Druckprobe auswerten','Оценка опрессовки'],pf:['Leck suchen','Поиск утечки'],rel:['Druck ablassen','Сброс давления'],h2:['Auf Vakuumpumpe umstecken','Переключить на вакуумный насос'],evac:['Evakuieren','Вакуумирование'],stand:['Standprobe','Проверка вакуума'],vd:['Standprobe auswerten','Оценка проверки вакуума'],vfm:['Feuchtigkeit','Влага'],vfl:['Leck','Утечка'],open:['Ventile öffnen','Открыть вентили'],cap:['Kältekreis abschließen','Завершить работу с контуром'],fin:['Letzte Schritte','Последние шаги']};
+const freshIb=()=>{const r=Math.random,moist=r()<.45;return{stage:'h1',hoses:{},lo:false,mode:'0',val:0,data:[],seg:0,busy:false,valves:false,psok:false,ms:{},ord:[],fault:{press:r()<.4,moist,vleak:!moist&&r()<.3},ps:PSL[Math.floor(r()*PSL.length)],loc:Math.floor(r()*LOC.length),d:0}};
+const wPS=()=>[`1 MPa = 10 bar. ${fps(I().ps)} MPa = ${f1(PT())} bar.`,`1 МПа = 10 бар. ${fps(I().ps)} МПа = ${f1(PT())} бар.`];
+const STG={
+  ps:{q:()=>[`Typenschild: PS max. ${fps(I().ps)} MPa. Mit welchem Druck machst du die Druckprobe?`,`Табличка: PS макс. ${fps(I().ps)} МПа. С каким давлением делаешь опрессовку?`],o:[
+    {id:'a',t:()=>[`${f1(PT())} bar`,`${f1(PT())} бар`],ok:1,go:()=>{I().psok=true;goStage('fill')}},
+    {id:'b',t:()=>[`${fps(I().ps)} bar`,`${fps(I().ps)} бар`],why:wPS},
+    {id:'c',t:()=>[`${f1(PT()*10)} bar`,`${f1(PT()*10)} бар`],why:wPS},
+    {id:'d',t:['So viel, wie die Flasche hergibt','Сколько даст баллон'],why:['Nie über den zulässigen Druck PS! Bauteile können platzen.','Никогда выше допустимого давления PS! Детали могут лопнуть.']}]},
+  fill:{q:['Druckprobe vorbereiten. Was machst du?','Подготовка к опрессовке. Что делаешь?'],o:[
+    {id:'a',t:()=>[`Flasche auf, Druckminderer auf ${f1(PT())} bar, LOW öffnen`,`Открыть баллон, редуктор на ${f1(PT())} бар, открыть LOW`],ok:1,go:()=>{const ib=I(),P=PT();ib.lo=true;ib.mode='p';ib.data=[];ib.seg=0;anim(2,t=>P*(1-Math.exp(-2.5*t)),()=>{ib.val=P;goStage('hold')})}},
+    {id:'b',t:['Druckluft vom Kompressor nehmen','Взять сжатый воздух от компрессора'],why:['Nein! Druckluft bringt Feuchte und Öl in den Kreislauf. Nur trockener Stickstoff.','Нет! Сжатый воздух заносит в контур влагу и масло. Только сухой азот.']},
+    {id:'c',t:['Absperrventile am Außengerät öffnen','Открыть сервисные вентили наружного блока'],why:['Nein! Die Ventile bleiben zu. Sonst drückst du Stickstoff ins Kältemittel des Außengeräts.','Нет! Вентили остаются закрытыми. Иначе азот попадёт к хладагенту в наружном блоке.']}]},
+  hold:{q:['Prüfdruck steht an. Was jetzt?','Давление опрессовки есть. Что дальше?'],o:[
+    {id:'a',t:[`Flasche zu, ${HOLD} min Haltezeit beobachten`,`Закрыть баллон, наблюдать ${HOLD} мин`],ok:1,go:()=>{const ib=I(),P=PT(),d=ib.fault.press?1.5+Math.random()*1.5:0;ib.seg=ib.data.length;anim(HOLD,t=>P-(d?d*t/HOLD:.08*(1-Math.exp(-t/3)))+.02*Math.sin(t*1.7),()=>{ib.d=P-ib.val;goStage('pd')})}},
+    {id:'b',t:['Gleich ablassen und evakuieren','Сразу сбросить и вакуумировать'],why:['Ohne Haltezeit siehst du kein Leck.','Без выдержки утечку не увидишь.']}]},
+  pd:{q:[`Druckprobe nach ${HOLD} min. Was ist los?`,`Опрессовка через ${HOLD} мин. Что происходит?`],o:[
+    {id:'dicht',t:['Druck hält, Anlage ist dicht','Давление держится, система герметична'],ok:()=>!I().fault.press,go:()=>{I().ms.d=1;goStage('rel')},why:()=>[`Der Druck ist in ${HOLD} min um ${f1(I().d)} bar gefallen. Das ist ein Leck.`,`За ${HOLD} мин давление упало на ${f1(I().d)} бар. Это утечка.`]},
+    {id:'leak',t:['Druck fällt: Leck','Давление падает: утечка'],ok:()=>I().fault.press,go:()=>goStage('pf'),why:['Der Druck ist stabil. Kleine Schwankungen kommen von der Temperatur.','Давление стабильно. Небольшие колебания — из-за температуры.']},
+    {id:'moist',t:['Feuchtigkeit im System','Влага в системе'],why:['Feuchtigkeit siehst du nicht bei der Druckprobe, sondern beim Vakuum.','Влагу видно не при опрессовке, а при вакуумировании.']}]},
+  pf:{q:['Leck! Was tust du?','Утечка! Что делаешь?'],o:[
+    {id:'a',t:['Lecksuchspray an alle Bördel und Ventile, Leck beheben, Druckprobe wiederholen','Пенный тест всех развальцовок и вентилей, устранить утечку, повторить опрессовку'],ok:1,go:()=>{const ib=I();ib.fault.press=false;logRaw([`Lecksuchspray: Blasen am ${LOC[ib.loc][0]}. Bördel neu gemacht.`,`Пенный тест: пузыри на ${LOC[ib.loc][1]}. Развальцовка переделана.`],'ok');ib.mode='0';ib.val=0;ib.data=[];ib.seg=0;ib.lo=false;goStage('fill')}},
+    {id:'b',t:['Trotzdem evakuieren, das Vakuum zieht das dicht','Всё равно вакуумировать, вакуум затянет'],why:['Nein! Ein Leck bleibt ein Leck. Kältemittel geht verloren.','Нет! Утечка останется. Хладагент уйдёт.']},
+    {id:'c',t:['Später Kältemittel nachfüllen','Потом дозаправить хладагент'],why:['Nein! Erst das Leck finden und beheben.','Нет! Сначала найти и устранить утечку.']}]},
+  rel:{q:['Druckprobe bestanden. Was jetzt?','Опрессовка пройдена. Что дальше?'],o:[
+    {id:'a',t:['Stickstoff ablassen, Druck auf 0','Сбросить азот, давление до 0'],ok:1,go:()=>{const ib=I(),P=ib.val;ib.seg=0;ib.data=[];anim(1,t=>P*Math.exp(-6*t),()=>{ib.val=0;ib.mode='0';ib.lo=false;ib.data=[];goStage('h2')})}},
+    {id:'b',t:['Vakuumpumpe direkt anschließen und einschalten','Сразу подключить и включить вакуумный насос'],why:['Erst Druck ablassen! Überdruck drückt das Öl aus der Vakuumpumpe.','Сначала сбросить давление! Избыточное давление выдавит масло из насоса.']}]},
+  evac:{q:['Evakuieren. Was machst du?','Вакуумирование. Что делаешь?'],o:[
+    {id:'a',t:[`Vakuumpumpe an, LOW öffnen, Ziel unter ${TGT} Micron (0,67 mbar)`,`Включить насос, открыть LOW, цель ниже ${TGT} микрон (0,67 мбар)`],ok:1,go:()=>{const ib=I(),f=ib.fault,F=f.vleak?1300:f.moist?420:250;ib.mode='v';ib.data=[];ib.seg=0;ib.lo=true;anim(30,t=>Math.min(760000,F+760000*Math.exp(-1.2*t)+4000*Math.exp(-.25*t)+(f.moist?1500*Math.exp(-.12*t):0)),()=>goStage('stand'))}},
+    {id:'b',t:['Pumpe 2 Minuten laufen lassen, das reicht','Насос 2 минуты, этого хватит'],why:[`Viel zu kurz. Feuchte braucht Zeit. Ziel: unter ${TGT} Micron (0,67 mbar).`,`Слишком мало. Влаге нужно время. Цель: ниже ${TGT} микрон (0,67 мбар).`]}]},
+  stand:{q:()=>{const v=I().val;return v<=TGT?[`Zielvakuum erreicht: ${num(v)} Micron (${mbar(v)} mbar). Was jetzt?`,`Цель достигнута: ${num(v)} микрон (${mbar(v)} мбар). Что дальше?`]:[`Nach 30 min nur ${num(v)} Micron (${mbar(v)} mbar). Ziel nicht erreicht. Was jetzt?`,`Через 30 мин только ${num(v)} микрон (${mbar(v)} мбар). Цель не достигнута. Что дальше?`]},o:[
+    {id:'a',t:[`LOW zu, Pumpe aus, ${STAND} min Standprobe`,`Закрыть LOW, выключить насос, проверка ${STAND} мин`],ok:1,go:()=>{const ib=I(),f=ib.fault,v0=ib.val;ib.lo=false;ib.seg=ib.data.length;anim(STAND,t=>v0+(f.moist?1400*(1-Math.exp(-t/2.2)):f.vleak?700*t:60*(1-Math.exp(-t/2))),()=>{ib.d=ib.val-v0;goStage('vd')})}},
+    {id:'b',t:['Gleich die Ventile öffnen','Сразу открыть вентили'],why:['Ohne Standprobe weißt du nicht, ob Feuchte oder ein Leck drin ist.','Без проверки не узнаешь, есть ли влага или утечка.']}]},
+  vd:{q:()=>[`Standprobe nach ${STAND} min: Anstieg ${num(I().d)} Micron. Was ist los?`,`Проверка через ${STAND} мин: рост ${num(I().d)} микрон. Что происходит?`],why:['Merke: Steigt kaum = in Ordnung. Steigt und bleibt dann stehen = Feuchtigkeit. Steigt immer weiter = Leck.','Запомни: почти не растёт — порядок. Растёт и останавливается — влага. Растёт постоянно — утечка.'],o:[
+    {id:'ok',t:['Alles in Ordnung: trocken und dicht','Всё в порядке: сухо и герметично'],ok:()=>!I().fault.moist&&!I().fault.vleak,go:()=>{I().ms.v=1;goStage('open')}},
+    {id:'moist',t:['Feuchtigkeit im System','Влага в системе'],ok:()=>I().fault.moist,go:()=>goStage('vfm')},
+    {id:'leak',t:['Leck im System','Утечка в системе'],ok:()=>I().fault.vleak,go:()=>goStage('vfl')}]},
+  vfm:{q:['Feuchtigkeit! Was tust du?','Влага! Что делаешь?'],o:[
+    {id:'a',t:['Vakuum mit Stickstoff brechen, neu evakuieren, Leitungen ggf. anwärmen','Сбросить вакуум азотом, вакуумировать заново, при необходимости прогреть трубы'],ok:1,go:()=>{I().fault.moist=false;goStage('evac')}},
+    {id:'b',t:['Ventile öffnen, das Kältemittel nimmt die Feuchte mit','Открыть вентили, хладагент заберёт влагу'],why:['Nein! Feuchte im Kreislauf bildet Säure und kann am Expansionsventil vereisen.','Нет! Влага в контуре образует кислоту и может замёрзнуть на ЭРВ.']},
+    {id:'c',t:['Neue Druckprobe machen','Сделать новую опрессовку'],why:['Die Anlage ist dicht: Der Anstieg bleibt stehen. Das ist Feuchtigkeit, kein Leck.','Система герметична: рост останавливается. Это влага, не утечка.']}]},
+  vfl:{q:['Leck! Was tust du?','Утечка! Что делаешь?'],o:[
+    {id:'a',t:['Gelb zurück auf die Stickstoffflasche, Druckprobe und Lecksuche','Жёлтый обратно на азот, опрессовка и поиск утечки'],ok:1,go:()=>{const ib=I();ib.fault.vleak=false;ib.fault.press=true;ib.ms={};ib.mode='0';ib.val=0;ib.data=[];ib.seg=0;ib.lo=false;goStage('h1')}},
+    {id:'b',t:['Länger evakuieren','Дольше вакуумировать'],why:['Bei einem Leck zieht die Pumpe immer neue Luft rein. Erst das Leck finden.','При утечке насос всё время тянет новый воздух. Сначала найти утечку.']},
+    {id:'c',t:['Ventile öffnen, das Kältemittel drückt das Leck zu','Открыть вентили, хладагент закроет утечку'],why:['Nein! Dann verlierst du Kältemittel, und Luft und Feuchte bleiben drin.','Нет! Потеряешь хладагент, а воздух и влага останутся.']}]},
+  open:{q:['Vakuum in Ordnung. Was jetzt?','Вакуум в порядке. Что дальше?'],o:[
+    {id:'a',t:['LOW zu, Absperrventile mit Inbus ganz öffnen','Закрыть LOW, открыть сервисные вентили шестигранником полностью'],ok:1,go:()=>{const ib=I();ib.lo=false;ib.valves=true;ib.mode='r';ib.val=R32P;ib.data=[];ib.seg=0;goStage('cap')}},
+    {id:'b',t:['Erst Spannung einschalten, dann Ventile öffnen','Сначала подать напряжение, потом открыть вентили'],why:['Nie! Der Verdichter würde gegen geschlossene Ventile laufen.','Никогда! Компрессор работал бы на закрытые вентили.']}]},
+  cap:{q:['Ventile offen. Was jetzt?','Вентили открыты. Что дальше?'],o:[
+    {id:'a',t:['Blauen Schlauch abnehmen, Ventilkappen drauf, Lecksuche','Снять синий шланг, надеть колпачки, поиск утечек'],ok:1,go:()=>{const ib=I();ib.hoses={};ib.mode='off';ib.ms.o=1;goStage('fin')}},
+    {id:'b',t:['Ventilkappen weglassen, die Ventile sind ja dicht','Колпачки не нужны, вентили и так герметичны'],why:['Die Kappen sind die zweite Dichtung. Immer drauf und festziehen.','Колпачки — второе уплотнение. Всегда надевать и затягивать.']}]}
+};
+function goStage(s){const ib=S.ib;ib.stage=s;ib.ord=STG[s]?shuffle(STG[s].o.map(o=>o.id)):[]}
+function sayRaw(p,k){msg={k,id:'raw',a:{p},t:Date.now()};trackMsg(k)}
+function logRaw(p,k){log('raw',{p},k)}
+function tapOpt(id){
+  const ib=S.ib;if(ib.busy)return;rm=null;
+  const st=STG[ib.stage];if(!st)return;const o=st.o.find(x=>x.id===id);if(!o)return;
+  const ok=typeof o.ok==='function'?o.ok():!!o.ok;
+  if(!ok){const w=pr(o.why||st.why);S.err++;sayRaw(w,'err');logRaw(w,'err');render();return}
+  const t=pr(o.t),p=['✓ '+t[0],'✓ '+t[1]];logRaw(p,'ok');sayRaw(p,'ok');const tp=STOP[ib.stage];o.go();if(tp){if(S.ib.busy)pq=tp;else quiz(tp)}render();
+}
+let raf=0;
+function anim(T,f,done){
+  const ib=S.ib,t0=ib.data.length?ib.data[ib.data.length-1][0]:0,N=60;
+  ib.busy=true;ib.data.push([t0,f(0)]);
+  const fin=()=>{ib.busy=false;done();if(pq){quiz(pq);pq=null}render()};
+  if(reduce){for(let i=1;i<=N;i++){const t=T*i/N;ib.data.push([t0+t,f(t)])}ib.val=f(T);fin();return}
+  const start=performance.now(),dur=3000;let n=0;
+  const step=now=>{const p=Math.min(1,(now-start)/dur);while(n<Math.round(p*N)){n++;const t=T*n/N;ib.data.push([t0+t,f(t)])}ib.val=f(T*p);drawGauge();if(p<1)raf=requestAnimationFrame(step);else fin()};
+  render();raf=requestAnimationFrame(step);
+}
+let sel2=null,first2=null;
+const hUsed=k=>Object.keys(S.ib.hoses).find(h=>S.ib.hoses[h].includes(k));
+function hroute(a,b){let A=Q[a],B=Q[b];if(A.dev!=='m')[A,B]=[B,A];const D=Math.hypot(B.x-A.x,B.y-A.y),ka=Math.min(70,D*.45),kb=B.k||ka;return `M${A.x} ${A.y}C${A.x+A.dir[0]*ka} ${A.y+A.dir[1]*ka} ${B.x+B.dir[0]*kb} ${B.y+B.dir[1]*kb} ${B.x} ${B.y}`}
+function hoseErr(h,m,d){
+  if(h==='rot')return'h_red';
+  if(h==='blau'){if(m!=='m_lo')return'h_blo';if(d!=='sp')return'h_bsp';return null}
+  if(m!=='m_mid')return'h_ymid';if(d==='sp')return'h_ysp';
+  if(S.ib.stage==='h1'&&d!=='n2')return'h_yn2';if(S.ib.stage==='h2'&&d!=='vp')return'h_yvp';return null;
+}
+function checkHoses(){
+  const ib=S.ib,H=ib.hoses,bl=H.blau&&H.blau[0]==='m_lo'&&H.blau[1]==='sp';
+  if(ib.stage==='h1'&&bl&&H.gelb&&H.gelb[1]==='n2'){ib.ms.h=1;goStage(ib.psok?'fill':'ps')}
+  else if(ib.stage==='h2'&&bl&&H.gelb&&H.gelb[1]==='vp')goStage('evac');
+}
+const hoseStage=()=>S.ib.stage==='h1'||S.ib.stage==='h2';
+function tapPort2(k){
+  rm=null;const ib=S.ib,p=Q[k];
+  if(!sel2){const u=hUsed(k);sayRaw([p.n[0]+(u?' · belegt: '+HO[u].n[0]:' · frei'),p.n[1]+(u?' · занято: '+HO[u].n[1]:' · свободно')]);render();return}
+  if(!hoseStage()){say('h_lock',null,'err');render();return}
+  if(hUsed(k)){say('busy',null,'err');render();return}
+  if(!first2){first2=k;say('other');render();return}
+  if(first2===k){first2=null;render();return}
+  const a=Q[first2];
+  if((a.dev==='m')===(p.dev==='m')){say('h_mm',null,'err');first2=null;render();return}
+  const m=a.dev==='m'?first2:k,d=a.dev==='m'?k:first2,e=hoseErr(sel2,m,d);
+  if(e){bad(e);first2=null;render();return}
+  ib.hoses[sel2]=[m,d];if(!S.t0)S.t0=Date.now();
+  const h=sel2;sel2=null;first2=null;
+  sayRaw([HO[h].n[0]+' angeschlossen.',HO[h].n[1]+': подключён.'],'ok');
+  checkHoses();quiz('werk');render();
+}
+function tapChip2(h){
+  rm=null;const ib=S.ib;
+  if(!hoseStage()){say('h_lock',null,'err');render();return}
+  if(ib.hoses[h]){delete ib.hoses[h];sel2=null;first2=null;sayRaw([HO[h].n[0]+' abgenommen.',HO[h].n[1]+': снят.']);render();return}
+  if(sel2===h){sel2=null;first2=null;say('pick')}else{sel2=h;first2=null;sayRaw([HO[h].n[0]+' gewählt. Tippe beide Anschlüsse an.','Выбран: '+HO[h].n[1]+'. Нажми оба места подключения.'])}
+  render();
+}
+function drawGauge(){
+  const ib=S.ib,li=LG(),D=ib.data,set=(id,t)=>{$(id).textContent=t};
+  const lbl={p:['Druck','Давление'],v:['Vakuum','Вакуум'],r:['Kältemittel R32','Хладагент R32'],'0':['Druck','Давление'],off:['','']}[ib.mode]||['',''];
+  let big='',unit='',sec='',bot='';
+  if(S.run){set('dTL',Ts('run2'));big='✓'}
+  else if(ib.mode==='v'){big=num(ib.val);unit=txs(['Micron','микрон']);sec=`= ${mbar(ib.val)} ${txs(['mbar','мбар'])}`;bot=li?`Цель ≤ ${TGT} микрон (0,67 мбар)`:`Ziel ≤ ${TGT} Micron (0,67 mbar)`}
+  else if(ib.mode==='off')big='–';
+  else{big=f1(ib.val);unit=txs(['bar','бар']);if(ib.mode==='p')bot=li?`Давление опрессовки ${f1(PT())} бар`:`Prüfdruck ${f1(PT())} bar`;if(ib.mode==='r')sec=li?'давление покоя при ~20 °C':'Ruhedruck bei ca. 20 °C'}
+  const seg=D.slice(ib.seg);
+  if(ib.seg&&seg.length>1&&!S.run){const dd=seg[seg.length-1][1]-seg[0][1];sec=ib.mode==='p'?`Δ ${dd<0?'−':'+'}${f1(Math.abs(dd))} ${txs(['bar','бар'])}`:sec+` · Δ +${num(dd)}`}
+  if(!S.run)set('dTL',txs(lbl));
+  set('dBig',big);set('dUnit',unit);set('dSec',sec);set('dBot',bot);
+  set('dTR',seg.length>1&&!S.run?`t = ${Math.round(seg[seg.length-1][0]-seg[0][0])} ${txs(['min','мин'])}`:'');
+  let c='';
+  if(!S.run&&seg.length>1&&(ib.mode==='p'||ib.mode==='v')){
+    const x0=150,x1=372,y0=172,y1=122,ta=seg[0][0],tb=seg[seg.length-1][0];let ys;
+    if(ib.mode==='p'){const P=PT(),lo=ib.seg?P-4:0,hi=ib.seg?P+1:P*1.1;ys=v=>y0-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(y0-y1);c+=`<path d="M${x0} ${ys(P).toFixed(1)}H${x1}" class="tg"/>`}
+    else if(ib.seg){const mx=Math.max(2000,...seg.map(d=>d[1]))*1.1;ys=v=>y0-v/mx*(y0-y1);c+=`<path d="M${x0} ${ys(TGT).toFixed(1)}H${x1}" class="tg"/>`}
+    else{const L=v=>Math.log10(Math.max(100,v));ys=v=>y0-(Math.min(6,L(v))-2)/4*(y0-y1);c+=`<path d="M${x0} ${ys(TGT).toFixed(1)}H${x1}" class="tg"/>`}
+    c+=`<path d="${seg.map((d,i)=>(i?'L':'M')+(x0+(d[0]-ta)/((tb-ta)||1)*(x1-x0)).toFixed(1)+' '+ys(d[1]).toFixed(1)).join('')}" class="ln"/>`;
+  }
+  $('dChart').innerHTML=c;
+  $('kLoI').setAttribute('transform',ib.lo?'rotate(0)':'rotate(90)');
+}
+function render2(){
+  const ib=S.ib,lern=S.mode==='lern';
+  $('tsP').textContent=LG()?`PS макс.: ${fps(ib.ps)} МПа`:`PS max.: ${fps(ib.ps)} MPa`;
+  $('vst').textContent=Ts(ib.valves?'va':'vz');$('vst').setAttribute('fill',ib.valves?'#0e7a3b':'#b03a2e');
+  let c='';for(const h of ['blau','gelb','rot']){const e=ib.hoses[h];if(!e)continue;const d=hroute(e[0],e[1]);c+=`<path d="${d}" class="ho0"/><path d="${d}" class="ho" style="stroke:${HO[h].c}"/>`}
+  $('hoses').innerHTML=c;
+  const good2=h=>h==='blau'?['m_lo','sp']:h==='gelb'?['m_mid',ib.stage==='h2'?'vp':'n2']:['m_hi'];
+  let g='';
+  for(const [k,p] of Object.entries(Q)){
+    const u=hUsed(k),hot=sel2&&hoseStage()&&!u&&k!==first2&&(!lern||good2(sel2).includes(k))&&(!first2||(Q[first2].dev==='m')!==(p.dev==='m'));
+    g+=`<g class="pt" data-q="${k}" tabindex="0" role="button" aria-label="${tx(p.n)}" transform="translate(${p.x} ${p.y})"><circle r="21" class="hit"/><circle r="10" class="qr" style="stroke:${p.rc}"/><circle r="6" class="nut"/>`+(k===first2?'<circle r="17" class="ring first"/>':hot?'<circle r="17" class="ring"/>':'')+'</g>';
+  }
+  $('ports2').innerHTML=g;
+  drawGauge();
+  const st=ib.stage;let q='',o='';
+  $('shT').innerHTML=HX(STL[st]);
+  if(st==='h1'||st==='h2'){
+    q=HT(st==='h1'?'q_h1':'q_h2')+(lern?'<span class="tip">'+HT(st==='h1'?'t_h1':'t_h2')+'</span>':'');
+    o='<div class="chips">'+['blau','gelb','rot'].map(h=>{const on=!!ib.hoses[h];return `<button class="chip${sel2===h?' sel':''}${on?' on':''}" data-h="${h}"><span class="sw" style="background:${HO[h].c};height:8px"></span><b>${HX(HO[h].n)}</b><small>${on?Ts('h_on'):txs(HO[h].s)}</small></button>`}).join('')+'</div>';
+  }else if(st==='fin'){
+    q=HT('q_fin');
+    const ids=lern?FIN:S.order;
+    o='<div class="steps">'+ids.map(id=>{const s=STEP[id],d=!!S.st[id];return `<button class="step${d?' done':''}" data-s="${id}"><span class="n">${d?'✓':''}</span><span><b>${HX(s.t)}</b>${s.d?`<small>${txs(s.d)}</small>`:''}</span></button>`}).join('')+'</div>';
+  }else{
+    const s=STG[st];q=H(ib.busy?T('meas'):tx(pr(s.q)));
+    if(!ib.ord.length)ib.ord=shuffle(s.o.map(x=>x.id));
+    o='<div class="steps">'+ib.ord.map(id=>{const x=s.o.find(y=>y.id===id);return `<button class="step opt" data-o="${id}"${ib.busy?' disabled':''}><span><b>${HX(pr(x.t))}</b></span></button>`}).join('')+'</div>';
+  }
+  $('shQ').innerHTML=q;$('shO').innerHTML=o;
+  $('prog').innerHTML=[['h','ms_h'],['d','ms_d'],['v','ms_v'],['o','ms_o'],['f','ms_f']].map(([k,t])=>`<li class="${(k==='f'?S.run:ib.ms[k])?'ok':''}">${HT(t)}</li>`).join('');
+}
+/* ---------- learning: question bank (first option is the right one) ---------- */
+const TOP={rohr:['Rohre und Bördeln','Трубы и развальцовка'],elek:['Elektrik','Электрика'],kond:['Kondensat und Pumpe','Дренаж и насос'],werk:['Monteurhilfe und Schläuche','Коллектор и шланги'],druck:['Druckprobe','Опрессовка'],vak:['Vakuum und Standprobe','Вакуум и проверка'],ibn:['Inbetriebnahme','Пусконаладка'],kreis:['Kältekreis','Холодильный контур']};
+const QB=[
+ {id:'r1',tp:'rohr',q:['Welche Kältemittelleitung ist die dünnere?','Какая фреоновая труба тоньше?'],o:[['Flüssigkeitsleitung (Einspritzleitung)','Жидкостная линия'],['Saugleitung','Всасывающая линия'],['Beide sind gleich dick','Обе одинаковые']],m:['Dünn = Flüssigkeitsleitung, dick = Saugleitung.','Тонкая = жидкостная, толстая = всасывающая.']},
+ {id:'r2',tp:'rohr',q:['Wie viel mm sind 1/4 Zoll?','Сколько мм в 1/4 дюйма?'],o:[['6,35 mm','6,35 мм'],['4,0 mm','4,0 мм'],['9,52 mm','9,52 мм'],['12,70 mm','12,70 мм']],m:['1 Zoll = 25,4 mm. 1/4″ = 6,35 mm.','1 дюйм = 25,4 мм. 1/4″ = 6,35 мм.']},
+ {id:'r3',tp:'rohr',q:['Wie viel mm sind 3/8 Zoll?','Сколько мм в 3/8 дюйма?'],o:[['9,52 mm','9,52 мм'],['6,35 mm','6,35 мм'],['3,8 mm','3,8 мм'],['12,70 mm','12,70 мм']],m:['3/8″ = 9,52 mm. Das ist hier die Saugleitung.','3/8″ = 9,52 мм. Здесь это всасывающая линия.']},
+ {id:'r4',tp:'rohr',q:['Womit längst du das Kupferrohr ab?','Чем режешь медную трубу?'],o:[['Rohrabschneider','Труборезом'],['Metallsäge','Ножовкой по металлу'],['Winkelschleifer (Flex)','Болгаркой']],m:['Rohrabschneider: gerader Schnitt, keine Späne.','Труборез: ровный срез, без стружки.']},
+ {id:'r5',tp:'rohr',q:['Warum hältst du die Rohröffnung beim Entgraten nach unten?','Почему при снятии заусенцев держишь трубу отверстием вниз?'],o:[['Damit keine Späne ins Rohr fallen','Чтобы стружка не попала в трубу'],['Damit es schneller geht','Чтобы было быстрее'],['Damit Öl herausläuft','Чтобы вытекло масло']],m:['Späne im Kreislauf schaden Verdichter und Ventilen.','Стружка в контуре вредит компрессору и вентилям.']},
+ {id:'r6',tp:'rohr',q:['Wann schiebst du die Bördelmutter auf?','Когда надеваешь накидную гайку?'],o:[['Vor dem Bördeln','До развальцовки'],['Nach dem Bördeln','После развальцовки'],['Nach dem Anziehen','После затяжки']],m:['Erst Mutter drauf, dann bördeln. Sonst neu abschneiden.','Сначала гайка, потом развальцовка. Иначе отрезать заново.']},
+ {id:'r7',tp:'rohr',q:['Womit ziehst du die Bördelverbindung an?','Чем затягиваешь развальцовку?'],o:[['Drehmomentschlüssel nach Herstellerwert','Динамометрическим ключом по данным производителя'],['Rohrzange, so fest wie möglich','Трубным ключом как можно сильнее'],['Gabelschlüssel nach Gefühl','Рожковым ключом на глаз']],m:['Zu fest reißt der Bördel, zu locker ist er undicht.','Слишком сильно — развальцовка треснет, слабо — будет течь.']},
+ {id:'r8',tp:'rohr',q:['Woran erkennst du einen guten Bördel?','Как выглядит хорошая развальцовка?'],o:[['Rund, glatt, ohne Risse','Ровная, гладкая, без трещин'],['Leicht schief ist egal','Немного кривая — не страшно'],['Möglichst dünn ausgezogen','Как можно тоньше растянута']],m:['Bördel immer prüfen: rund, glatt, rissfrei.','Развальцовку всегда проверять: ровная, гладкая, без трещин.']},
+ {id:'e1',tp:'elek',q:['Welche Farbe hat der Schutzleiter PE?','Какого цвета защитный проводник PE?'],o:[['Grün-gelb','Жёлто-зелёный'],['Blau','Синий'],['Schwarz','Чёрный']],m:['Grün-gelb ist immer und nur PE.','Жёлто-зелёный — всегда и только PE.']},
+ {id:'e2',tp:'elek',q:['Welche Ader ist der Neutralleiter N?','Какая жила — нейтраль N?'],o:[['Blau','Синяя'],['Braun','Коричневая'],['Grau','Серая']],m:['Blau = N. Blau nie für etwas anderes nehmen, wenn ein N da ist.','Синяя = N. Не использовать синюю для другого, если есть N.']},
+ {id:'e3',tp:'elek',q:['Was passiert, wenn 230 V auf S1/S2 kommen?','Что будет, если на S1/S2 попадёт 230 В?'],o:[['Die Platine wird zerstört','Плата сгорит'],['Die Anlage läuft langsamer','Система работает медленнее'],['Nichts, das hält die aus','Ничего, она выдержит']],m:['S1/S2 ist Kommunikation. Nie Netzspannung drauf.','S1/S2 — это связь. Никогда не подавать туда сеть.']},
+ {id:'e4',tp:'elek',q:['Was kann passieren, wenn S1 und S2 vertauscht sind?','Что может быть, если перепутать S1 и S2?'],o:[['Je nach Hersteller ein Kommunikationsfehler','В зависимости от производителя — ошибка связи'],['Ein Kurzschluss im Außengerät','Короткое замыкание в наружном блоке'],['Die Anlage kühlt stärker','Система охлаждает сильнее']],m:['Immer 1:1 klemmen: gleiche Bezeichnung auf gleiche Klemme.','Всегда подключать 1:1: одинаковое обозначение на одинаковую клемму.']},
+ {id:'e5',tp:'elek',q:['Woher bekommt das Außengerät in diesem Trainer seine Spannung?','Откуда в этом тренажёре наружный блок получает питание?'],o:[['Netzzuleitung aus der Unterverteilung','Кабель питания из электрощита'],['Vom Innengerät','От внутреннего блока'],['Über S1/S2','Через S1/S2']],m:['Netz → Außengerät, Außengerät → Innengerät über die Verbindungsleitung. Je nach Hersteller anders.','Сеть → наружный блок, наружный → внутренний через межблочный кабель. У производителей бывает по-разному.']},
+ {id:'e6',tp:'elek',q:['Was ist vor dem ersten Einschalten Pflicht?','Что обязательно перед первым включением?'],o:[['Elektrik prüfen: Klemmen fest, PE durchgängig, Isolation messen','Проверить электрику: клеммы, PE, изоляцию'],['Nur die Fernbedienung testen','Только проверить пульт'],['Nichts, das Gerät schützt sich selbst','Ничего, блок сам себя защитит']],m:['Nie ungeprüft einschalten.','Никогда не включать без проверки.']},
+ {id:'e7',tp:'elek',q:['Die Phase liegt auf PE. Was bedeutet das?','Фаза попала на PE. Что это значит?'],o:[['Gehäuse kann unter Spannung stehen: Lebensgefahr','Корпус может быть под напряжением: опасно для жизни'],['Das Gerät läuft normal','Блок работает нормально'],['Nur die Anzeige spinnt','Только дисплей глючит']],m:['PE schützt Menschen. Fehler am PE = Lebensgefahr.','PE защищает людей. Ошибка на PE = опасность для жизни.']},
+ {id:'e8',tp:'elek',q:['Wie viele Adern hat die Verbindungsleitung hier?','Сколько жил у межблочного кабеля здесь?'],o:[['5: L, N, PE, S1, S2','5: L, N, PE, S1, S2'],['3: L, N, PE','3: L, N, PE'],['4: L, N, S1, S2','4: L, N, S1, S2']],m:['5G1,5: L, N, PE, S1, S2.','5×1,5: L, N, PE, S1, S2.']},
+ {id:'k1',tp:'kond',q:['Wie verlegst du den Kondensatschlauch?','Как прокладываешь дренажный шланг?'],o:[['Mit Gefälle, ohne Durchhänger','С уклоном, без провисаний'],['Mit Steigung','С подъёмом'],['Egal, Hauptsache dicht','Неважно, главное герметично']],m:['Wasser läuft nur bergab.','Вода течёт только вниз.']},
+ {id:'k2',tp:'kond',q:['Wo kommt der Kondensatschlauch vom Innengerät hin?','Куда идёт дренажный шланг от внутреннего блока?'],o:[['Zulauf der Pumpe (dick)','На вход насоса (толстый)'],['Druckausgang der Pumpe (dünn)','На выход насоса (тонкий)'],['Serviceanschluss','На сервисный порт']],m:['Dick = Zulauf, dünn = Druckseite zum Abwasser.','Толстый = вход, тонкий = напорная сторона к канализации.']},
+ {id:'k3',tp:'kond',q:['Wie bekommt die Kondensatpumpe bei uns Strom?','Как у нас подключают питание дренажного насоса?'],o:[['Parallel an L, N, PE vom Innengerät','Параллельно на L, N, PE внутреннего блока'],['Eigene Leitung aus der Unterverteilung','Отдельная линия из щита'],['Über S1/S2','Через S1/S2']],m:['Die Pumpe braucht nur ein paar Watt: parallel am Innengerät.','Насосу нужно всего несколько ватт: параллельно к внутреннему блоку.']},
+ {id:'k4',tp:'kond',q:['Wie testest du die Kondensatpumpe?','Как проверяешь дренажный насос?'],o:[['Wasser in die Kondensatwanne gießen und schauen, ob sie abpumpt','Налить воду в поддон и проверить, откачивает ли'],['Nur hören, ob sie brummt','Только послушать, гудит ли'],['Gar nicht, die läuft schon','Никак, он и так работает']],m:['Immer mit Wasser testen, bevor du gehst.','Всегда проверять водой перед уходом.']},
+ {id:'k5',tp:'kond',q:['Wofür ist der Siphon am Abwasser?','Зачем сифон на канализации?'],o:[['Gegen Kanalgeruch','Против запаха канализации'],['Damit das Wasser schneller fließt','Чтобы вода текла быстрее'],['Als Druckausgleich für die Pumpe','Для выравнивания давления насоса']],m:['Siphon = Geruchsverschluss.','Сифон = гидрозатвор от запаха.']},
+ {id:'w1',tp:'werk',q:['Welcher Schlauch kommt an den Serviceanschluss?','Какой шланг идёт на сервисный порт?'],o:[['Blau (LOW)','Синий (LOW)'],['Rot (HIGH)','Красный (HIGH)'],['Gelb','Жёлтый']],m:['Ein Serviceanschluss an der Saugseite: blau.','Один сервисный порт на всасывающей стороне: синий.']},
+ {id:'w2',tp:'werk',q:['Wofür ist der gelbe Schlauch?','Для чего жёлтый шланг?'],o:[['Mitte: erst Stickstoff, dann Vakuumpumpe','Середина: сначала азот, потом вакуумный насос'],['Hochdruckseite','Сторона высокого давления'],['Kondensatwasser','Для конденсата']],m:['Gelb = Service: erst Stickstoff, dann Vakuumpumpe.','Жёлтый = сервис: сначала азот, потом вакуумный насос.']},
+ {id:'w3',tp:'werk',q:['Wie viele Serviceanschlüsse hat ein normales Mono-Split?','Сколько сервисных портов у обычной сплит-системы?'],o:[['Einen','Один'],['Zwei','Два'],['Vier','Четыре']],m:['Darum brauchst du den roten Schlauch hier nicht.','Поэтому красный шланг здесь не нужен.']},
+ {id:'w4',tp:'werk',q:['Was misst die LOW-Seite der Monteurhilfe?','Что измеряет сторона LOW коллектора?'],o:[['Niederdruck','Низкое давление'],['Hochdruck','Высокое давление'],['Temperatur','Температуру']],m:['LOW = blau = Niederdruck.','LOW = синий = низкое давление.']},
+ {id:'w5',tp:'werk',q:['Was muss weg, bevor du die Vakuumpumpe anschließt?','Что нужно убрать перед подключением вакуумного насоса?'],o:[['Der Stickstoffdruck','Давление азота'],['Das Öl in der Pumpe','Масло в насосе'],['Die Ventilkappen','Колпачки вентилей']],m:['Überdruck drückt das Öl aus der Vakuumpumpe.','Избыточное давление выдавит масло из вакуумного насоса.']},
+ {id:'d1',tp:'druck',q:['Womit machst du die Druckprobe?','Чем делаешь опрессовку?'],o:[['Mit trockenem Stickstoff','Сухим азотом'],['Mit Druckluft','Сжатым воздухом'],['Mit Kältemittel','Хладагентом']],m:['Druckluft bringt Feuchte und Öl in den Kreislauf.','Сжатый воздух заносит в контур влагу и масло.']},
+ {id:'d2',tp:'druck',q:['Wo findest du den maximalen Prüfdruck?','Где найти максимальное давление опрессовки?'],o:[['Auf dem Typenschild (PS)','На табличке (PS)'],['Auf dem Kupferrohr','На медной трубе'],['Auf der Fernbedienung','На пульте']],m:['Nie über PS vom Typenschild.','Никогда выше PS с таблички.']},
+ {id:'d3',tp:'druck',q:['4,15 MPa sind wie viel bar?','Сколько бар в 4,15 МПа?'],o:[['41,5 bar','41,5 бар'],['4,15 bar','4,15 бар'],['415 bar','415 бар']],m:['1 MPa = 10 bar.','1 МПа = 10 бар.']},
+ {id:'d4',tp:'druck',q:['Wie lange beobachtest du den Druck in diesem Trainer?','Сколько наблюдаешь давление в этом тренажёре?'],o:[['15 Minuten','15 минут'],['1 Minute','1 минуту'],['Gar nicht, gleich weiter','Нисколько, сразу дальше']],m:['Ohne Haltezeit siehst du kein Leck. Herstellerangabe beachten.','Без выдержки утечку не увидишь. Смотри инструкцию производителя.']},
+ {id:'d5',tp:'druck',q:['Der Druck fällt während der Haltezeit. Was bedeutet das?','Давление падает во время выдержки. Что это значит?'],o:[['Leck','Утечка'],['Feuchtigkeit','Влага'],['Alles normal','Всё нормально']],m:['Druck fällt = Leck. Dann Lecksuchspray an alle Bördel.','Давление падает = утечка. Тогда пена на все развальцовки.']},
+ {id:'d6',tp:'druck',q:['Sind die Absperrventile bei der Druckprobe offen oder zu?','Сервисные вентили при опрессовке открыты или закрыты?'],o:[['Zu','Закрыты'],['Offen','Открыты'],['Egal','Неважно']],m:['Ventile zu: Das Kältemittel bleibt im Außengerät.','Вентили закрыты: хладагент остаётся в наружном блоке.']},
+ {id:'v1',tp:'vak',q:['Wie viel mbar sind 500 Micron?','Сколько мбар в 500 микрон?'],o:[['Etwa 0,67 mbar','Около 0,67 мбар'],['5 mbar','5 мбар'],['50 mbar','50 мбар']],m:['500 Micron ≈ 0,67 mbar.','500 микрон ≈ 0,67 мбар.']},
+ {id:'v2',tp:'vak',q:['Welches Zielvakuum gilt in diesem Trainer?','Какой целевой вакуум в этом тренажёре?'],o:[['Unter 500 Micron (0,67 mbar)','Ниже 500 микрон (0,67 мбар)'],['Unter 5000 Micron','Ниже 5000 микрон'],['1 bar','1 бар']],m:['Ziel unter 500 Micron. Herstellerangabe geht vor.','Цель — ниже 500 микрон. Инструкция производителя важнее.']},
+ {id:'v3',tp:'vak',q:['Warum evakuierst du?','Зачем вакуумировать?'],o:[['Um Luft und Feuchte herauszuholen','Чтобы удалить воздух и влагу'],['Um Kältemittel zu sparen','Чтобы сэкономить хладагент'],['Damit der Lüfter leiser läuft','Чтобы вентилятор работал тише']],m:['Feuchte im Kreislauf bildet Säure und Eis.','Влага в контуре образует кислоту и лёд.']},
+ {id:'v4',tp:'vak',q:['Standprobe: Der Druck steigt und bleibt dann stehen. Was ist das?','Проверка вакуума: давление растёт и потом стоит. Что это?'],o:[['Feuchtigkeit','Влага'],['Leck','Утечка'],['Alles in Ordnung','Всё в порядке']],m:['Steigt und bleibt stehen = Feuchtigkeit.','Растёт и останавливается = влага.']},
+ {id:'v5',tp:'vak',q:['Standprobe: Der Druck steigt immer weiter. Was ist das?','Проверка вакуума: давление растёт всё время. Что это?'],o:[['Leck','Утечка'],['Feuchtigkeit','Влага'],['Normal','Норма']],m:['Steigt immer weiter = Leck.','Растёт постоянно = утечка.']},
+ {id:'v6',tp:'vak',q:['Feuchtigkeit im System. Was tust du?','В системе влага. Что делаешь?'],o:[['Vakuum mit Stickstoff brechen und neu evakuieren','Сбросить вакуум азотом и вакуумировать заново'],['Ventile öffnen','Открыть вентили'],['Kältemittel nachfüllen','Дозаправить хладагент']],m:['Brechen, neu evakuieren, Leitungen ggf. anwärmen.','Сбросить, вакуумировать заново, при необходимости прогреть трубы.']},
+ {id:'v7',tp:'vak',q:['Warum dauert Evakuieren bei Kälte länger?','Почему на холоде вакуумирование дольше?'],o:[['Feuchte verdampft bei Kälte schlechter','На холоде влага хуже испаряется'],['Die Pumpe läuft langsamer','Насос работает медленнее'],['Die Rohre schrumpfen','Трубы сжимаются']],m:['Kalt = länger evakuieren, Leitungen ggf. anwärmen.','Холодно = дольше вакуумировать, трубы можно прогреть.']},
+ {id:'i1',tp:'ibn',q:['Was öffnest du nach dem Vakuum?','Что открываешь после вакуума?'],o:[['Die Absperrventile mit Inbus','Сервисные вентили шестигранником'],['HIGH an der Monteurhilfe','HIGH на коллекторе'],['Den Kondensatschlauch','Дренажный шланг']],m:['LOW zu, dann Absperrventile ganz auf.','Закрыть LOW, потом полностью открыть вентили.']},
+ {id:'i2',tp:'ibn',q:['Warum ziehst du die Ventilkappen immer fest?','Зачем всегда затягивать колпачки вентилей?'],o:[['Sie sind die zweite Dichtung','Это второе уплотнение'],['Nur wegen der Optik','Только для красоты'],['Gegen Diebstahl','От кражи']],m:['Kappen = zweite Dichtung.','Колпачки = второе уплотнение.']},
+ {id:'i3',tp:'ibn',q:['Warum isolierst du die Rohre?','Зачем утеплять трубы?'],o:[['Gegen Schwitzwasser und Energieverlust','От конденсата и потерь энергии'],['Gegen Lärm','От шума'],['Damit es schöner aussieht','Для красоты']],m:['Kalte Leitung ohne Isolierung tropft.','Холодная труба без утеплителя капает.']},
+ {id:'i4',tp:'ibn',q:['Darfst du einschalten, bevor die Ventile offen sind?','Можно включать, пока вентили закрыты?'],o:[['Nein','Нет'],['Ja','Да'],['Nur kurz','Только ненадолго']],m:['Nie gegen geschlossene Ventile.','Никогда при закрытых вентилях.']},
+ {id:'i5',tp:'ibn',q:['Wonach füllst du Kältemittel nach?','Как дозаправляешь хладагент?'],o:[['Nach Herstellerangabe und Leitungslänge, gewogen','По инструкции и длине трассы, со взвешиванием'],['Nach Gefühl','На глаз'],['Bis das Manometer 10 bar zeigt','Пока манометр не покажет 10 бар']],m:['Nachfüllen nur gewogen nach Herstellerangabe.','Дозаправка только со взвешиванием по инструкции.']},
+ {id:'c1',tp:'kreis',q:['Welches Bauteil verdichtet das Kältemittel?','Какая деталь сжимает хладагент?'],o:[['Verdichter','Компрессор'],['Verflüssiger','Конденсатор'],['Verdampfer','Испаритель']],m:['Der Verdichter ist das Herz der Anlage.','Компрессор — сердце системы.']},
+ {id:'c2',tp:'kreis',q:['Wo gibt das Kältemittel beim Kühlen die Wärme ab?','Где хладагент отдаёт тепло при охлаждении?'],o:[['Im Verflüssiger im Außengerät','В конденсаторе наружного блока'],['Im Verdampfer im Innengerät','В испарителе внутреннего блока'],['Im Verdichter','В компрессоре']],m:['Kühlen: Die Wärme geht draußen raus.','Охлаждение: тепло уходит на улицу.']},
+ {id:'c3',tp:'kreis',q:['Wo nimmt das Kältemittel beim Kühlen die Wärme aus dem Raum auf?','Где хладагент забирает тепло из комнаты при охлаждении?'],o:[['Im Verdampfer im Innengerät','В испарителе внутреннего блока'],['Im Verflüssiger','В конденсаторе'],['Im Expansionsventil','В расширительном вентиле']],m:['Verdampfer = innen, nimmt Wärme auf.','Испаритель = внутри, забирает тепло.']},
+ {id:'c4',tp:'kreis',q:['Was macht das Expansionsventil (EEV)?','Что делает расширительный вентиль (ЭРВ)?'],o:[['Es senkt den Druck, das Kältemittel wird kalt','Снижает давление, хладагент становится холодным'],['Es erhöht den Druck','Повышает давление'],['Es filtert Öl','Фильтрует масло']],m:['EEV: Druck runter, Kältemittel kalt.','ЭРВ: давление вниз, хладагент холодный.']},
+ {id:'c5',tp:'kreis',q:['Warum ist die dünne Leitung in diesem Gerät beim Kühlen kalt?','Почему тонкая труба в этом блоке холодная при охлаждении?'],o:[['Das EEV sitzt im Außengerät, das Kältemittel ist schon entspannt','ЭРВ стоит в наружном блоке, хладагент уже дросселирован'],['Weil sie dünn ist','Потому что она тонкая'],['Wegen der Isolierung','Из-за утеплителя']],m:['EEV außen: Die Einspritzleitung führt schon kaltes Kältemittel.','ЭРВ снаружи: по жидкостной линии уже идёт холодный хладагент.']},
+ {id:'c6',tp:'kreis',q:['Was strömt in der Saugleitung?','Что течёт по всасывающей линии?'],o:[['Gasförmiges Kältemittel zurück zum Verdichter','Газообразный хладагент обратно к компрессору'],['Flüssiges Kältemittel','Жидкий хладагент'],['Kondenswasser','Конденсат']],m:['Saugleitung = Sauggas zum Verdichter.','Всасывающая линия = газ к компрессору.']}
+];
+const QBI=Object.fromEntries(QB.map(q=>[q.id,q]));
+let LK={};try{LK=JSON.parse(localStorage.getItem('mt-lk')||'{}')||{}}catch(e){LK={}}
+const saveLK=()=>{try{localStorage.setItem('mt-lk',JSON.stringify(LK))}catch(e){}};
+let qz=null,pq=null;
+const qScore=q=>{const r=LK[q.id];if(!r)return 0;if(r.b===0)return 1;return r.b+1+(r.b>=3?8:0)};
+function plan(){
+  const sc=tp=>{const qs=QB.filter(q=>q.tp===tp);return qs.filter(q=>!LK[q.id]).length*2+qs.filter(q=>LK[q.id]&&LK[q.id].b===0).length*3+Math.random()};
+  return Object.keys(TOP).map(tp=>[tp,sc(tp)]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);
+}
+function quiz(tp,force){
+  if(!S||qz||fx)return;
+  const s=S.q;if(!s.plan)s.plan=plan();
+  if(s.n>=4||s.tp[tp]||(!force&&!s.plan.includes(tp)))return;
+  if(!force&&tp!=='kreis'&&Math.random()>.5)return;
+  const pool=QB.filter(q=>q.tp===tp).sort((a,b)=>qScore(a)-qScore(b)||((LK[a.id]||{}).t||0)-((LK[b.id]||{}).t||0));
+  const q=pool[0];if(!q)return;
+  if(!force&&qScore(q)>=11&&Math.random()<.75)return;
+  s.n++;s.tp[tp]=1;
+  qz={id:q.id,ord:shuffle(q.o.map((_,i)=>i)),ans:null};
+}
+function answerQ(i){
+  if(!qz||qz.ans!==null)return;
+  qz.ans=i;const ok=i===0,r=LK[qz.id]||{b:0,a:0,r:0,t:0};
+  LK[qz.id]={b:ok?Math.min(3,(r.a?r.b:0)+1):0,a:r.a+1,r:r.r+(ok?1:0),t:Date.now()};saveLK();
+  S.qs.a++;if(ok)S.qs.r++;
+  const q=QBI[qz.id];log('raw',{p:[(ok?'✓ ':'✗ ')+q.q[0],(ok?'✓ ':'✗ ')+q.q[1]]},ok?'ok':'err');
+  render();
+}
+function renderQuiz(){
+  const d=$('qz');if(!qz){d.hidden=true;return}
+  const q=QBI[qz.id];d.hidden=false;
+  $('qTop').textContent=Ts('qTop',{tp:q.tp});
+  $('qT').innerHTML=HX(q.q);
+  $('qO').innerHTML=qz.ord.map(i=>{const c=qz.ans===null?'':i===0?' right':i===qz.ans?' wrong':'';return `<button class="step opt${c}" data-a="${i}"${qz.ans!==null?' disabled':''}><span><b>${HX(q.o[i])}</b></span></button>`}).join('');
+  $('qF').innerHTML=qz.ans===null?'':`<p class="${qz.ans===0?'ok':'err'}">${HT(qz.ans===0?'q_ok':'q_no')}</p><div class="memo"><b>${Ts('merke')}</b> ${HX(q.m)}</div>`;
+  $('qN').hidden=qz.ans===null;
+}
+
+/* ---------- built-in guide (same content as the written guide) ---------- */
+const GUIDE=[
+ {h:['Kurz erklärt','Коротко'],intro:[['Mit dem Trainer übst du Montage und Inbetriebnahme einer Split-Klimaanlage. Du kannst nichts kaputt machen. Fehler sind erlaubt: Aus Fehlern lernst du.','На тренажёре ты учишься монтажу и запуску сплит-системы. Сломать ничего нельзя. Ошибки разрешены: на ошибках учатся.']],
+  ol:[['**Montage:** Leitungen, Kondensat & Pumpe, Elektrik. Die Reihenfolge bestimmst du.','**Монтаж:** трубы, дренаж и насос, электрика. Порядок выбираешь сам.'],['**Inbetriebnahme:** Druckprobe, Vakuum, Probelauf.','**Пусконаладка:** опрессовка, вакуум, пробный пуск.']]},
+ {h:['1. Starten','1. Запуск'],ol:[
+  ['Tippe oben rechts auf **Menü**.','Нажми справа вверху **Menü** (Меню).'],
+  ['Wähle die Sprache: **DE**, **RU** oder **DE+RU**. Bei DE+RU steht Deutsch groß und Russisch klein darunter. So lernst du die deutschen Fachwörter.','Выбери язык: **DE**, **RU** или **DE+RU**. В DE+RU сверху крупно немецкий, снизу мелко русский. Так ты учишь немецкие слова.'],
+  ['Wähle den Modus: **Lernen** zeigt Tipps, **Prüfung** zeigt keine Tipps. Fang immer mit Lernen an.','Выбери режим: **Обучение** — с подсказками, **Экзамен** — без подсказок. Начинай всегда с обучения.'],
+  ['Schließe das Menü mit ✕.','Закрой меню крестиком ✕.']]},
+ {h:['2. Die Übersicht','2. Обзор'],intro:[['Die Startseite zeigt die ganze Anlage: Innengerät, Außengerät, Kondensatpumpe und Unterverteilung.','Главная страница показывает всю систему: внутренний блок, наружный блок, дренажный насос и электрощит.']],ul:[
+  ['**Blass und gestrichelt** = fehlt noch. **Kräftig** = schon montiert.','**Бледно и пунктиром** = ещё нет. **Ярко** = уже смонтировано.'],
+  ['**Ampel oben:** rot = Anlage aus, grün = Anlage läuft. Daneben stehen deine Fehler und die Zeit.','**Лампа сверху:** красная = выключено, зелёная = работает. Рядом — твои ошибки и время.'],
+  ['**Bereich wählen:** Tippe im Bild oder unten auf Leitungen, Kondensat & Pumpe oder Elektrik. Die Reihenfolge bestimmst du, wie auf der Baustelle.','**Выбери участок:** нажми на картинке или внизу: трубы, дренаж и насос, электрика. Порядок выбираешь сам, как на объекте.'],
+  ['**Zurück:** Mit **← Übersicht** kommst du immer zur Startseite.','**Назад:** кнопка **← Übersicht** (Обзор) всегда ведёт на главную.']]},
+ {h:['3. So montierst du ein Teil','3. Как установить деталь'],intro:[['Das geht in jedem Bereich gleich.','Во всех участках одинаково.']],ol:[
+  ['Tippe unten auf ein Teil, zum Beispiel „Saugleitung“. Es bekommt einen blauen Rahmen.','Нажми внизу на деталь, например «Всасывающая линия». Вокруг появится синяя рамка.'],
+  ['Tippe im Bild auf den ersten Anschluss. Im Lernmodus blinken die passenden Anschlüsse blau.','Нажми на картинке на первое место подключения. В режиме обучения подходящие места мигают синим.'],
+  ['Tippe auf den zweiten Anschluss am anderen Gerät. Jetzt ist das Teil eingebaut.','Нажми на второе место на другом устройстве. Теперь деталь установлена.'],
+  ['Oben steht, ob es geklappt hat: grün = gut, rot = falsch, mit Erklärung.','Сверху видно, получилось ли: зелёный = хорошо, красный = ошибка, с объяснением.'],
+  ['Falsch eingebaut? Tippe zweimal unten auf das Teil. Dann ist es wieder ausgebaut.','Установил неправильно? Нажми два раза на деталь внизу. Она снимется.']],
+  outro:[['**Tipp:** Tippe ohne Teil auf einen Anschluss. Dann steht oben, was das ist.','**Совет:** нажми на место подключения без детали. Сверху появится, что это.']]},
+ {h:['4. Leitungen','4. Трубы'],ul:[
+  ['**Dünne Leitung** 1/4″ = 6,35 mm = Flüssigkeitsleitung. **Dicke Leitung** 3/8″ = 9,52 mm = Saugleitung.','**Тонкая труба** 1/4″ = 6,35 мм = жидкостная линия. **Толстая труба** 3/8″ = 9,52 мм = всасывающая линия.'],
+  ['Dünn an dünn, dick an dick. Sonst kommt „Passt nicht“.','Тонкая к тонкой, толстая к толстой. Иначе будет «Не подходит».'],
+  ['Nach dem Anschließen kommt das **Bördeln**. Tippe die Arbeitsschritte in der richtigen Reihenfolge an. Die Schritte stehen durcheinander.','После подключения — **развальцовка**. Нажимай рабочие шаги в правильном порядке. Шаги перемешаны.'],
+  ['**Merke:** erst die Bördelmutter aufschieben, dann bördeln.','**Запомни:** сначала надеть накидную гайку, потом развальцевать.']]},
+ {h:['5. Kondensat & Pumpe','5. Дренаж и насос'],ol:[
+  ['**Kondensatschlauch** (dick): vom Innengerät zum Zulauf der Pumpe.','**Дренажный шланг** (толстый): от внутреннего блока ко входу насоса.'],
+  ['**Druckschlauch** (dünn): von der Pumpe zum Abwasser.','**Напорный шланг** (тонкий): от насоса к канализации.'],
+  ['**Pumpenkabel:** 3 Adern von L, N und PE am Innengerät zur Pumpe. An L, N und PE dürfen 2 Adern in eine Klemme.','**Кабель насоса:** 3 жилы от L, N и PE внутреннего блока к насосу. На L, N и PE можно 2 жилы в одну клемму.']]},
+ {h:['6. Elektrik','6. Электрика'],ol:[
+  ['Wähle zuerst die Leitung: **Verbindung** (Innengerät ↔ Außengerät) oder **Netz** (Unterverteilung ↔ Außengerät).','Сначала выбери кабель: **Межблочный** (внутренний ↔ наружный блок) или **Питание** (электрощит ↔ наружный блок).'],
+  ['Dann wähle eine Ader und klemme sie an. Immer gleiche Bezeichnung auf gleiche Klemme: L auf L, N auf N.','Потом выбери жилу и подключи. Всегда одинаковое обозначение на одинаковую клемму: L на L, N на N.'],
+  ['Ob alles stimmt, prüft das Programm erst später beim Schritt „Elektrik prüfen“. Falsche Adern blinken dann rot.','Правильность программа проверит позже, в шаге «Проверить электрику». Неправильные жилы будут мигать красным.']],
+  tab:[[['grün-gelb','жёлто-зелёная'],'PE'],[['blau','синяя'],'N'],[['braun','коричневая'],'L'],[['schwarz','чёрная'],'S1'],[['grau','серая'],'S2']],
+  outro:[['S1 und S2 sind die Kommunikation. **Nie 230 V auf S1 oder S2!**','S1 и S2 — это связь. **Никогда не подавать 230 В на S1 или S2!**']]},
+ {h:['7. Inbetriebnahme','7. Пусконаладка'],intro:[['Dieser Teil geht erst, wenn alles montiert ist. Tippe dann in der Übersicht auf **Inbetriebnahme**.','Эта часть доступна, только когда всё смонтировано. Тогда нажми в обзоре **Пусконаладка**.']],ol:[
+  ['**Schläuche anschließen:** Blau von LOW an den Serviceanschluss. Gelb von der Mitte an die Stickstoffflasche. Rot brauchst du nicht.','**Подключи шланги:** синий от LOW к сервисному порту. Жёлтый от середины к баллону азота. Красный не нужен.'],
+  ['**Typenschild lesen:** PS steht in MPa. MPa × 10 = Prüfdruck in bar. Beispiel: 4,0 MPa = 40 bar.','**Прочитай табличку:** PS указано в МПа. МПа × 10 = давление опрессовки в бар. Пример: 4,0 МПа = 40 бар.'],
+  ['**Druckprobe:** Wähle die richtige Antwort und schau auf die Anzeige. Fällt der Druck, ist ein Leck da.','**Опрессовка:** выбери правильный ответ и смотри на дисплей. Если давление падает — есть утечка.'],
+  ['**Umstecken:** Stickstoff ablassen. Dann den gelben Schlauch antippen (= abnehmen) und an die Vakuumpumpe anschließen.','**Переставить:** сбросить азот. Потом нажать на жёлтый шланг (= снять) и подключить к вакуумному насосу.'],
+  ['**Evakuieren:** bis unter 500 Micron (0,67 mbar). Danach kommt die Standprobe.','**Вакуумирование:** ниже 500 микрон (0,67 мбар). Потом проверка вакуума.'],
+  ['**Standprobe lesen:** steigt kaum = in Ordnung. Steigt und bleibt stehen = Feuchtigkeit. Steigt immer weiter = Leck.','**Оцени проверку:** почти не растёт = порядок. Растёт и останавливается = влага. Растёт всё время = утечка.'],
+  ['**Fertig machen:** Ventile öffnen, Kappen drauf, dann die letzten Schritte in der richtigen Reihenfolge bis zum Probelauf.','**Завершение:** открыть вентили, надеть колпачки, потом последние шаги по порядку до пробного пуска.'],
+  ['Wird die Ampel grün, läuft die Anlage. Geschafft!','Лампа зелёная — система работает. Готово!']],
+  outro:[['**Achtung:** Leck und Feuchtigkeit kommen zufällig, jedes Mal anders. Schau genau auf die Anzeige.','**Внимание:** утечка и влага появляются случайно, каждый раз по-разному. Внимательно смотри на дисплей.']]},
+ {h:['8. Fragen, Merkheft, Lernstand','8. Вопросы, шпаргалка, прогресс'],ul:[
+  ['Ab und zu kommt eine Frage zu dem, was du gerade gemacht hast. Pro Durchgang sind es 3 bis 4 Fragen.','Иногда появляется вопрос о том, что ты только что сделал. За одну попытку — 3–4 вопроса.'],
+  ['Lies die Frage in Ruhe und antworte. Danach kommt ein **Merksatz**. Lies ihn genau.','Читай вопрос спокойно и отвечай. Потом появится **правило**. Прочитай его внимательно.'],
+  ['Falsche Antworten kommen später wieder. So lernst du sie sicher.','Вопросы с неправильным ответом вернутся позже. Так ты их точно запомнишь.'],
+  ['**Merkheft** (im Menü): Dort stehen alle Merksätze zum Nachlesen.','**Шпаргалка** (в меню): там все правила, можно перечитать.'],
+  ['**Lernstand** (im Menü): Dort siehst du pro Thema, wie viel du richtig hast. Er wird auf deinem Handy gespeichert.','**Прогресс** (в меню): там видно по каждой теме, сколько правильных ответов. Сохраняется на твоём телефоне.']]},
+ {h:['9. Wenn du nicht weiterkommst','9. Если не получается'],ul:[
+  ['**Beim Antippen passiert nichts:** Erst unten ein Teil wählen, dann den Anschluss im Bild antippen.','**Ничего не происходит:** сначала выбери деталь внизу, потом нажми на место на картинке.'],
+  ['**„Passt nicht“:** Falsche Größe oder falscher Anschluss. Lies die Meldung oben.','**«Не подходит»:** не тот размер или не то место. Прочитай сообщение сверху.'],
+  ['**Inbetriebnahme ist gesperrt:** Es fehlt noch ein Teil. Schau in der Übersicht, wo noch nicht „fertig ✓“ steht.','**Пусконаладка закрыта:** не хватает детали. Посмотри в обзоре, где ещё нет «готово ✓».'],
+  ['**Elektrik hat Fehler:** Geh zu Elektrik. Rot blinkende Adern zweimal antippen (= ausbauen) und richtig neu anklemmen.','**Ошибки в электрике:** зайди в «Электрика». Нажми два раза на жилы, которые мигают красным (= снять), и подключи правильно.'],
+  ['**Alles noch mal von vorn:** Menü → Neu starten.','**Всё сначала:** Меню → Заново.'],
+  ['**Immer noch unklar:** Frag deinen Meister.','**Всё ещё непонятно:** спроси мастера.']]}
+];
+const HB=s=>H(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function guideHTML(open){
+  const li=a=>a.map(x=>`<li>${HB(tx(x))}</li>`).join(''),ps=a=>a?a.map(x=>`<p>${HB(tx(x))}</p>`).join(''):'';
+  const cell=p=>S.lang==='both'?p[0]+' · '+p[1]:p[S.lang==='ru'?1:0];
+  return GUIDE.map((s,i)=>`<details class="gd"${open.includes(i)?' open':''}><summary>${H(tx(s.h))}</summary>${ps(s.intro)}${s.ol?`<ol>${li(s.ol)}</ol>`:''}${s.ul?`<ul>${li(s.ul)}</ul>`:''}${s.tab?`<table class="dim"><thead><tr><th>${H(T('g_ader'))}</th><th>${H(T('g_kl'))}</th></tr></thead><tbody>${s.tab.map(r=>`<tr><td>${esc(cell(r[0]))}</td><td><b>${r[1]}</b></td></tr>`).join('')}</tbody></table>`:''}${ps(s.outro)}</details>`).join('');
+}
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const H=s=>{const p=String(s).split('\n');return esc(p[0])+(p.length>1?`<span class="l2">${esc(p.slice(1).join(' '))}</span>`:'')};
+const HT=(k,a)=>H(T(k,a)),HX=a=>H(tx(a));
+const CABK={verb:['Verbindung 5G1,5','Межблочный 5×1,5'],netz:['Netz 3G2,5','Питание 3×2,5']};
+function status(){
+  if(S.run)return[1,Ts('st_run')];
+  if(S.bad.length)return[0,Ts('st_bad')];
+  if(S.view==='ibn')return[0,Ts('st_ib2',{s:tx(STL[S.ib.stage])})];
+  const miss=PARTS.filter(p=>!S.conn[p.id]).length;
+  return miss?[0,Ts('st_miss',{n:miss})]:[0,Ts('st_mok')];
+}
+const hex=r=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i+Math.PI/6;return (r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1)}).join(' ');
+const sw=p=>p.k==='pipe'?`background:linear-gradient(#eaa673,#b5652a);height:${p.sz==='3/8'?12:7}px`:p.k==='drain'?'background:#eef3f5;border:2px solid #8d9aa3;height:12px':p.k==='press'?'background:#eef3f5;border:2px solid #8d9aa3;height:7px':p.c==='gnge'?'background:repeating-linear-gradient(90deg,#1f9d45 0 7px,#f2cf1d 7px 14px)':`background:${WCOL[p.c]}`;
+const ORDER=['drn','dps','liq','suc','p_gnge','p_bl','p_br','n_gnge','n_bl','n_br','v_gnge','v_bl','v_br','v_sw','v_gr'];
+const VIEWS={
+  rohr:{vb:[150,60,370,860],parts:['liq','suc'],kinds:['pipe']},
+  kond:{vb:[0,130,420,340],parts:['drn','dps','p_gnge','p_bl','p_br'],kinds:['drain','press','term']},
+  elek:{vb:[0,300,450,380],parts:['v_gnge','v_bl','v_br','v_sw','v_gr','n_gnge','n_bl','n_br'],kinds:['term']}
+};
+const SOLL={liq:['i_liq','o_liq'],suc:['i_suc','o_suc'],drn:['i_drn','pu_in'],dps:['pu_out','ab'],v_gnge:['i_PE','o_PE'],v_bl:['i_N','o_N'],v_br:['i_L','o_L'],v_sw:['i_S1','o_S1'],v_gr:['i_S2','o_S2'],n_gnge:['uk_PE','n_PE'],n_bl:['uk_N','n_N'],n_br:['uk_L','n_L'],p_gnge:['i_PE','pu_PE'],p_bl:['i_N','pu_N'],p_br:['i_L','pu_L']};
+const STOP={ps:'druck',fill:'druck',hold:'druck',pd:'druck',pf:'druck',rel:'werk',evac:'vak',stand:'vak',vd:'vak',vfm:'vak',vfl:'vak',open:'ibn',cap:'ibn'};
+const areaN=v=>VIEWS[v].parts.filter(id=>S.conn[id]&&(PART[id].k!=='pipe'||S.fl[id])).length;
+const inVB=(p,vb)=>p.x>=vb[0]-4&&p.x<=vb[0]+vb[2]+4&&p.y>=vb[1]-4&&p.y<=vb[1]+vb[3]+4;
+const ordered=(id,e)=>{const p=PART[id];return(p.k==='drain'||p.k==='press')&&['i_drn','pu_out'].includes(e[1])?[e[1],e[0]]:e};
+const ibnSub=f=>{if(S.run)return f('a_run');if(!montageDone())return f('a_lock');const ib=S.ib;return ib.stage==='h1'&&!Object.keys(ib.hoses).length&&!ib.ms.h?f('a_ready'):f('a_go',{s:f===Ts?txs(STL[ib.stage]):tx(STL[ib.stage])})};
+function badge(x,y,w,t1,t2,ok){return `<g class="bdg${ok?' ok':''}"><rect x="${x}" y="${y}" width="${w}" height="52" rx="12"/><text x="${x+w/2}" y="${y+22}" class="t tm b">${t1}</text><text x="${x+w/2}" y="${y+41}" class="t tm s">${t2}</text></g>`}
+function hotHTML(){
+  const sub=a=>{const n=areaN(a),t=VIEWS[a].parts.length;return[n===t?Ts('a_done'):Ts('a_cnt',{n,t}),n===t]};
+  const [r1,r2]=sub('rohr'),[k1,k2]=sub('kond'),[e1,e2]=sub('elek');
+  return `<g data-go="rohr" class="hs"><rect x="380" y="100" width="140" height="790" class="hz"/>${badge(384,262,134,Ts('a_rohr'),r1,r2)}</g>`
+   +`<g data-go="kond" class="hs"><rect x="0" y="142" width="378" height="170" class="hz"/>${badge(22,148,176,Ts('a_kond'),k1,k2)}</g>`
+   +`<g data-go="elek" class="hs"><rect x="206" y="330" width="196" height="90" class="hz"/><rect x="15" y="375" width="155" height="95" class="hz"/><rect x="20" y="555" width="390" height="100" class="hz"/>${badge(212,430,184,Ts('a_elek'),e1,e2)}</g>`
+   +`<g data-go="ibn" class="hs${montageDone()?'':' lock'}"><rect x="20" y="675" width="380" height="265" class="hz"/>${badge(50,724,230,Ts('a_ibn'),ibnSub(Ts),S.run)}</g>`;
+}
+function renderDock(){
+  const v=S.view;
+  if(v==='hub'){
+    const md=montageDone();
+    $('areas').innerHTML=['rohr','kond','elek'].map(a=>{const n=areaN(a),t=VIEWS[a].parts.length;return `<button class="area${n===t?' ok':''}" data-v="${a}"><b>${HT('a_'+a)}</b><small>${n===t?Ts('a_done'):Ts('a_cnt',{n,t})}</small></button>`}).join('')
+      +`<button class="area ibnb${S.run?' ok':''}" data-v="ibn"${md?'':' aria-disabled="true"'}><b>${HT('a_ibn')}</b><small>${ibnSub(Ts)}</small></button>`;
+  }else if(VIEWS[v]){
+    const A=VIEWS[v];
+    $('aT').innerHTML=HT('a_'+v);$('aC').textContent=`${areaN(v)}/${A.parts.length}`;
+    let parts=A.parts;
+    if(v==='elek'){$('cab').innerHTML=['verb','netz'].map(c=>`<button data-cab="${c}" aria-pressed="${S.cab===c}">${HX(CABK[c])}</button>`).join('');parts=parts.filter(id=>PART[id].cab===S.cab)}
+    else $('cab').innerHTML='';
+    $('chips').innerHTML=parts.map(id=>{const p=PART[id],o=!!S.conn[id];return `<button class="chip${sel===id?' sel':''}${o?' on':''}${rm===id?' rm':''}" data-id="${id}"><span class="sw" style="${sw(p)}"></span><b>${HX(p.name)}</b><small>${o?(rm===id?Ts('rmc'):'✓ '+txs(p.sub)):txs(p.sub)}</small></button>`}).join('');
+  }
+}
+let d2=null,lsr=false;
+function renderD2(){
+  const d=$('d2');if(!d2){d.hidden=true;return}d.hidden=false;
+  let t='',b='';
+  if(d2==='menu'){
+    t=Ts('menu');
+    const seg=(at,vals,cur)=>`<div class="seg">${vals.map(([v,l])=>`<button data-${at}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
+    const dims=[['1/4″','6,35','rdl'],['3/8″','9,52','rds'],['1/2″','12,70',''],['5/8″','15,88',''],['3/4″','19,05','']];
+    b=`<div class="mrow"><span>${HT('lang_l')}</span>${seg('lang',[['de','DE'],['ru','RU'],['both','DE+RU']],S.lang)}</div>`
+     +`<div class="mrow"><span>${HT('mode_l')}</span>${seg('mode',[['lern',HT('lern')],['pruef',HT('pruef')]],S.mode)}</div>`
+     +`<div class="mbtns"><button class="btn" data-d="help">${HT('help')}</button><button class="btn" data-d="merk">${HT('merk')}</button><button class="btn" data-d="lst">${HT('lst')}</button><button class="btn" data-d="reset">${HT('reset')}</button></div>`
+     +`<details><summary>${HT('rd')}</summary><table class="dim"><thead><tr><th>${HT('rdh1')}</th><th>${HT('rdh2')}</th><th>${HT('rdh3')}</th></tr></thead><tbody>${dims.map(r=>`<tr class="${r[2]?'here':''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]?T(r[2]):''}</td></tr>`).join('')}</tbody></table><p class="note">${HT('rdn')}</p></details>`
+     +`<details><summary>${HT('kk')}</summary><ul class="leg">${[['var(--red)','leg1'],['#f08c1e','leg2'],['var(--blue)','leg3'],['#6aa9ef','leg4'],['#3d97f0','leg5']].map(([c,k])=>`<li><i style="background:${c}"></i><span>${HT(k)}</span></li>`).join('')}</ul><p class="note" style="margin-top:10px">${HT('kkn')}</p></details>`
+     +`<details><summary>${HT('mel')}</summary><ul class="log">${S.log.slice(0,15).map(l=>`<li class="${l.k}">${HT(l.id,l.a)}</li>`).join('')||`<li>${HT('empty')}</li>`}</ul></details>`;
+  }else if(d2==='help'){
+    t=Ts('help');b=guideHTML(helpOpen);
+  }else if(d2==='merk'){
+    t=Ts('merk');
+    b=Object.keys(TOP).map(tp=>`<h3>${HX(TOP[tp])}</h3><ul class="memo-l">${QB.filter(q=>q.tp===tp).map(q=>`<li class="${LK[q.id]?'seen':''}">${HX(q.m)}</li>`).join('')}</ul>`).join('');
+  }else if(d2==='lst'){
+    t=Ts('lst');
+    b=`<p class="note">${HT('lstN')}</p>`+(S.qs.a?`<p><b>${HT('winQ',{a:S.qs.a,r:S.qs.r})}</b></p>`:'')
+     +Object.keys(TOP).map(tp=>{const qs=QB.filter(q=>q.tp===tp),rs=qs.map(q=>LK[q.id]).filter(Boolean),a=rs.reduce((x,r)=>x+r.a,0),r=rs.reduce((x,r)=>x+r.r,0),pc=a?Math.round(r/a*100):0,col=!a?'var(--line)':pc>=80?'var(--grn)':pc>=50?'var(--amb)':'var(--red)';
+       return `<div class="lrow"><b>${HX(TOP[tp])}</b> <span class="pc">${a?pc+' %':''}</span><div class="lbar"><i style="width:${a?Math.max(4,pc):0}%;background:${col}"></i></div><small>${a?T('lstRow',{a,r,s:rs.length,t:qs.length}):T('lstNone')}</small></div>`}).join('')
+     +`<button class="btn" data-lsr="1" style="margin-top:14px">${HT(lsr?'lstResQ':'lstRes')}</button>`;
+  }
+  $('d2t').textContent=t;$('d2b').innerHTML=b;
+}
+function render(){
+  const v=S.view,area=VIEWS[v];
+  document.documentElement.lang=S.lang==='ru'?'ru':'de';
+  document.querySelectorAll('[data-t]').forEach(e=>{if(e.closest('svg')||e.hasAttribute('data-one'))e.textContent=Ts(e.dataset.t);else e.innerHTML=HT(e.dataset.t)});
+  document.body.className='v-'+(v==='hub'?'hub':v==='ibn'?'ibn':'area');
+  const [on,t]=status();
+  $('lamp').className='lamp'+(on?' ok':'');$('st').textContent=t;
+  $('msg').innerHTML=msg?HT(msg.id,msg.a):'';$('msg').className=msg?msg.k:'';
+  meta();
+  const vb=area?area.vb:[0,0,520,1000];
+  sc.setAttribute('viewBox',vb.join(' '));sc.style.setProperty('--ar',vb[2]/vb[3]);sc.style.aspectRatio=vb[2]+'/'+vb[3];
+  sc.classList.toggle('run',S.run);sc.classList.toggle('hubv',v==='hub');
+  $('led').setAttribute('fill',S.run?'var(--grn)':S.st.ein?'var(--amb)':'var(--red)');
+  $('pled').setAttribute('fill',S.st.pump?'var(--grn)':S.st.ein?'var(--amb)':'var(--red)');
+  $('lever').setAttribute('y',S.st.ein?385:398);$('lever').setAttribute('fill',S.st.ein?'var(--grn)':'var(--red)');
+  let gh='';
+  if(v==='hub')for(const id of ORDER){
+    if(S.conn[id])continue;const p=PART[id],e=ordered(id,SOLL[id]),d=route(id,e[0],e[1]);
+    const col=S.mode==='lern'?(p.k==='pipe'?'var(--cu)':p.k==='wire'?WCOL[p.c]:'#8d9aa3'):'#8d9aa3';
+    gh+=`<path d="${d}" class="gh" style="stroke:${col};stroke-width:${p.k==='pipe'?(p.sz==='3/8'?8:5):p.k==='wire'?3.5:6}px"/>`;
+  }
+  $('ghost').innerHTML=gh;
+  let c='';
+  for(const id of ORDER){
+    let e=S.conn[id];if(!e)continue;
+    const p=PART[id];e=ordered(id,e);
+    const d=route(id,e[0],e[1]);
+    c+=`<g class="${area&&!area.parts.includes(id)?'dimg':''}">`;
+    if(S.bad.includes(id))c+=`<path d="${d}" class="bad"/>`;
+    if(p.k==='pipe'){
+      c+=S.st.iso?`<path d="${d}" class="iso"/>`:`<path d="${d}" class="cu" style="stroke-width:${p.sz==='3/8'?8:5}px"/><path d="${d}" class="cuh"/>`;
+      c+=`<path d="${d}" class="fx ${id==='liq'?'cold rev':'suc'}"/>`;
+    }else if(p.k==='drain'||p.k==='press'){
+      const w=p.k==='drain'?[10,7]:[7,4];
+      c+=`<path d="${d}" class="dr0" style="stroke-width:${w[0]}px"/><path d="${d}" class="dr" style="stroke-width:${w[1]}px"/><path d="${d}" class="fx wat"/>`;
+    }else c+=`<path d="${d}" class="wh"/><path d="${d}" class="w" style="stroke:${WCOL[p.c]}"/>`+(p.c==='gnge'?`<path d="${d}" class="w gy"/>`:'');
+    c+='</g>';
+  }
+  $('conns').innerHTML=c;
+  const part=sel&&PART[sel];
+  let h='';
+  for(const [k,p] of Object.entries(P)){
+    if(area&&(!area.kinds.includes(p.k)||!inVB(p,vb)))continue;
+    const soft=part&&(part.k==='pipe'?p.k==='pipe':part.k==='wire'?p.k==='term':p.k==='drain'||p.k==='press');
+    const hot=area&&soft&&!full(k)&&k!==first&&(S.mode==='pruef'||!fits(part,p))&&(!first||P[first].dev!==p.dev);
+    h+=`<g class="pt" data-port="${k}" tabindex="${area?0:-1}" role="button" aria-label="${pname(k)}" transform="translate(${p.x} ${p.y})"><circle r="21" class="hit"/>`;
+    if(p.k==='pipe'){const r=p.sz==='3/8'?13:9;h+=`<polygon points="${hex(r)}" class="nut"/><circle r="${(r*.45).toFixed(1)}" class="bore"/>`}
+    else if(p.k==='drain')h+='<circle r="9" class="drp"/>';
+    else if(p.k==='press')h+='<circle r="6" class="drp"/>';
+    else h+=`<rect x="-12" y="-12" width="24" height="24" rx="4" class="tb"/><circle r="6.5" class="scr"/><path d="M-4 -4L4 4" class="slot"/><text y="${p.dir[1]>0?-19:31}" class="t tm tl">${p.l}</text>`;
+    if(area&&k===first)h+='<circle r="18" class="ring first"/>';else if(hot)h+='<circle r="18" class="ring"/>';
+    h+='</g>';
+  }
+  $('ports').innerHTML=h;
+  $('hot').innerHTML=v==='hub'?hotHTML():'';
+  renderDock();
+  render2();
+  $('win').hidden=!S.run;
+  if(S.run){$('wt').innerHTML=HT('winT',{t:fmt(S.t1-S.t0),n:S.err});$('wq').innerHTML=S.qs.a?HT('winQ',{a:S.qs.a,r:S.qs.r}):''}
+  drawFlare();renderQuiz();renderD2();
+  $('helpB').classList.toggle('nudge',nudgeOn);
+}
+const montageDone=()=>PARTS.every(p=>S.conn[p.id])&&!!S.fl.liq&&!!S.fl.suc;
+function setView(v){
+  if(v==='ibn'&&!montageDone()){say('need_m',null,'err');render();return}
+  S.view=v;sel=first=sel2=first2=rm=null;render();
+  const b=$('bar');window.scrollTo({top:v==='hub'?0:b.offsetTop,behavior:'smooth'});
+}
+
+/* ---------- events ---------- */
+let errStreak=0,lastAct=Date.now(),nudgeOn=false,helpOpen=[0,1,2],helpSeen=false;
+try{helpSeen=localStorage.getItem('mt-help')==='1'}catch(e){}
+nudgeOn=!helpSeen;
+function trackMsg(k){if(k==='err')errStreak++;else if(k==='ok')errStreak=0}
+function openHelp(){
+  const v=S.view;
+  helpOpen=!helpSeen?[0,1,2]:v==='hub'?[2,3]:v==='rohr'?[3,4]:v==='kond'?[3,5]:v==='elek'?[3,6]:[7];
+  if(errStreak>=2)helpOpen.push(9);
+  helpSeen=true;try{localStorage.setItem('mt-help','1')}catch(e){}
+  errStreak=0;lastAct=Date.now();nudgeOn=false;d2='help';render();
+  const f=$('d2b').querySelector('details[open]');if(f&&helpOpen[0]>2)f.scrollIntoView({block:'start'});else $('d2b').closest('.box').scrollTop=0;
+}
+document.addEventListener('pointerdown',()=>{lastAct=Date.now()},true);
+sc.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&S.view==='hub'){setView(g.dataset.go);return}const p=e.target.closest('[data-port]');if(p&&VIEWS[S.view])tapPort(p.dataset.port)});
+sc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-port]');if(g&&VIEWS[S.view]){e.preventDefault();tapPort(g.dataset.port)}}});
+sc2.addEventListener('click',e=>{const g=e.target.closest('[data-q]');if(g)tapPort2(g.dataset.q)});
+sc2.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-q]');if(g){e.preventDefault();tapPort2(g.dataset.q)}}});
+$('dock').addEventListener('click',e=>{
+  const b=e.target.closest('[data-v],[data-cab],[data-id],[data-h],[data-o],[data-s]');if(!b)return;const d=b.dataset;
+  if(d.v)setView(d.v);else if(d.cab){S.cab=d.cab;sel=first=rm=null;render()}else if(d.id)tapChip(d.id);else if(d.h)tapChip2(d.h);else if(d.o)tapOpt(d.o);else tapStep(d.s);
+});
+$('dl').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b&&fx)tapFlare(b.dataset.f)});
+$('dx').addEventListener('click',()=>{if(fx)cancelFlare()});
+$('qO').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)answerQ(+b.dataset.a)});
+$('qN').addEventListener('click',()=>{qz=null;render()});
+function restart(m){cancelAnimationFrame(raf);S=fresh(m,S.lang);sel=first=rm=fx=sel2=first2=qz=pq=d2=null;say(m==='pruef'?'rs_p':'rs_l')}
+function setMode(m){S.mode=m;say(m==='lern'?'m_l':'rs_p');render()}
+function setLang(l){S.lang=l;try{localStorage.setItem('mt-lang',l)}catch(e){}say('lang');render()}
+$('menuB').addEventListener('click',()=>{d2='menu';lsr=false;render()});
+$('helpB').addEventListener('click',openHelp);
+$('d2x').addEventListener('click',()=>{d2=null;render()});
+$('d2').addEventListener('click',e=>{if(e.target===$('d2')){d2=null;render()}});
+$('d2b').addEventListener('click',e=>{
+  const b=e.target.closest('[data-lang],[data-mode],[data-d],[data-lsr]');if(!b)return;const d=b.dataset;
+  if(d.lang)setLang(d.lang);else if(d.mode)setMode(d.mode);
+  else if(d.d==='reset'){restart(S.mode);render()}
+  else if(d.d==='help')openHelp();
+  else if(d.d){d2=d.d;lsr=false;render()}
+  else if(d.lsr){if(lsr){LK={};saveLK();lsr=false}else lsr=true;render()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d2){d2=null;render()}});
+$('again').addEventListener('click',()=>{restart('pruef');render();window.scrollTo({top:0,behavior:'smooth'})});
+$('wls').addEventListener('click',()=>{d2='lst';render()});
+
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{
+  let l='de';try{l=localStorage.getItem('mt-lang')||'de'}catch(e){}
+  S=fresh('lern',l);
+  if(d&&d.v===4&&d.conn){S=Object.assign(S,d);if(S.ib)S.ib.busy=false;for(const id of ['liq','suc'])if(S.conn[id]&&!S.fl[id])delete S.conn[id]}
+  msg={k:'',id:'pick0',t:Date.now()};
+  render();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+setInterval(()=>{
+  if(!S)return;meta();
+  if(msg&&msg.k&&Date.now()-msg.t>6500){msg=null;$('msg').textContent='';$('msg').className=''}
+  const stuck=Date.now()-lastAct>40000&&!qz&&!fx&&!d2&&!S.run&&!(S.ib&&S.ib.busy);
+  const want=!helpSeen||errStreak>=2||stuck;
+  if(want&&!nudgeOn&&helpSeen){msg={k:'',id:'stuck',t:Date.now()};$('msg').innerHTML=HT('stuck');$('msg').className=''}
+  nudgeOn=want;$('helpB').classList.toggle('nudge',want);
+},1000);
+}
+</script>
+</body>
+</html>
