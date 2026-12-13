@@ -9,7 +9,6 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für Dimitri, Elek
 - Im Browser, Handy und PC. Eine einzige Datei: `index.html`.
 - Veröffentlicht als Claude-Artifact „Split-Klima Montagetrainer“, öffentlich geteilt:
   https://claude.ai/artifact/U8CTszm6o7kTiMvzGktYNm (Slug `dba803ca-1af7-44c1-ae91-7c0a931e5712`).
-- Ungenutzt im Repo: `manifest.webmanifest`, `sw.js`, `icons/` und die Manifest-Zeilen in `index.html` (Versuch installierbare Web-App, 13.12.2026 verworfen). Stören nicht; Entfernen nur nach Rückfrage.
 - Schriften von Google Fonts (Fira Sans, Fira Sans Condensed), sonst keine externen Abhängigkeiten.
 
 ## Arbeitsablauf
@@ -28,7 +27,7 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für Dimitri, Elek
 
 ## Aktueller Stand (13.12.2026)
 - Handy-Layout kompakter (Kopf, Statusleiste, Tasten unten), Hinweistext auf der Startseite am Handy ausgeblendet. Artifact-Version `1797187761-aed1`.
-- Eigene Adresse/Web-App verworfen (GitHub Pages nur mit bezahltem Plan, Cloudflare nicht von Claude aus einrichtbar). Es bleibt beim Artifact-Link.
+- Eigene Adresse/Web-App verworfen (GitHub Pages nur mit bezahltem Plan, Cloudflare nicht von Claude aus einrichtbar). Es bleibt beim Artifact-Link. Die App-Dateien wurden wieder entfernt.
 - WhatsApp öffnet Links im eigenen kleinen Browser, das lässt sich von der Seite nicht ändern. Tipp: „⋮ → In Chrome öffnen“, dann „Zum Startbildschirm hinzufügen“.
 - Die ursprünglichen Bauteile aus dem ersten Chat (Einzeldateien und Testskripte) sind nicht mehr vorhanden. Ab jetzt wird direkt in `index.html` gearbeitet.
 
