@@ -28,7 +28,7 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 - Gespeichert im Browser (nur auf diesem Gerät): `mt-lang` (Sprache), `mt-lk` (Lernstand), `mt-help` (Anleitung gesehen).
 
 ## Aktueller Stand (13.12.2026)
-- Handy-Layout kompakter (Kopf, Statusleiste, Tasten unten), Hinweistext auf der Startseite am Handy ausgeblendet. Artifact-Version `1797187761-aed1`.
+- Handy-Layout kompakter (Kopf, Statusleiste, Tasten unten), Hinweistext auf der Startseite am Handy ausgeblendet. Artifact-Version `1797192225-5387`.
 - Web-App über GitHub Pages läuft seit 13.12.2026 (erster erfolgreicher Lauf). Repo dafür öffentlich, weil Pages für private Repos einen bezahlten Plan braucht. Im Repo deshalb keine Namen, Kundendaten, Preise oder Zugangsdaten. Hinweis: Der allererste Lauf hing 10 Minuten in „deployment_queued“ und brach ab, der zweite ging durch.
 - Leitungen-Ansicht neu (13.12.2026): eigenes, kompaktes Bild mit Innengerät, Wand, Außengerät, große Beschriftung Saug 3/8″ / Flüssig 1/4″, passt aufs Handy ohne Scrollen. Am PC Teile-Kacheln zweispaltig.
 - Artifact und Repo haben dieselbe `index.html` (Manifest-Zeilen stören im Artifact nicht).
