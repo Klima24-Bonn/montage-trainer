@@ -19,8 +19,10 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 3. Das Repo ist die Quelle. Das Artifact nie direkt ändern, ohne das Repo nachzuziehen.
 
 ## Aufbau (alles in index.html)
-- Übersicht: Innengerät, Außengerät, Kondensatpumpe, Unterverteilung. Fehlende Teile blass und gestrichelt, montierte kräftig. Ampel, Fehlerzähler und Zeit oben.
-- Bereiche in freier Reihenfolge: Leitungen (Saug- und Flüssigkeitsleitung, Bördeln; eigene kompakte Ansicht `#sc3`, gezeichnet in `render3()`, Anschlusspunkte in `R3`), Kondensat und Pumpe, Elektrik (L, N, PE, S1, S2; erst Leitung wählen, dann Adern).
+- Geführter Durchlauf (seit 13.12.2026): keine Wahl, ein Teil nach dem anderen. Reihenfolge `GORD` = Teile aus `VIEWS.rohr`, `.kond`, `.elek`. `guideSync()` (am Anfang von `render()`) wählt das aktuelle Teil und wechselt die Station automatisch. Falscher Anschluss → Fehler `g_wrong`. Lernmodus: nur der nächste Anschluss blinkt, Rest blass (`.dimp`); Prüfmodus: kein Hinweis.
+- Startseite: Anlagenbild, Stationsliste 1–4 mit Häkchen, ein grüner Knopf „Los geht’s“ / „Weiter: …“. Bereichsknöpfe und Bild-Badges entfernt.
+- Station unten: Fortschrittsbalken, „Schritt x von 15“, aktuelles Teil, Hinweis-Satz.
+- Stationen: Leitungen (Saug- und Flüssigkeitsleitung, Bördeln; eigene kompakte Ansicht `#sc3`, gezeichnet in `render3()`, Anschlusspunkte in `R3`), Kondensat und Pumpe, Elektrik (L, N, PE, S1, S2; erst Leitung wählen, dann Adern).
 - Inbetriebnahme mit Monteurhilfe: Druckprobe, Vakuum, Probelauf. Gesperrt, solange ein Teil fehlt.
 - Menü: Sprache (DE, RU, DE+RU), Modus (Lernen mit Tipps, Prüfung ohne Tipps), Neustart, Rohrdimensionen, Kältekreis, Meldungen, Merkheft, Lernstand, Anleitung.
 - Lernfragen: rund 50 Fragen DE/RU, 3 bis 4 pro Durchgang, passend zum letzten Schritt. Falsch beantwortete kommen bevorzugt wieder. Nach jeder Antwort ein Merksatz.
@@ -36,7 +38,7 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 - Die ursprünglichen Bauteile aus dem ersten Chat (Einzeldateien und Testskripte) sind nicht mehr vorhanden. Ab jetzt wird direkt in `index.html` gearbeitet.
 
 ## Entscheidungen
-- Keine feste Reihenfolge der Bereiche, wie auf der Baustelle.
+- Feste Reihenfolge, kein Auswählen (13.12.2026, vorher freie Reihenfolge). Grund: Mit freier Wahl wusste man nicht, wo man anfangen soll.
 - DE+RU: Deutsch groß, Russisch klein darunter. Beschriftungen im Bild bleiben deutsch, damit die Fachbegriffe hängen bleiben.
 - Meldungen verschwinden nach ein paar Sekunden von selbst.
 - Lernstand nur lokal im Browser, kein Server, kein Login.

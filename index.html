@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Split-Klima Montagetrainer</title>
-<meta name="claude:search" content="Interaktiver Montage- und Inbetriebnahmetrainer für eine Mono-Split-Klimaanlage, auf Deutsch, Russisch oder beidem. Startseite zeigt die ganze Anlage mit Soll-Zustand; man tippt Leitungen, Kondensatpumpe oder Elektrik an und montiert dort, ohne feste Reihenfolge. Danach Inbetriebnahme mit Monteurhilfe, Stickstoff-Druckprobe, Vakuumpumpe und zufälligen Lecks oder Feuchtigkeit. Eingestreute Wissensfragen mit Lernkartei, Merkheft und Lernstand. Lernspiel bzw. Schulungssimulator für Klimamonteure.">
+<meta name="claude:search" content="Interaktiver Montage- und Inbetriebnahmetrainer für eine Mono-Split-Klimaanlage, auf Deutsch, Russisch oder beidem. Geführter Durchlauf: Leitungen, Kondensatpumpe, Elektrik der Reihe nach, ein Teil nach dem anderen, ohne Auswahl. Danach Inbetriebnahme mit Monteurhilfe, Stickstoff-Druckprobe, Vakuumpumpe und zufälligen Lecks oder Feuchtigkeit. Eingestreute Wissensfragen mit Lernkartei, Merkheft und Lernstand. Lernspiel bzw. Schulungssimulator für Klimamonteure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@500;600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -68,6 +68,22 @@ h1,h2{font-family:"Fira Sans Condensed","Fira Sans",sans-serif;font-weight:700;l
 @media(min-width:640px){.wrap{grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);align-items:start}.stage{position:sticky;top:66px}.scene{width:min(100%,calc((100svh - 84px)*var(--ar,.52)))}}
 body.v-ibn #sc{display:none}body:not(.v-ibn) #sc2{display:none}
 @media(min-width:640px){#dArea .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#dArea .chip{min-width:0}#dArea .chip b{overflow-wrap:anywhere}}
+.dimp{opacity:.35}
+.glist{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.glist li{display:flex;gap:12px;align-items:center;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);opacity:.6}
+.glist li b{display:block;font-size:16px;line-height:1.2;white-space:pre-line}.glist li small{display:block;color:var(--mut);font-size:13px;white-space:pre-line}
+.glist li.now{opacity:1;border-color:var(--blue);border-width:2.5px}.glist li.ok{opacity:1;border-color:var(--grn)}
+.gn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--line)}
+.glist li.now .gn{background:var(--blue);color:#fff}.glist li.ok .gn{background:var(--grn);color:#fff}
+.gogo{grid-column:1/-1;min-height:56px;border:0;border-radius:14px;background:var(--grn);color:#fff;font-weight:700;font-size:18px;white-space:pre-line;line-height:1.2}
+.gogo .l2{color:#fff}
+#chips:has(.task){display:block}
+.task{display:grid;gap:8px}
+.tdots{display:flex;gap:6px}.tdots i{flex:1;height:6px;border-radius:3px;background:var(--line)}.tdots i.ok{background:var(--grn)}.tdots i.now{background:var(--blue)}
+.tk{color:var(--mut);font-weight:600;white-space:pre-line}
+.tpart{display:flex;gap:12px;align-items:center}.tpart .sw{flex:none;width:34px;height:8px;border-radius:4px}.tpart b{display:block;font-size:17px;line-height:1.2;white-space:pre-line}.tpart small{display:block;color:var(--mut);font-size:13.5px;white-space:pre-line}
+.thint{margin:0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--blue) 10%,var(--card));font-weight:600;line-height:1.35;white-space:pre-line}
+@media(max-width:639px){.glist{gap:4px}.glist li{padding:4px 10px;gap:10px}.glist li b{font-size:14.5px}.glist li small{font-size:12px}.gn{width:24px;height:24px;font-size:13px}.gogo{min-height:50px;font-size:17px}body.v-hub{padding-bottom:300px}}
 body.vr #sc{display:none}body:not(.vr) #sc3{display:none}
 .r3l{font:700 17px "Fira Sans Condensed","Fira Sans",sans-serif;fill:var(--ink)}.r3s{font:600 14px "Fira Sans Condensed","Fira Sans",sans-serif;fill:#55626b}
 .gh{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.3;stroke-dasharray:8 7}
@@ -535,13 +551,16 @@ function T(key,a){if(BOTH()){FORCE=0;const d=T(key,a);FORCE=1;const r=T(key,a);F
 function Ts(key,a){if(S&&S.lang==='both'){FORCE=0;const d=T(key,a);FORCE=null;return d}return T(key,a)}
 Object.assign(U,{
   menu:['Menü','Меню'],ov:['Montage','Монтаж'],
-  ovn:['Tippe einen Bereich an, im Bild oder hier. Die Reihenfolge bestimmst du, wie auf der Baustelle.','Выбери участок на картинке или здесь. Порядок выбираешь сам, как на объекте.'],
+  ovn:['Du baust die Anlage Schritt für Schritt auf. Tippe unten auf den grünen Knopf.','Ты собираешь систему шаг за шагом. Нажми зелёную кнопку внизу.'],
+  g_go:[a=>`Weiter: ${a.s[0]}`,a=>`Дальше: ${a.s[1]}`],g_start:['Los geht’s','Начать'],
+  g_wrong:[a=>S.mode==='lern'?`Falscher Anschluss: ${pn2(a.k)[0]}. Gesucht ist: ${pn2(a.e)[0]}.`:`Falscher Anschluss: ${pn2(a.k)[0]}. Überlege nochmal.`,a=>S.mode==='lern'?`Не тот разъём: ${pn2(a.k)[1]}. Нужен: ${pn2(a.e)[1]}.`:`Не тот разъём: ${pn2(a.k)[1]}. Подумай ещё.`],
+  g_next:[a=>`Station erledigt ✓ Weiter mit: ${a.s[0]}`,a=>`Этап готов ✓ Дальше: ${a.s[1]}`],
   back:['Übersicht','Обзор'],
   a_rohr:['Leitungen','Трубы'],a_kond:['Kondensat & Pumpe','Дренаж и насос'],a_elek:['Elektrik','Электрика'],a_ibn:['Inbetriebnahme','Пусконаладка'],
   a_cnt:[a=>`${a.n} von ${a.t} montiert`,a=>`смонтировано ${a.n} из ${a.t}`],
   a_done:['fertig ✓','готово ✓'],a_lock:['erst Montage fertig machen','сначала закончи монтаж'],a_ready:['bereit','можно начинать'],
   a_go:[a=>`bei: ${a.s}`,a=>`этап: ${a.s}`],a_run:['Anlage läuft ✓','система работает ✓'],
-  pick0:['Tippe einen Bereich an: Leitungen, Kondensat oder Elektrik. Neu hier? Oben auf ? tippen für die Anleitung.','Выбери участок: трубы, дренаж или электрика. Впервые здесь? Нажми ? сверху — там инструкция.'],
+  pick0:['Tippe unten auf „Los geht’s“. Neu hier? Oben auf ? tippen für die Anleitung.','Нажми внизу «Начать». Впервые здесь? Нажми ? сверху — там инструкция.'],
   help:['Anleitung','Инструкция'],hilfe:['Hilfe','Помощь'],
   stuck:['Kommst du nicht weiter? Tippe oben auf „? Hilfe“.','Не получается? Нажми сверху «? Помощь».'],g_ader:['Ader','Жила'],g_kl:['Klemme','Клемма'],
   weiter:['Weiter','Дальше'],
@@ -649,6 +668,7 @@ function tapPort(k){
   if(!sel){say('info',{k});render();return}
   const part=PART[sel],no=fits(part,p);
   if(no){if(no.e)bad(no.id,no.a);else say(no.id,no.a,'err');render();return}
+  if(SOLL[sel]&&!SOLL[sel].includes(k)&&k!==first){bad('g_wrong',{k,e:expPort()});render();return}
   if(full(k)){say('busy',null,'err');render();return}
   if(!first){first=k;say('other');render();return}
   if(first===k){first=null;say('again1',{p:sel});render();return}
@@ -914,7 +934,7 @@ function render3(){
   for(const id of ['suc','liq']){
     const p=PART[id],e=S.conn[id],w=p.sz==='3/8'?9:6;
     const a=R3[e?e[0]:SOLL[id][0]],b=R3[e?e[1]:SOLL[id][1]],d=`M${a.x} ${a.y}L${b.x} ${b.y}`;
-    if(!e){g+=`<path d="${d}" class="gh" style="stroke:${S.mode==='lern'?'var(--cu)':'#8d9aa3'};stroke-width:${w}px"/>`;continue}
+    if(!e){if(S.mode==='lern'&&id===sel)g+=`<path d="${d}" class="gh" style="stroke:var(--cu);stroke-width:${w}px"/>`;continue}
     if(S.bad.includes(id))g+=`<path d="${d}" class="bad"/>`;
     g+=S.st.iso?`<path d="${d}" class="iso"/>`:`<path d="${d}" class="cu" style="stroke-width:${w}px"/><path d="${d}" class="cuh"/>`;
     g+=`<path d="${d}" class="fx ${id==='liq'?'cold rev':'suc'}"/>`;
@@ -922,8 +942,8 @@ function render3(){
   const part=sel&&PART[sel];
   for(const k of Object.keys(R3)){
     const p=P[k],q=R3[k],r=p.sz==='3/8'?15:11;
-    const hot=part&&part.k==='pipe'&&!full(k)&&k!==first&&(S.mode==='pruef'||!fits(part,p))&&(!first||P[first].dev!==p.dev);
-    g+=`<g class="pt" data-port="${k}" tabindex="0" role="button" aria-label="${pname(k)}" transform="translate(${q.x} ${q.y})"><circle r="26" class="hit"/><polygon points="${hex(r)}" class="nut"/><circle r="${(r*.45).toFixed(1)}" class="bore"/>`;
+    const hot=S.mode==='lern'&&k===expPort(),dim=S.mode==='lern'&&sel&&!hot&&k!==first;
+    g+=`<g class="pt${dim?' dimp':''}" data-port="${k}" tabindex="0" role="button" aria-label="${pname(k)}" transform="translate(${q.x} ${q.y})"><circle r="26" class="hit"/><polygon points="${hex(r)}" class="nut"/><circle r="${(r*.45).toFixed(1)}" class="bore"/>`;
     if(k===first)g+='<circle r="22" class="ring first"/>';else if(hot)g+='<circle r="22" class="ring"/>';
     g+='</g>';
   }
@@ -1056,7 +1076,7 @@ function renderQuiz(){
 /* ---------- built-in guide (same content as the written guide) ---------- */
 const GUIDE=[
  {h:['Kurz erklärt','Коротко'],intro:[['Mit dem Trainer übst du Montage und Inbetriebnahme einer Split-Klimaanlage. Du kannst nichts kaputt machen. Fehler sind erlaubt: Aus Fehlern lernst du.','На тренажёре ты учишься монтажу и запуску сплит-системы. Сломать ничего нельзя. Ошибки разрешены: на ошибках учатся.']],
-  ol:[['**Montage:** Leitungen, Kondensat & Pumpe, Elektrik. Die Reihenfolge bestimmst du.','**Монтаж:** трубы, дренаж и насос, электрика. Порядок выбираешь сам.'],['**Inbetriebnahme:** Druckprobe, Vakuum, Probelauf.','**Пусконаладка:** опрессовка, вакуум, пробный пуск.']]},
+  ol:[['**Montage:** Leitungen, Kondensat & Pumpe, Elektrik. Schritt für Schritt, immer ein Teil nach dem anderen.','**Монтаж:** трубы, дренаж и насос, электрика. Шаг за шагом, по одной детали.'],['**Inbetriebnahme:** Druckprobe, Vakuum, Probelauf.','**Пусконаладка:** опрессовка, вакуум, пробный пуск.']]},
  {h:['1. Starten','1. Запуск'],ol:[
   ['Tippe oben rechts auf **Menü**.','Нажми справа вверху **Menü** (Меню).'],
   ['Wähle die Sprache: **DE**, **RU** oder **DE+RU**. Bei DE+RU steht Deutsch groß und Russisch klein darunter. So lernst du die deutschen Fachwörter.','Выбери язык: **DE**, **RU** или **DE+RU**. В DE+RU сверху крупно немецкий, снизу мелко русский. Так ты учишь немецкие слова.'],
@@ -1065,14 +1085,14 @@ const GUIDE=[
  {h:['2. Die Übersicht','2. Обзор'],intro:[['Die Startseite zeigt die ganze Anlage: Innengerät, Außengerät, Kondensatpumpe und Unterverteilung.','Главная страница показывает всю систему: внутренний блок, наружный блок, дренажный насос и электрощит.']],ul:[
   ['**Blass und gestrichelt** = fehlt noch. **Kräftig** = schon montiert.','**Бледно и пунктиром** = ещё нет. **Ярко** = уже смонтировано.'],
   ['**Ampel oben:** rot = Anlage aus, grün = Anlage läuft. Daneben stehen deine Fehler und die Zeit.','**Лампа сверху:** красная = выключено, зелёная = работает. Рядом — твои ошибки и время.'],
-  ['**Bereich wählen:** Tippe im Bild oder unten auf Leitungen, Kondensat & Pumpe oder Elektrik. Die Reihenfolge bestimmst du, wie auf der Baustelle.','**Выбери участок:** нажми на картинке или внизу: трубы, дренаж и насос, электрика. Порядок выбираешь сам, как на объекте.'],
+  ['**Start:** Tippe unten auf den grünen Knopf. Die Stationen kommen der Reihe nach: Leitungen, Kondensat & Pumpe, Elektrik, Inbetriebnahme.','**Старт:** нажми зелёную кнопку внизу. Этапы идут по порядку: трубы, дренаж и насос, электрика, пусконаладка.'],
   ['**Zurück:** Mit **← Übersicht** kommst du immer zur Startseite.','**Назад:** кнопка **← Übersicht** (Обзор) всегда ведёт на главную.']]},
  {h:['3. So montierst du ein Teil','3. Как установить деталь'],intro:[['Das geht in jedem Bereich gleich.','Во всех участках одинаково.']],ol:[
-  ['Tippe unten auf ein Teil, zum Beispiel „Saugleitung“. Es bekommt einen blauen Rahmen.','Нажми внизу на деталь, например «Всасывающая линия». Вокруг появится синяя рамка.'],
-  ['Tippe im Bild auf den ersten Anschluss. Im Lernmodus blinken die passenden Anschlüsse blau.','Нажми на картинке на первое место подключения. В режиме обучения подходящие места мигают синим.'],
+  ['Unten steht, welches Teil jetzt dran ist, zum Beispiel „Saugleitung“.','Внизу написано, какая деталь сейчас, например «Всасывающая линия».'],
+  ['Tippe im Bild auf den ersten Anschluss. Im Lernmodus blinkt der richtige Anschluss blau, alles andere ist blass.','Нажми на картинке на первое место подключения. В режиме обучения нужное место мигает синим, остальное бледное.'],
   ['Tippe auf den zweiten Anschluss am anderen Gerät. Jetzt ist das Teil eingebaut.','Нажми на второе место на другом устройстве. Теперь деталь установлена.'],
   ['Oben steht, ob es geklappt hat: grün = gut, rot = falsch, mit Erklärung.','Сверху видно, получилось ли: зелёный = хорошо, красный = ошибка, с объяснением.'],
-  ['Falsch eingebaut? Tippe zweimal unten auf das Teil. Dann ist es wieder ausgebaut.','Установил неправильно? Нажми два раза на деталь внизу. Она снимется.']],
+  ['Danach kommt automatisch das nächste Teil. Ist eine Station fertig, geht es mit der nächsten weiter.','Потом автоматически следующая деталь. Когда этап готов, начинается следующий.']],
   outro:[['**Tipp:** Tippe ohne Teil auf einen Anschluss. Dann steht oben, was das ist.','**Совет:** нажми на место подключения без детали. Сверху появится, что это.']]},
  {h:['4. Leitungen','4. Трубы'],ul:[
   ['**Dünne Leitung** 1/4″ = 6,35 mm = Flüssigkeitsleitung. **Dicke Leitung** 3/8″ = 9,52 mm = Saugleitung.','**Тонкая труба** 1/4″ = 6,35 мм = жидкостная линия. **Толстая труба** 3/8″ = 9,52 мм = всасывающая линия.'],
@@ -1154,19 +1174,43 @@ function hotHTML(){
    +`<g data-go="elek" class="hs"><rect x="206" y="330" width="196" height="90" class="hz"/><rect x="15" y="375" width="155" height="95" class="hz"/><rect x="20" y="555" width="390" height="100" class="hz"/>${badge(212,430,184,Ts('a_elek'),e1,e2)}</g>`
    +`<g data-go="ibn" class="hs${montageDone()?'':' lock'}"><rect x="20" y="675" width="380" height="265" class="hz"/>${badge(50,724,230,Ts('a_ibn'),ibnSub(Ts),S.run)}</g>`;
 }
+/* ---------- geführter Durchlauf: ein Schritt nach dem anderen ---------- */
+const GST=['rohr','kond','elek'];
+const GORD=GST.flatMap(v=>VIEWS[v].parts);
+const pDone=id=>!!S.conn[id]&&(PART[id].k!=='pipe'||!!S.fl[id]);
+const nextPart=()=>GORD.find(id=>!pDone(id))||null;
+const stOf=id=>GST.find(v=>VIEWS[v].parts.includes(id));
+const curSt=()=>{const p=nextPart();return p?stOf(p):'ibn'};
+const STN=v=>[...('rohr kond elek ibn'.split(' ').indexOf(v)+1+'')];
+const pn2=k=>{const p=P[k];return p.n?p.n:[`${GN[p.g][0]}: Klemme ${p.l} (${TLD[p.l][0]})`,`${GN[p.g][1]}: клемма ${p.l} (${TLD[p.l][1]})`]};
+const expPort=()=>{if(!sel||!SOLL[sel])return null;const e=SOLL[sel];return first?e.find(x=>x!==first):e[0]};
+function guideSync(){
+  if(fx||qz)return;
+  const c=curSt();
+  if(VIEWS[S.view]&&c!==S.view){S.view=c;sel=first=null;say('g_next',{s:U['a_'+c]},'ok')}
+  if(VIEWS[S.view]){const np=nextPart();if(sel!==np){sel=np;first=null}if(np&&PART[np].cab)S.cab=PART[np].cab}
+}
+function taskHTML(){
+  const id=nextPart();if(!id)return'';
+  const p=PART[id],i=GORD.indexOf(id),e=expPort();
+  const dots=VIEWS[S.view].parts.map(x=>`<i class="${pDone(x)?'ok':x===id?'now':''}"></i>`).join('');
+  const hint=S.mode==='lern'&&e?`<p class="thint">👉 ${HX(first?['Jetzt das andere Ende: '+pn2(e)[0],'Теперь другой конец: '+pn2(e)[1]]:['Tippe im Bild auf: '+pn2(e)[0],'Нажми на картинке: '+pn2(e)[1]])}</p>`
+    :`<p class="thint">${HX(first?['Jetzt das andere Ende anschließen.','Теперь подключи другой конец.']:['Tippe im Bild auf den richtigen Anschluss.','Нажми на картинке нужный разъём.'])}</p>`;
+  return `<div class="task"><div class="tdots">${dots}</div><small class="tk">${HX(['Schritt '+(i+1)+' von '+GORD.length,'Шаг '+(i+1)+' из '+GORD.length])}</small><div class="tpart"><span class="sw" style="${sw(p)}"></span><div><b>${HX(p.name)}</b><small>${HX(p.sub)}</small></div></div>${hint}</div>`;
+}
+
 function renderDock(){
   const v=S.view;
   if(v==='hub'){
     const md=montageDone();
-    $('areas').innerHTML=['rohr','kond','elek'].map(a=>{const n=areaN(a),t=VIEWS[a].parts.length;return `<button class="area${n===t?' ok':''}" data-v="${a}"><b>${HT('a_'+a)}</b><small>${n===t?Ts('a_done'):Ts('a_cnt',{n,t})}</small></button>`}).join('')
-      +`<button class="area ibnb${S.run?' ok':''}" data-v="ibn"${md?'':' aria-disabled="true"'}><b>${HT('a_ibn')}</b><small>${ibnSub(Ts)}</small></button>`;
+    const c=curSt(),started=Object.keys(S.conn).length>0;
+    $('areas').innerHTML=`<ol class="glist">${[...GST,'ibn'].map((a,i)=>{const t=a==='ibn'?0:VIEWS[a].parts.length,n=a==='ibn'?0:areaN(a),ok=a==='ibn'?S.run:n===t;return `<li class="${ok?'ok':a===c?'now':''}"><span class="gn">${ok?'✓':i+1}</span><span><b>${HT('a_'+a)}</b><small>${a==='ibn'?ibnSub(Ts):ok?Ts('a_done'):Ts('a_cnt',{n,t})}</small></span></li>`}).join('')}</ol>`
+      +(S.run?'':`<button class="gogo" data-v="${c}">${HX(started?U.g_go.map((f,j)=>f({s:U['a_'+c]})):U.g_start)}</button>`);
   }else if(VIEWS[v]){
     const A=VIEWS[v];
     $('aT').innerHTML=HT('a_'+v);$('aC').textContent=`${areaN(v)}/${A.parts.length}`;
     let parts=A.parts;
-    if(v==='elek'){$('cab').innerHTML=['verb','netz'].map(c=>`<button data-cab="${c}" aria-pressed="${S.cab===c}">${HX(CABK[c])}</button>`).join('');parts=parts.filter(id=>PART[id].cab===S.cab)}
-    else $('cab').innerHTML='';
-    $('chips').innerHTML=parts.map(id=>{const p=PART[id],o=!!S.conn[id];return `<button class="chip${sel===id?' sel':''}${o?' on':''}${rm===id?' rm':''}" data-id="${id}"><span class="sw" style="${sw(p)}"></span><b>${HX(p.name)}</b><small>${o?(rm===id?Ts('rmc'):'✓ '+txs(p.sub)):txs(p.sub)}</small></button>`}).join('');
+    $('cab').innerHTML='';$('chips').innerHTML=taskHTML();$('aT').innerHTML=HX([`${GST.indexOf(v)+1}/4 · `+U['a_'+v][0],`${GST.indexOf(v)+1}/4 · `+U['a_'+v][1]]);
   }
 }
 let d2=null,lsr=false;
@@ -1198,6 +1242,7 @@ function renderD2(){
   $('d2t').textContent=t;$('d2b').innerHTML=b;
 }
 function render(){
+  guideSync();
   const v=S.view,area=VIEWS[v];
   document.documentElement.lang=S.lang==='ru'?'ru':'de';
   document.querySelectorAll('[data-t]').forEach(e=>{if(e.closest('svg')||e.hasAttribute('data-one'))e.textContent=Ts(e.dataset.t);else e.innerHTML=HT(e.dataset.t)});
@@ -1241,8 +1286,8 @@ function render(){
   for(const [k,p] of Object.entries(P)){
     if(area&&(!area.kinds.includes(p.k)||!inVB(p,vb)))continue;
     const soft=part&&(part.k==='pipe'?p.k==='pipe':part.k==='wire'?p.k==='term':p.k==='drain'||p.k==='press');
-    const hot=area&&soft&&!full(k)&&k!==first&&(S.mode==='pruef'||!fits(part,p))&&(!first||P[first].dev!==p.dev);
-    h+=`<g class="pt" data-port="${k}" tabindex="${area?0:-1}" role="button" aria-label="${pname(k)}" transform="translate(${p.x} ${p.y})"><circle r="21" class="hit"/>`;
+    const hot=area&&S.mode==='lern'&&k===expPort(),dim=area&&S.mode==='lern'&&sel&&!hot&&k!==first;
+    h+=`<g class="pt${dim?' dimp':''}" data-port="${k}" tabindex="${area?0:-1}" role="button" aria-label="${pname(k)}" transform="translate(${p.x} ${p.y})"><circle r="21" class="hit"/>`;
     if(p.k==='pipe'){const r=p.sz==='3/8'?13:9;h+=`<polygon points="${hex(r)}" class="nut"/><circle r="${(r*.45).toFixed(1)}" class="bore"/>`}
     else if(p.k==='drain')h+='<circle r="9" class="drp"/>';
     else if(p.k==='press')h+='<circle r="6" class="drp"/>';
@@ -1251,7 +1296,7 @@ function render(){
     h+='</g>';
   }
   $('ports').innerHTML=h;
-  $('hot').innerHTML=v==='hub'?hotHTML():'';
+  $('hot').innerHTML=v==='hub'?hotHTML().replace(/<g class="bdg[\s\S]*?<\/g>/g,''):'';
   renderDock();
   render2();render3();
   $('win').hidden=!S.run;
@@ -1261,6 +1306,7 @@ function render(){
 }
 const montageDone=()=>PARTS.every(p=>S.conn[p.id])&&!!S.fl.liq&&!!S.fl.suc;
 function setView(v){
+  if(v!=='hub'&&v!==curSt())v=curSt();
   if(v==='ibn'&&!montageDone()){say('need_m',null,'err');render();return}
   S.view=v;sel=first=sel2=first2=rm=null;render();
   const b=$('bar');window.scrollTo({top:v==='hub'?0:b.offsetTop,behavior:'smooth'});
@@ -1280,7 +1326,7 @@ function openHelp(){
   const f=$('d2b').querySelector('details[open]');if(f&&helpOpen[0]>2)f.scrollIntoView({block:'start'});else $('d2b').closest('.box').scrollTop=0;
 }
 document.addEventListener('pointerdown',()=>{lastAct=Date.now()},true);
-sc.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&S.view==='hub'){setView(g.dataset.go);return}const p=e.target.closest('[data-port]');if(p&&VIEWS[S.view])tapPort(p.dataset.port)});
+sc.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&S.view==='hub'){setView(curSt());return}const p=e.target.closest('[data-port]');if(p&&VIEWS[S.view])tapPort(p.dataset.port)});
 $('sc3').addEventListener('click',e=>{const p=e.target.closest('[data-port]');if(p&&S.view==='rohr')tapPort(p.dataset.port)});
 $('sc3').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-port]');if(g&&S.view==='rohr'){e.preventDefault();tapPort(g.dataset.port)}}});
 sc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-port]');if(g&&VIEWS[S.view]){e.preventDefault();tapPort(g.dataset.port)}}});
