@@ -9,10 +9,12 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für Dimitri, Elek
 - Im Browser, Handy und PC. Eine einzige Datei: `index.html`.
 - Veröffentlicht als Claude-Artifact „Split-Klima Montagetrainer“, öffentlich geteilt:
   https://claude.ai/artifact/U8CTszm6o7kTiMvzGktYNm (Slug `dba803ca-1af7-44c1-ae91-7c0a931e5712`).
+- Zusätzlich als installierbare Web-App (PWA) über GitHub Pages: https://klima24-bonn.github.io/montage-trainer/ (geht erst, wenn Pages im Repo eingeschaltet ist, siehe Stand). Symbol auf dem Startbildschirm, Vollbild, läuft offline.
+- Dateien der Web-App: `manifest.webmanifest`, `sw.js` (Offline-Speicher, Netz zuerst), `icons/`. Workflow `.github/workflows/pages.yml` veröffentlicht bei jedem Push auf `main`.
 - Schriften von Google Fonts (Fira Sans, Fira Sans Condensed), sonst keine externen Abhängigkeiten.
 
 ## Arbeitsablauf
-1. `index.html` in diesem Repo ändern, committen und pushen.
+1. `index.html` in diesem Repo ändern, committen und pushen. Das aktualisiert die Web-App automatisch. Bei größeren Änderungen in `sw.js` die Version `V` hochzählen.
 2. Dieselbe Datei ins Artifact veröffentlichen (`publish_files`, `as: index.html`). Das Artifact ist öffentlich, deshalb `shared_live: public` und `artifact_title` mitgeben.
 3. Das Repo ist die Quelle. Das Artifact nie direkt ändern, ohne das Repo nachzuziehen.
 
@@ -25,8 +27,10 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für Dimitri, Elek
 - Hilfe-Knopf „? Hilfe“: blinkt beim ersten Öffnen, nach zwei Fehlern hintereinander und nach 40 Sekunden ohne Aktion. Öffnet die Anleitung beim passenden Abschnitt.
 - Gespeichert im Browser (nur auf diesem Gerät): `mt-lang` (Sprache), `mt-lk` (Lernstand), `mt-help` (Anleitung gesehen).
 
-## Aktueller Stand (10.12.2026)
-- Läuft, am Handy (DE+RU) und am PC getestet. Live-Version des Artifacts: `1796847627-a54f`, ins Repo übernommen.
+## Aktueller Stand (13.12.2026)
+- Handy-Layout kompakter (Kopf, Statusleiste, Tasten unten), Hinweistext auf der Startseite am Handy ausgeblendet. Artifact-Version `1797187761-aed1`.
+- Web-App-Dateien angelegt. Offen: GitHub Pages im Repo einschalten (Settings → Pages → Source: GitHub Actions). Bei privatem Repo nur mit bezahltem GitHub-Plan möglich, sonst Repo öffentlich machen oder anderen Hoster wählen.
+- WhatsApp öffnet Links im eigenen kleinen Browser, das lässt sich von der Seite nicht ändern. Lösung: App einmal installieren, dann übers Symbol starten.
 - Die ursprünglichen Bauteile aus dem ersten Chat (Einzeldateien und Testskripte) sind nicht mehr vorhanden. Ab jetzt wird direkt in `index.html` gearbeitet.
 
 ## Entscheidungen
@@ -34,6 +38,7 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für Dimitri, Elek
 - DE+RU: Deutsch groß, Russisch klein darunter. Beschriftungen im Bild bleiben deutsch, damit die Fachbegriffe hängen bleiben.
 - Meldungen verschwinden nach ein paar Sekunden von selbst.
 - Lernstand nur lokal im Browser, kein Server, kein Login.
+- App-Weg: installierbare Web-App statt APK (13.12.2026), weil Updates dann automatisch kommen.
 
 ## Verknüpfte Unterlagen
 - Schriftliche Anleitung DE/RU als Claude-Doc „Anleitung Montagetrainer · Инструкция к тренажёру“: https://claude.ai/artifact/F7aVVJi7TFPU4tGeDD2xcC
