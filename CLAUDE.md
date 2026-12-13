@@ -37,7 +37,9 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 ## Aktueller Stand (13.12.2026)
 - Handy-Layout kompakter (Kopf, Statusleiste, Tasten unten), Hinweistext auf der Startseite am Handy ausgeblendet. Artifact-Version `1797194231-7b17`.
 - Web-App über GitHub Pages läuft seit 13.12.2026 (erster erfolgreicher Lauf). Repo dafür öffentlich, weil Pages für private Repos einen bezahlten Plan braucht. Im Repo deshalb keine Namen, Kundendaten, Preise oder Zugangsdaten. Hinweis: Der allererste Lauf hing 10 Minuten in „deployment_queued“ und brach ab, der zweite ging durch.
-- Leitungen-Ansicht neu (13.12.2026): eigenes, kompaktes Bild mit Innengerät, Wand, Außengerät, große Beschriftung Saug 3/8″ / Flüssig 1/4″, passt aufs Handy ohne Scrollen. Am PC Teile-Kacheln zweispaltig.
+- Leitungen-Ansicht (`#sc3`, viewBox 420×400) überarbeitet 13.12.2026 abends: Innengerät als Wandgerät, Außengerät mit Lüfter, Anschlüsse oben am Außengerät, alles mit RU-Untertitel. Passt aufs Handy (390×700) komplett.
+- In Teil 2 ist die Statuszeile ausgeblendet, nur Meldungen erscheinen oben. Unten Schrittzähler „x/15“ rechts, kürzere Hinweise (`PS2`).
+- Bei DE+RU bekommen die Beschriftungen im Hauptbild (`#sc`, `data-t`) eine kleine russische Zeile darunter (`.ru2`).
 - Artifact und Repo haben dieselbe `index.html` (Manifest-Zeilen stören im Artifact nicht).
 - WhatsApp öffnet Links im eigenen kleinen Browser, das lässt sich von der Seite nicht ändern. Lösung: App einmal in Chrome öffnen und installieren, dann übers Symbol starten.
 - Die ursprünglichen Bauteile aus dem ersten Chat (Einzeldateien und Testskripte) sind nicht mehr vorhanden. Ab jetzt wird direkt in `index.html` gearbeitet.
