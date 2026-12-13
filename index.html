@@ -117,7 +117,8 @@ body.v-k0 #dK0{display:grid}.k0p{fill:none;stroke-width:4;transform-box:fill-box
 .heat path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;display:none}.heat.cold path{stroke:#2f86ff}.heat text{display:none}
 .run .heat path,.run .heat text{display:inline}
 body.v-area #lamp,body.v-area #st,body.v-area #meta{display:none}body.v-area #bar:has(#msg:empty),body.v-area #bar:has(#msg.hint){display:none}body.v-area #bar{padding-block:4px}
-.ru2{font-size:10px!important;font-weight:500!important;opacity:.85}
+.ru2{font-size:10px!important;font-weight:600!important}
+#sc text:not([style*="fill:#fff"]){paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:3px;stroke-linejoin:round}
 #dArea #chips:has(.task){display:block}
 body.vs #sc{display:none}body:not(.vs) #sc5{display:none}.r3m{font:700 15px "Fira Sans Condensed","Fira Sans",sans-serif;fill:var(--ink)}
 .route{display:grid;gap:0;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card)}.route>div{display:flex;gap:8px;align-items:baseline;padding:3px 6px;border-radius:8px}.route small{flex:none;width:34px;color:var(--mut);font-weight:700;white-space:pre-line;font-size:12px}.route b{font-size:15px;line-height:1.25;white-space:pre-line}.route .now{background:color-mix(in srgb,var(--blue) 14%,var(--card));outline:2px solid var(--blue)}.route .ok b::after{content:" ✓";color:var(--grn)}.route .ar{justify-content:center;color:var(--mut);padding:0;font-size:14px;line-height:1}
@@ -1502,13 +1503,21 @@ function renderD2(){
   }
   $('d2t').textContent=t;$('d2b').innerHTML=b;
 }
+function ru2Sc(){
+  sc.querySelectorAll('.ru2').forEach(e=>e.remove());
+  if(S.lang==='both'&&sc.getBoundingClientRect().width>0){const R2={abw:'a',zOut:'r',zIn:'r',cond:'r',ou:'a',evap:'r',saug:'l',flu:'l',eev:'l',d952:'x',d635:'x'};
+    sc.querySelectorAll('text[data-t]').forEach(e=>{if(e.getAttribute('transform'))return;const k=e.dataset.t,m=R2[k]||'b';if(m==='x')return;const u=U[k];if(!Array.isArray(u))return;const r=typeof u[1]==='function'?'':u[1];if(!r)return;
+      const bb=e.getBBox(),n=document.createElementNS('http://www.w3.org/2000/svg','text');n.setAttribute('class',(e.getAttribute('class')||'').replace(/\b(tm|te)\b/g,'')+' ru2');
+      let x=+e.getAttribute('x')||0,y=+e.getAttribute('y')||0,an=e.classList.contains('tm')?'tm':e.classList.contains('te')?'te':'';
+      if(m==='r'){x=bb.x+bb.width+4;an=''}else if(m==='l'){x=bb.x-4;an='te'}else if(m==='a'){y=bb.y-2}else y+=12;
+      if(an)n.classList.add(an);n.setAttribute('x',x.toFixed(1));n.setAttribute('y',y.toFixed(1));n.textContent=r;sc.appendChild(n)})}
+}
 function render(){
   guideSync();
   const v=S.view,area=VIEWS[v];
   document.documentElement.lang=S.lang==='ru'?'ru':'de';
   document.querySelectorAll('[data-t]').forEach(e=>{if(e.closest('svg')||e.hasAttribute('data-one'))e.textContent=Ts(e.dataset.t);else e.innerHTML=HT(e.dataset.t)});
-  sc.querySelectorAll('.ru2').forEach(e=>e.remove());
-  if(S.lang==='both')sc.querySelectorAll('text[data-t]').forEach(e=>{if(e.getAttribute('transform'))return;const u=U[e.dataset.t];if(!Array.isArray(u))return;const r=typeof u[1]==='function'?'':u[1];if(!r)return;const n=document.createElementNS('http://www.w3.org/2000/svg','text');for(const at of ['x','class'])if(e.getAttribute(at))n.setAttribute(at,e.getAttribute(at));n.setAttribute('y',(+e.getAttribute('y')||0)+12);n.classList.add('ru2');n.textContent=r;e.after(n)});
+
   document.body.className='v-'+(v==='hub'?'hub':v==='ibn'?'ibn':v==='k0'?'k0':v==='fin'||v==='demo'?'fin':'area')+(v==='rohr'?' vr':'')+(v==='kond'||v==='elek'?' vs':'');
   if(v==='k0'&&!K0)K0=k0Fresh();
   const [on,t]=status();
@@ -1565,6 +1574,7 @@ function render(){
   render2();render3();render4();render5();if(v==='k0')$('dK0').innerHTML=k0HTML();if(v==='fin'||v==='demo')$('dFin').innerHTML=finHTML(v);
   $('win').hidden=!S.run;
   if(S.run){$('wt').innerHTML=HT('winT',{t:fmt(S.t1-S.t0),n:S.err});$('wq').innerHTML=S.qs.a?HT('winQ',{a:S.qs.a,r:S.qs.r}):''}
+  ru2Sc();
   drawFlare();renderQuiz();renderD2();
   $('helpB').classList.toggle('nudge',nudgeOn);
 }

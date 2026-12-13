@@ -45,7 +45,7 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 - Nach erfolgreicher Inbetriebnahme öffnet sich einmal automatisch dieselbe Ansicht als „Die Anlage läuft ✓“ (`fin`, `S.finSeen`); auf Karte 3 danach „Anlage in Betrieb ansehen“. Ablauf `fin` nach echter IBN noch nicht im Test durchgespielt.
 - Unten im Lernmodus ein „von → nach“-Kasten (`.route`) mit dem aktuellen Ziel hervorgehoben.
 - In Teil 2 ist die Statuszeile ausgeblendet, nur Meldungen erscheinen oben. Unten Schrittzähler „x/15“ rechts, kürzere Hinweise (`PS2`).
-- Bei DE+RU bekommen die Beschriftungen im Hauptbild (`#sc`, `data-t`) eine kleine russische Zeile darunter (`.ru2`).
+- Bei DE+RU bekommen die Beschriftungen im Hauptbild (`#sc`, `data-t`) eine russische Beschriftung (`ru2Sc()`, am Ende von `render()`). Position je Begriff in `R2`: unter (Standard), rechts (`r`), links (`l`), über (`a`), keine (`x`, z. B. mm-Angaben). Russische Texte liegen oben auf dem Bild; alle Bildtexte haben einen weißen Rand zur Lesbarkeit.
 - Artifact und Repo haben dieselbe `index.html` (Manifest-Zeilen stören im Artifact nicht).
 - WhatsApp öffnet Links im eigenen kleinen Browser, das lässt sich von der Seite nicht ändern. Lösung: App einmal in Chrome öffnen und installieren, dann übers Symbol starten.
 - Die ursprünglichen Bauteile aus dem ersten Chat (Einzeldateien und Testskripte) sind nicht mehr vorhanden. Ab jetzt wird direkt in `index.html` gearbeitet.
