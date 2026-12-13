@@ -3,16 +3,18 @@
 Faden für jede Sitzung: vor der Arbeit lesen, am Ende aktualisieren.
 
 ## Zweck
-Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für Dimitri, Elektriker, versteht Russisch sehr gut). Er montiert eine Mono-Split-Klimaanlage am Bildschirm und nimmt sie in Betrieb. Erst wenn alles richtig angeschlossen ist, läuft der Kältekreis und die Ampel wird grün, sonst bleibt sie rot.
+Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektriker, der Russisch sehr gut versteht). Er montiert eine Mono-Split-Klimaanlage am Bildschirm und nimmt sie in Betrieb. Erst wenn alles richtig angeschlossen ist, läuft der Kältekreis und die Ampel wird grün, sonst bleibt sie rot.
 
 ## Wo es läuft
 - Im Browser, Handy und PC. Eine einzige Datei: `index.html`.
 - Veröffentlicht als Claude-Artifact „Split-Klima Montagetrainer“, öffentlich geteilt:
   https://claude.ai/artifact/U8CTszm6o7kTiMvzGktYNm (Slug `dba803ca-1af7-44c1-ae91-7c0a931e5712`).
+- Zusätzlich als installierbare Web-App über GitHub Pages: https://klima24-bonn.github.io/montage-trainer/ (Repo dafür öffentlich). Symbol auf dem Startbildschirm, Vollbild, läuft offline.
+- Dateien der Web-App: `manifest.webmanifest`, `sw.js` (Offline-Speicher, Netz zuerst), `icons/`. Workflow `.github/workflows/pages.yml` veröffentlicht bei jedem Push auf `main`, nur die App-Dateien (nicht diese CLAUDE.md).
 - Schriften von Google Fonts (Fira Sans, Fira Sans Condensed), sonst keine externen Abhängigkeiten.
 
 ## Arbeitsablauf
-1. `index.html` in diesem Repo ändern, committen und pushen.
+1. `index.html` in diesem Repo ändern, committen und pushen. Das aktualisiert die Web-App automatisch. Bei größeren Änderungen in `sw.js` die Version `V` hochzählen.
 2. Dieselbe Datei ins Artifact veröffentlichen (`publish_files`, `as: index.html`). Das Artifact ist öffentlich, deshalb `shared_live: public` und `artifact_title` mitgeben.
 3. Das Repo ist die Quelle. Das Artifact nie direkt ändern, ohne das Repo nachzuziehen.
 
@@ -27,8 +29,8 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für Dimitri, Elek
 
 ## Aktueller Stand (13.12.2026)
 - Handy-Layout kompakter (Kopf, Statusleiste, Tasten unten), Hinweistext auf der Startseite am Handy ausgeblendet. Artifact-Version `1797187761-aed1`.
-- Eigene Adresse/Web-App verworfen (GitHub Pages nur mit bezahltem Plan, Cloudflare nicht von Claude aus einrichtbar). Es bleibt beim Artifact-Link. Die App-Dateien wurden wieder entfernt.
-- WhatsApp öffnet Links im eigenen kleinen Browser, das lässt sich von der Seite nicht ändern. Tipp: „⋮ → In Chrome öffnen“, dann „Zum Startbildschirm hinzufügen“.
+- Web-App über GitHub Pages (13.12.2026). Repo wird dafür öffentlich gemacht, weil Pages für private Repos einen bezahlten Plan braucht. Im Repo deshalb keine Namen, Kundendaten, Preise oder Zugangsdaten.
+- WhatsApp öffnet Links im eigenen kleinen Browser, das lässt sich von der Seite nicht ändern. Lösung: App einmal in Chrome öffnen und installieren, dann übers Symbol starten.
 - Die ursprünglichen Bauteile aus dem ersten Chat (Einzeldateien und Testskripte) sind nicht mehr vorhanden. Ab jetzt wird direkt in `index.html` gearbeitet.
 
 ## Entscheidungen
@@ -36,11 +38,11 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für Dimitri, Elek
 - DE+RU: Deutsch groß, Russisch klein darunter. Beschriftungen im Bild bleiben deutsch, damit die Fachbegriffe hängen bleiben.
 - Meldungen verschwinden nach ein paar Sekunden von selbst.
 - Lernstand nur lokal im Browser, kein Server, kein Login.
-- Verteilung nur über den öffentlichen Artifact-Link, kein eigenes Hosting (13.12.2026).
+- Verteilung über GitHub Pages als Web-App, Artifact-Link bleibt zusätzlich bestehen (13.12.2026).
 
 ## Verknüpfte Unterlagen
 - Schriftliche Anleitung DE/RU als Claude-Doc „Anleitung Montagetrainer · Инструкция к тренажёру“: https://claude.ai/artifact/F7aVVJi7TFPU4tGeDD2xcC
 - Die Anleitung steckt zusätzlich im Trainer (`const GUIDE`). Bei Änderungen beide Stellen von Hand angleichen.
 
 ## Offene Ideen
-- Keine offenen Wünsche festgehalten. Rückmeldung von Dimitri aus der Praxis steht noch aus.
+- Keine offenen Wünsche festgehalten. Rückmeldung aus der Praxis steht noch aus.
