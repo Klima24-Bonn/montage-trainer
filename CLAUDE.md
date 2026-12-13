@@ -9,8 +9,8 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für Dimitri, Elek
 - Im Browser, Handy und PC. Eine einzige Datei: `index.html`.
 - Veröffentlicht als Claude-Artifact „Split-Klima Montagetrainer“, öffentlich geteilt:
   https://claude.ai/artifact/U8CTszm6o7kTiMvzGktYNm (Slug `dba803ca-1af7-44c1-ae91-7c0a931e5712`).
-- Zusätzlich als installierbare Web-App (PWA) über GitHub Pages: https://klima24-bonn.github.io/montage-trainer/ (geht erst, wenn Pages im Repo eingeschaltet ist, siehe Stand). Symbol auf dem Startbildschirm, Vollbild, läuft offline.
-- Dateien der Web-App: `manifest.webmanifest`, `sw.js` (Offline-Speicher, Netz zuerst), `icons/`. Workflow `.github/workflows/pages.yml` veröffentlicht bei jedem Push auf `main`.
+- Zusätzlich als installierbare Web-App (PWA) über Cloudflare Pages (Vitalis Cloudflare-Konto, mit GitHub verbunden). Adresse voraussichtlich https://montage-trainer.pages.dev, nach Einrichtung hier bestätigen. Symbol auf dem Startbildschirm, Vollbild, läuft offline.
+- Dateien der Web-App: `manifest.webmanifest`, `sw.js` (Offline-Speicher, Netz zuerst), `icons/`. Cloudflare baut bei jedem Push auf `main` neu. Einstellungen dort: kein Framework, Build-Befehl `mkdir _site && cp index.html manifest.webmanifest sw.js _site/ && cp -r icons _site/`, Ausgabeordner `_site` (damit CLAUDE.md nicht mit ausgeliefert wird).
 - Schriften von Google Fonts (Fira Sans, Fira Sans Condensed), sonst keine externen Abhängigkeiten.
 
 ## Arbeitsablauf
@@ -29,7 +29,7 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für Dimitri, Elek
 
 ## Aktueller Stand (13.12.2026)
 - Handy-Layout kompakter (Kopf, Statusleiste, Tasten unten), Hinweistext auf der Startseite am Handy ausgeblendet. Artifact-Version `1797187761-aed1`.
-- Web-App-Dateien angelegt. Offen: GitHub Pages im Repo einschalten (Settings → Pages → Source: GitHub Actions). Bei privatem Repo nur mit bezahltem GitHub-Plan möglich, sonst Repo öffentlich machen oder anderen Hoster wählen.
+- Web-App-Dateien angelegt. GitHub Pages geht nicht (privates Repo, kein bezahlter Plan), deshalb Cloudflare Pages. Offen: Projekt in Cloudflare anlegen und Adresse hier eintragen.
 - WhatsApp öffnet Links im eigenen kleinen Browser, das lässt sich von der Seite nicht ändern. Lösung: App einmal installieren, dann übers Symbol starten.
 - Die ursprünglichen Bauteile aus dem ersten Chat (Einzeldateien und Testskripte) sind nicht mehr vorhanden. Ab jetzt wird direkt in `index.html` gearbeitet.
 
