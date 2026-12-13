@@ -1510,7 +1510,7 @@ function ru2Sc(){
       const bb=e.getBBox(),n=document.createElementNS('http://www.w3.org/2000/svg','text');n.setAttribute('class',(e.getAttribute('class')||'').replace(/\b(tm|te)\b/g,'')+' ru2');
       let x=+e.getAttribute('x')||0,y=+e.getAttribute('y')||0,an=e.classList.contains('tm')?'tm':e.classList.contains('te')?'te':'';
       if(m==='r'){x=bb.x+bb.width+4;an=''}else if(m==='l'){x=bb.x-4;an='te'}else if(m==='a'){y=bb.y-2}else y+=12;
-      if(an)n.classList.add(an);n.setAttribute('x',x.toFixed(1));n.setAttribute('y',y.toFixed(1));n.textContent=r;sc.appendChild(n)})}
+      if(an)n.classList.add(an);n.setAttribute('x',x.toFixed(1));n.setAttribute('y',y.toFixed(1));n.textContent=r;e.parentNode.appendChild(n)})}
 }
 function render(){
   guideSync();
