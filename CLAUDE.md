@@ -24,6 +24,7 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 - „Was ist das?“-Knopf am aktuellen Teil in Teil 2 (Texte in `GL`, je Teil bzw. Kabelart).
 - Geführter Durchlauf Teil 2 (seit 13.12.2026): keine Wahl, ein Teil nach dem anderen. Reihenfolge `GORD` = Teile aus `VIEWS.rohr`, `.kond`, `.elek`. `guideSync()` (am Anfang von `render()`) wählt das aktuelle Teil und wechselt die Station automatisch. Falscher Anschluss → Fehler `g_wrong`. Lernmodus: nur der nächste Anschluss blinkt, Rest blass (`.dimp`); Prüfmodus: kein Hinweis.
 - Startseite (seit 13.12.2026 abends): kein Bild, nur 3 große Karteikarten (Teil 1 Kältekreislauf, Teil 2 Montage, Teil 3 Inbetriebnahme), jede mit Play-Knopf unten. Gesperrte Karten grau mit Schloss. Nach Abschluss eines Teils geht es automatisch zurück zu den Karten (`g_k0done`, `g_mdone`).
+- Teil 1 Kreislauf: blinkende Punkte auf den 4 Leitungsabschnitten zeigen, wo man tippen muss (werden nach dem Antippen zu Häkchen).
 - Bild-Beschriftungen in Teil 1: Deutsch groß, Russisch klein darunter, sobald Sprache RU oder DE+RU (`t2()`).
 - Station unten: Fortschrittsbalken, „Schritt x von 15“, aktuelles Teil, Hinweis-Satz.
 - Stationen: Leitungen (Saug- und Flüssigkeitsleitung, Bördeln; eigene kompakte Ansicht `#sc3`, gezeichnet in `render3()`, Anschlusspunkte in `R3`), Kondensat und Pumpe, Elektrik (L, N, PE, S1, S2; erst Leitung wählen, dann Adern).
