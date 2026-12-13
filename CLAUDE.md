@@ -38,6 +38,8 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 - Handy-Layout kompakter (Kopf, Statusleiste, Tasten unten), Hinweistext auf der Startseite am Handy ausgeblendet. Artifact-Version `1797194702-bd14`.
 - Web-App über GitHub Pages läuft seit 13.12.2026 (erster erfolgreicher Lauf). Repo dafür öffentlich, weil Pages für private Repos einen bezahlten Plan braucht. Im Repo deshalb keine Namen, Kundendaten, Preise oder Zugangsdaten. Hinweis: Der allererste Lauf hing 10 Minuten in „deployment_queued“ und brach ab, der zweite ging durch.
 - Leitungen-Ansicht (`#sc3`, viewBox 420×400) überarbeitet 13.12.2026 abends: Innengerät als Wandgerät, Außengerät mit Lüfter, Anschlüsse oben am Außengerät, alles mit RU-Untertitel. Passt aufs Handy (390×700) komplett.
+- Kondensat und Elektrik haben seit 13.12.2026 abends eigene, aufgeräumte Bilder (`#sc5`, `render5()`, Daten in `RS`: Anschlusspunkte, Hintergrund, Kabelhöhen `mid`). Kondensat: Innengerät mit Kondensatablauf, Klemmen Innengerät, Kondensatpumpe (Zulauf, Druckausgang, L/N/PE), Abwasser. Elektrik: Unterverteilung, Innengerät-Klemmen, Wand, Außengerät mit Gruppen „Netz 230 V“ und „zum Innengerät“. Das alte Gesamtbild `#sc` wird in Teil 2 nicht mehr gezeigt.
+- Unten im Lernmodus ein „von → nach“-Kasten (`.route`) mit dem aktuellen Ziel hervorgehoben.
 - In Teil 2 ist die Statuszeile ausgeblendet, nur Meldungen erscheinen oben. Unten Schrittzähler „x/15“ rechts, kürzere Hinweise (`PS2`).
 - Bei DE+RU bekommen die Beschriftungen im Hauptbild (`#sc`, `data-t`) eine kleine russische Zeile darunter (`.ru2`).
 - Artifact und Repo haben dieselbe `index.html` (Manifest-Zeilen stören im Artifact nicht).

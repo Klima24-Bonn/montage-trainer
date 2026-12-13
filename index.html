@@ -119,6 +119,8 @@ body.v-k0 #dK0{display:grid}.k0p{fill:none;stroke-width:4;transform-box:fill-box
 body.v-area #lamp,body.v-area #st,body.v-area #meta{display:none}body.v-area #bar:has(#msg:empty),body.v-area #bar:has(#msg.hint){display:none}body.v-area #bar{padding-block:4px}
 .ru2{font-size:10px!important;font-weight:500!important;opacity:.85}
 #dArea #chips:has(.task){display:block}
+body.vs #sc{display:none}body:not(.vs) #sc5{display:none}.r3m{font:700 15px "Fira Sans Condensed","Fira Sans",sans-serif;fill:var(--ink)}
+.route{display:grid;gap:0;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card)}.route>div{display:flex;gap:8px;align-items:baseline;padding:3px 6px;border-radius:8px}.route small{flex:none;width:34px;color:var(--mut);font-weight:700;white-space:pre-line;font-size:12px}.route b{font-size:15px;line-height:1.25;white-space:pre-line}.route .now{background:color-mix(in srgb,var(--blue) 14%,var(--card));outline:2px solid var(--blue)}.route .ok b::after{content:" ✓";color:var(--grn)}.route .ar{justify-content:center;color:var(--mut);padding:0;font-size:14px;line-height:1}
 body.vr #sc{display:none}body:not(.vr) #sc3{display:none}
 .r3l{font:700 17px "Fira Sans Condensed","Fira Sans",sans-serif;fill:var(--ink)}.r3s{font:600 14px "Fira Sans Condensed","Fira Sans",sans-serif;fill:#55626b}
 .gh{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.3;stroke-dasharray:8 7}
@@ -303,6 +305,7 @@ body.vr #sc{display:none}body:not(.vr) #sc3{display:none}
   <g id="ports2"></g>
 </svg>
 <svg id="sc4" class="scene" style="aspect-ratio:400/410;--ar:.976" viewBox="0 0 400 410" role="img" aria-label="Kältekreis: Verdichter, Verflüssiger, Expansionsventil, Verdampfer"></svg>
+<svg id="sc5" class="scene" viewBox="0 0 420 400" role="img" aria-label="Anschlussbild"></svg>
 <svg id="sc3" class="scene" style="aspect-ratio:420/400;--ar:1.05" viewBox="0 0 420 400" role="img" aria-label="Kältemittelleitungen: Innengerät, Außenwand, Außengerät"></svg>
 </div>
 
@@ -990,6 +993,66 @@ ${t2(374,RU()?358:372,'Außengerät','наружный блок','r3l te')}
   s3.innerHTML=g;
 }
 
+/* ---------- Kondensat & Elektrik: eigene, klare Bilder ---------- */
+const TP=(x,y)=>({x,y});
+const RS={
+  kond:{vb:[420,400],ports:{i_drn:TP(90,100),pu_in:TP(190,214),pu_out:TP(150,262),ab:TP(62,340),i_L:TP(272,158),i_N:TP(317,158),i_PE:TP(362,158),pu_L:TP(282,268),pu_N:TP(327,268),pu_PE:TP(372,268)},
+    mid:{p_br:196,p_bl:203,p_gnge:210},
+    bg:()=>`<rect width="420" height="400" fill="#f2efe9"/>
+<rect x="20" y="12" width="380" height="58" rx="16" fill="#fff" stroke="#8f9ba3" stroke-width="2"/><rect x="200" y="54" width="180" height="7" rx="3" fill="#cfd8de"/>
+${t2(38,38,'Innengerät','внутренний блок','r3l')}
+<path d="M90 70V86" class="ci"/>${t2(108,104,'Kondensatablauf','слив конденсата','r3m')}
+<rect x="238" y="84" width="162" height="96" rx="10" fill="#f6f8f9" stroke="#8f9ba3" stroke-width="1.5"/>${t2(248,104,'Klemmen Innengerät','клеммы внутр. блока','r3m')}
+${['L','N','PE'].map((l,i)=>`<text x="${272+45*i}" y="${RU()?139:136}" class="r3m tm">${l}</text>`).join('')}
+<rect x="150" y="214" width="250" height="114" rx="12" fill="#eef2f4" stroke="#8f9ba3" stroke-width="2"/>
+${['L','N','PE'].map((l,i)=>`<text x="${282+45*i}" y="298" class="r3m tm">${l}</text>`).join('')}
+${t2(160,RU()?306:316,'Kondensatpumpe','дренажный насос','r3m')}
+${t2(198,232,'Zulauf','вход','r3s')}${t2(164,266,'Druckausgang','выход','r3s')}
+<rect x="30" y="262" width="22" height="138" rx="4" fill="#9aa5ad"/>${t2(14,236,'Abwasser (Siphon)','канализация (сифон)','r3m')}`},
+  elek:{vb:[420,390],ports:{uk_L:TP(36,100),uk_N:TP(70,100),uk_PE:TP(104,100),i_L:TP(180,124),i_N:TP(225,124),i_PE:TP(270,124),i_S1:TP(315,124),i_S2:TP(360,124),n_L:TP(40,292),n_N:TP(80,292),n_PE:TP(120,292),o_L:TP(190,292),o_N:TP(235,292),o_PE:TP(280,292),o_S1:TP(325,292),o_S2:TP(370,292)},
+    mid:{v_br:204,v_bl:210,v_gnge:216,v_sw:222,v_gr:228,n_br:202,n_bl:210,n_gnge:218},
+    bg:()=>`<rect width="420" height="168" fill="#f2efe9"/><rect y="192" width="420" height="200" fill="#dce9f3"/>
+<pattern id="r5h" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#d8cdbf"/><path d="M0 0V14" stroke="#b9ab98" stroke-width="5"/></pattern>
+<rect y="168" width="420" height="24" fill="url(#r5h)"/><rect x="22" y="168" width="112" height="24" fill="#4e4540"/><rect x="168" y="168" width="216" height="24" fill="#4e4540"/>
+<rect x="12" y="14" width="122" height="104" rx="10" fill="#f6f8f9" stroke="#8f9ba3" stroke-width="1.5"/>${t2(22,34,'Unterverteilung','электрощит','r3m')}
+${['L','N','PE'].map((l,i)=>`<text x="${36+34*i}" y="${RU()?78:72}" class="r3m tm">${l}</text>`).join('')}
+<rect x="146" y="14" width="262" height="128" rx="16" fill="#fff" stroke="#8f9ba3" stroke-width="2"/>${t2(160,36,'Innengerät · Klemmen','внутр. блок · клеммы','r3m')}
+${['L','N','PE','S1','S2'].map((l,i)=>`<text x="${180+45*i}" y="98" class="r3m tm">${l}</text>`).join('')}
+<rect x="12" y="240" width="396" height="144" rx="14" fill="#eef2f4" stroke="#8f9ba3" stroke-width="2"/><path d="M152 250V356" stroke="#b5bfc6" stroke-width="2"/>
+${t2(22,RU()?342:346,'Netz 230 V','сеть 230 В','r3m')}${t2(166,RU()?342:346,'zum Innengerät','к внутр. блоку','r3m')}
+${['L','N','PE'].map((l,i)=>`<text x="${40+40*i}" y="320" class="r3m tm">${l}</text>`).join('')}${['L','N','PE','S1','S2'].map((l,i)=>`<text x="${190+45*i}" y="320" class="r3m tm">${l}</text>`).join('')}
+${t2(396,RU()?362:370,'Außengerät','наружный блок','r3l te')}`}
+};
+function route5(v,id,a,b){
+  const R=RS[v],A=R.ports[a],B=R.ports[b];
+  if(id==='drn')return 'M90 112V190H190V202';
+  if(id==='dps')return 'M140 262H104V340H74';
+  const [t,u]=A.y<B.y?[A,B]:[B,A],m=R.mid[id]||(t.y+u.y)/2;
+  return `M${t.x} ${t.y+12}V${m}H${u.x}V${u.y-12}`;
+}
+function render5(){
+  const v=S.view,R=RS[v];if(!R)return;
+  const s5=$('sc5');s5.setAttribute('viewBox',`0 0 ${R.vb[0]} ${R.vb[1]}`);s5.style.aspectRatio=R.vb[0]+'/'+R.vb[1];s5.style.setProperty('--ar',R.vb[0]/R.vb[1]);
+  let g=R.bg();
+  for(const id of VIEWS[v].parts){
+    const p=PART[id],e=S.conn[id]||(id===sel&&S.mode==='lern'?SOLL[id]:null);if(!e)continue;
+    const d=route5(v,id,e[0],e[1]),gh=!S.conn[id];
+    if(gh){g+=`<path d="${d}" class="gh" style="stroke:${p.k==='wire'?WCOL[p.c]:'#8d9aa3'};stroke-width:${p.k==='wire'?4:p.k==='drain'?10:7}px"/>`;continue}
+    if(S.bad.includes(id))g+=`<path d="${d}" class="bad"/>`;
+    if(p.k==='drain'||p.k==='press'){const w=p.k==='drain'?[11,7]:[8,4];g+=`<path d="${d}" class="dr0" style="stroke-width:${w[0]}px"/><path d="${d}" class="dr" style="stroke-width:${w[1]}px"/>`}
+    else g+=`<path d="${d}" class="wh"/><path d="${d}" class="w" style="stroke:${WCOL[p.c]}"/>`+(p.c==='gnge'?`<path d="${d}" class="w gy"/>`:'');
+  }
+  for(const [k,q] of Object.entries(R.ports)){
+    const p=P[k],hot=S.mode==='lern'&&k===expPort(),dim=S.mode==='lern'&&sel&&!hot&&k!==first;
+    g+=`<g class="pt${dim?' dimp':''}" data-port="${k}" tabindex="0" role="button" aria-label="${pname(k)}" transform="translate(${q.x} ${q.y})"><circle r="22" class="hit"/>`;
+    if(p.k==='term')g+=`<rect x="-12" y="-12" width="24" height="24" rx="4" class="tb"/><circle r="6.5" class="scr"/><path d="M-4 -4L4 4" class="slot"/>`;
+    else g+=`<circle r="${p.k==='drain'?10:7}" class="drp"/>`;
+    if(k===first)g+='<circle r="19" class="ring first"/>';else if(hot)g+='<circle r="19" class="ring"/>';
+    g+='</g>';
+  }
+  s5.innerHTML=g;
+}
+
 function render2(){
   const ib=S.ib,lern=S.mode==='lern';
   $('tsP').textContent=LG()?`PS макс.: ${fps(ib.ps)} МПа`:`PS max.: ${fps(ib.ps)} MPa`;
@@ -1327,7 +1390,9 @@ const curSt=()=>{if(!k0Done())return'k0';const p=nextPart();return p?stOf(p):'ib
 const STN=v=>[...('rohr kond elek ibn'.split(' ').indexOf(v)+1+'')];
 const pn2=k=>{const p=P[k];return p.n?p.n:[`${GN[p.g][0]}: Klemme ${p.l} (${TLD[p.l][0]})`,`${GN[p.g][1]}: клемма ${p.l} (${TLD[p.l][1]})`]};
 const PS2={i_suc:['Innengerät · Saug 3/8″','внутр. блок · всасывающая 3/8″'],i_liq:['Innengerät · Flüssig 1/4″','внутр. блок · жидкостная 1/4″'],o_suc:['Außengerät · Saug 3/8″','наруж. блок · всасывающая 3/8″'],o_liq:['Außengerät · Flüssig 1/4″','наруж. блок · жидкостная 1/4″']};
-const ps2=k=>PS2[k]||pn2(k);
+Object.assign(PS2,{i_drn:['Innengerät · Kondensatablauf','внутр. блок · слив конденсата'],pu_in:['Pumpe · Zulauf','насос · вход'],pu_out:['Pumpe · Druckausgang','насос · выход'],ab:['Abwasser','канализация']});
+const GS={in:['Innengerät','внутр. блок'],innen:['Außengerät · zum Innengerät','наруж. блок · к внутр.'],netz:['Außengerät · Netz','наруж. блок · сеть'],uvk:['Unterverteilung','электрощит'],pump:['Pumpe','насос']};
+const ps2=k=>PS2[k]||(P[k].k==='term'&&GS[P[k].g]?[`${GS[P[k].g][0]} · ${P[k].l} (${TLD[P[k].l][0]})`,`${GS[P[k].g][1]} · ${P[k].l} (${TLD[P[k].l][1]})`]:pn2(k));
 const expPort=()=>{if(!sel||!SOLL[sel])return null;const e=SOLL[sel];return first?e.find(x=>x!==first):e[0]};
 function guideSync(){
   if(fx||qz)return;
@@ -1350,9 +1415,10 @@ function taskHTML(){
   const id=nextPart();if(!id)return'';
   const p=PART[id],i=GORD.indexOf(id),e=expPort();if(wisId!==id){wis=false;wisId=id}const gt=GL[id]||GL[p.cab];
   const dots=VIEWS[S.view].parts.map(x=>`<i class="${pDone(x)?'ok':x===id?'now':''}"></i>`).join('');
-  const hint=S.mode==='lern'&&e?`<p class="thint">👉 ${HX(first?['Jetzt: '+ps2(e)[0],'Теперь: '+ps2(e)[1]]:['Tippe auf: '+ps2(e)[0],'Нажми: '+ps2(e)[1]])}</p>`
+  const so=SOLL[id],ra=ps2(so[0]),rb=ps2(so[1]);
+  const hint=S.mode==='lern'&&e?`<div class="route"><div class="${!first||first!==so[0]?(e===so[0]?'now':''):'ok'}"><small>${HX(['von','от'])}</small><b>${HX(ra)}</b></div><div class="ar">↓</div><div class="${e===so[1]?'now':first===so[1]?'ok':''}"><small>${HX(['nach','до'])}</small><b>${HX(rb)}</b></div></div>`
     :`<p class="thint">${HX(first?['Jetzt das andere Ende anschließen.','Теперь подключи другой конец.']:['Tippe im Bild auf den richtigen Anschluss.','Нажми на картинке нужный разъём.'])}</p>`;
-  return `<div class="task"><div class="tdots">${dots}</div><div class="tpart"><span class="sw" style="${sw(p)}"></span><div><b>${HX(p.name)}</b><small>${esc(txs(p.sub))}</small></div><button class="wisb" data-wis="1" aria-expanded="${wis}">${HX(['Was ist das?','Что это?'])}</button></div>${wis&&gt?`<p class="wist">${HX(gt)}</p>`:''}${hint}</div>`;
+  return `<div class="task"><div class="tpart"><span class="sw" style="${sw(p)}"></span><div><b>${HX(p.name)}</b><small>${esc(txs(p.sub))}</small></div><button class="wisb" data-wis="1" aria-expanded="${wis}">${HX(['Was ist das?','Что это?'])}</button></div>${wis&&gt?`<p class="wist">${HX(gt)}</p>`:''}${hint}</div>`;
 }
 
 function renderDock(){
@@ -1409,7 +1475,7 @@ function render(){
   document.querySelectorAll('[data-t]').forEach(e=>{if(e.closest('svg')||e.hasAttribute('data-one'))e.textContent=Ts(e.dataset.t);else e.innerHTML=HT(e.dataset.t)});
   sc.querySelectorAll('.ru2').forEach(e=>e.remove());
   if(S.lang==='both')sc.querySelectorAll('text[data-t]').forEach(e=>{if(e.getAttribute('transform'))return;const u=U[e.dataset.t];if(!Array.isArray(u))return;const r=typeof u[1]==='function'?'':u[1];if(!r)return;const n=document.createElementNS('http://www.w3.org/2000/svg','text');for(const at of ['x','class'])if(e.getAttribute(at))n.setAttribute(at,e.getAttribute(at));n.setAttribute('y',(+e.getAttribute('y')||0)+12);n.classList.add('ru2');n.textContent=r;e.after(n)});
-  document.body.className='v-'+(v==='hub'?'hub':v==='ibn'?'ibn':v==='k0'?'k0':'area')+(v==='rohr'?' vr':'');
+  document.body.className='v-'+(v==='hub'?'hub':v==='ibn'?'ibn':v==='k0'?'k0':'area')+(v==='rohr'?' vr':'')+(v==='kond'||v==='elek'?' vs':'');
   if(v==='k0'&&!K0)K0=k0Fresh();
   const [on,t]=status();
   $('lamp').className='lamp'+(on?' ok':'');$('st').textContent=t;
@@ -1462,7 +1528,7 @@ function render(){
   $('ports').innerHTML=h;
   $('hot').innerHTML=v==='hub'?hotHTML().replace(/<g class="bdg[\s\S]*?<\/g>/g,''):'';
   renderDock();
-  render2();render3();render4();if(v==='k0')$('dK0').innerHTML=k0HTML();
+  render2();render3();render4();render5();if(v==='k0')$('dK0').innerHTML=k0HTML();
   $('win').hidden=!S.run;
   if(S.run){$('wt').innerHTML=HT('winT',{t:fmt(S.t1-S.t0),n:S.err});$('wq').innerHTML=S.qs.a?HT('winQ',{a:S.qs.a,r:S.qs.r}):''}
   drawFlare();renderQuiz();renderD2();
@@ -1495,6 +1561,7 @@ sc.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&S.vi
 $('sc4').addEventListener('click',e=>{if(S.view!=='k0'||!K0)return;const sl=e.target.closest('[data-slot]');if(sl){k0Slot(sl.dataset.slot);return}const sg=e.target.closest('[data-seg]');if(sg&&K0.ph==='run'){K0.cur=sg.dataset.seg;K0.seen[K0.cur]=1;render()}});
 $('dK0').addEventListener('click',e=>{const b=e.target.closest('[data-k0]');if(b&&K0){e.stopPropagation();k0Act(b.dataset.k0,b)}});
 $('chips').addEventListener('click',e=>{if(e.target.closest('[data-wis]')){e.stopPropagation();wis=!wis;render()}});
+$('sc5').addEventListener('click',e=>{const p=e.target.closest('[data-port]');if(p&&VIEWS[S.view])tapPort(p.dataset.port)});
 $('sc3').addEventListener('click',e=>{const p=e.target.closest('[data-port]');if(p&&S.view==='rohr')tapPort(p.dataset.port)});
 $('sc3').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-port]');if(g&&S.view==='rohr'){e.preventDefault();tapPort(g.dataset.port)}}});
 sc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-port]');if(g&&VIEWS[S.view]){e.preventDefault();tapPort(g.dataset.port)}}});
