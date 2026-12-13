@@ -90,7 +90,7 @@ body.v-hub .dock{position:static;max-height:none;overflow:visible;box-shadow:non
 body.v-hub #dHub>h2,body.v-hub #dHub>.note{display:none}
 #areas:has(.pcard){display:grid;grid-template-columns:1fr;gap:14px}
 .pcard{border:2px solid var(--pcol);border-radius:18px;overflow:hidden;background:var(--card);display:grid}
-.pcard.pc1{--pcol:#7a4fc4}.pcard.pc2{--pcol:#2563c9}.pcard.pc3{--pcol:#d0731a}
+.pcard.pc0{--pcol:#0f766e}.pcard.pc1{--pcol:#7a4fc4}.pcard.pc2{--pcol:#2563c9}.pcard.pc3{--pcol:#d0731a}
 .pcard header{display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--pcol);color:#fff}
 .pcard header h2{font-size:21px;color:#fff;white-space:pre-line;line-height:1.15}.pcard header .l2{color:#fff;opacity:.85}
 .pn{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--pcol);display:grid;place-items:center;font-weight:800;font-size:18px}
@@ -121,6 +121,18 @@ body.v-area #lamp,body.v-area #st,body.v-area #meta{display:none}body.v-area #ba
 #dArea #chips:has(.task){display:block}
 body.vs #sc{display:none}body:not(.vs) #sc5{display:none}.r3m{font:700 15px "Fira Sans Condensed","Fira Sans",sans-serif;fill:var(--ink)}
 .route{display:grid;gap:0;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card)}.route>div{display:flex;gap:8px;align-items:baseline;padding:3px 6px;border-radius:8px}.route small{flex:none;width:34px;color:var(--mut);font-weight:700;white-space:pre-line;font-size:12px}.route b{font-size:15px;line-height:1.25;white-space:pre-line}.route .now{background:color-mix(in srgb,var(--blue) 14%,var(--card));outline:2px solid var(--blue)}.route .ok b::after{content:" ✓";color:var(--grn)}.route .ar{justify-content:center;color:var(--mut);padding:0;font-size:14px;line-height:1}
+@media(max-width:639px){
+  body.v-area,body.v-k0{height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:0!important}
+  body.v-area>main.wrap,body.v-k0>main.wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:6px 8px 0}
+  body.v-area .stage,body.v-k0 .stage{flex:1 1 0;min-height:120px}
+  body.v-area .stage .scene,body.v-k0 .stage .scene{width:100%;height:100%;aspect-ratio:auto!important}
+  body.v-area .side,body.v-k0 .side{flex:0 1 auto;max-height:58%;min-height:0;display:flex;flex-direction:column}
+  body.v-area .dock,body.v-k0 .dock{position:static;max-height:none;flex:1;min-height:0;overflow:auto;box-shadow:none;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+  body.v-area .top,body.v-k0 .top{padding:4px 12px}body.v-area .menu-b,body.v-k0 .menu-b{min-height:36px}
+  .route>div{padding:1px 6px}.route b{font-size:14px}.tpart b{font-size:16px}
+}
+body.v-fin #dFin{display:grid}body.v-fin #bar{display:none}.leg.fin li{align-items:flex-start}.leg.fin i{margin-top:.55em}
+@media(max-width:639px){body.v-fin{height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:0!important}body.v-fin>main.wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:6px 8px 0}body.v-fin .stage{flex:1 1 0;min-height:120px}body.v-fin .stage .scene{width:100%;height:100%;aspect-ratio:auto!important}body.v-fin .side{flex:0 1 auto;max-height:36%;min-height:0;display:flex;flex-direction:column}body.v-fin .dock{position:static;max-height:none;flex:1;min-height:0;overflow:auto;box-shadow:none;padding:8px 4px}body.v-fin .win{display:none}}
 body.vr #sc{display:none}body:not(.vr) #sc3{display:none}
 .r3l{font:700 17px "Fira Sans Condensed","Fira Sans",sans-serif;fill:var(--ink)}.r3s{font:600 14px "Fira Sans Condensed","Fira Sans",sans-serif;fill:#55626b}
 .gh{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.3;stroke-dasharray:8 7}
@@ -370,6 +382,7 @@ body.v-hub #dHub,body.v-area #dArea,body.v-ibn #dIbn{display:grid}
     <div class="dv" id="dHub"><h2 data-t="ov"></h2><p class="note" data-t="ovn"></p><div class="areas" id="areas"></div></div>
     <div class="dv" id="dArea"><div class="dh"><button class="back" data-v="hub">← <span data-t="back"></span></button><h2 id="aT"></h2><span class="cnt" id="aC"></span></div><div class="seg" id="cab"></div><div class="chips" id="chips"></div></div>
     <div class="dv" id="dK0"></div>
+    <div class="dv" id="dFin"></div>
     <div class="dv" id="dIbn"><div class="dh"><button class="back" data-v="hub">← <span data-t="back"></span></button><h2 id="shT"></h2></div><p class="q" id="shQ"></p><div id="shO"></div></div>
   </section>
   <section class="ibnonly"><h2 data-t="abl"></h2><ul class="log prog" id="prog"></ul></section>
@@ -996,19 +1009,24 @@ ${t2(374,RU()?358:372,'Außengerät','наружный блок','r3l te')}
 /* ---------- Kondensat & Elektrik: eigene, klare Bilder ---------- */
 const TP=(x,y)=>({x,y});
 const RS={
-  kond:{vb:[420,400],ports:{i_drn:TP(90,100),pu_in:TP(190,214),pu_out:TP(150,262),ab:TP(62,340),i_L:TP(272,158),i_N:TP(317,158),i_PE:TP(362,158),pu_L:TP(282,268),pu_N:TP(327,268),pu_PE:TP(372,268)},
-    mid:{p_br:196,p_bl:203,p_gnge:210},
-    bg:()=>`<rect width="420" height="400" fill="#f2efe9"/>
+  kond:{vb:[420,410],ports:{i_drn:TP(90,100),pu_in:TP(166,232),pu_out:TP(150,300),ab:TP(62,340),i_L:TP(272,158),i_N:TP(317,158),i_PE:TP(362,158),pu_L:TP(298,270),pu_N:TP(338,270),pu_PE:TP(378,270)},
+    mid:{p_br:190,p_bl:198,p_gnge:206},
+    bg:()=>`<rect width="420" height="410" fill="#f2efe9"/>
 <rect x="20" y="12" width="380" height="58" rx="16" fill="#fff" stroke="#8f9ba3" stroke-width="2"/><rect x="200" y="54" width="180" height="7" rx="3" fill="#cfd8de"/>
 ${t2(38,38,'Innengerät','внутренний блок','r3l')}
 <path d="M90 70V86" class="ci"/>${t2(108,104,'Kondensatablauf','слив конденсата','r3m')}
 <rect x="238" y="84" width="162" height="96" rx="10" fill="#f6f8f9" stroke="#8f9ba3" stroke-width="1.5"/>${t2(248,104,'Klemmen Innengerät','клеммы внутр. блока','r3m')}
 ${['L','N','PE'].map((l,i)=>`<text x="${272+45*i}" y="${RU()?139:136}" class="r3m tm">${l}</text>`).join('')}
-<rect x="150" y="214" width="250" height="114" rx="12" fill="#eef2f4" stroke="#8f9ba3" stroke-width="2"/>
-${['L','N','PE'].map((l,i)=>`<text x="${282+45*i}" y="298" class="r3m tm">${l}</text>`).join('')}
-${t2(160,RU()?306:316,'Kondensatpumpe','дренажный насос','r3m')}
-${t2(198,232,'Zulauf','вход','r3s')}${t2(164,266,'Druckausgang','выход','r3s')}
-<rect x="30" y="262" width="22" height="138" rx="4" fill="#9aa5ad"/>${t2(14,236,'Abwasser (Siphon)','канализация (сифон)','r3m')}`},
+<rect x="186" y="204" width="56" height="30" rx="6" fill="#4b5560"/><text x="214" y="225" class="r3m tm" style="fill:#fff">M</text>
+<rect x="150" y="232" width="100" height="92" rx="10" fill="#f6f8f9" stroke="#6b7780" stroke-width="2.5"/>
+<path d="M156 292q12-6 24 0t24 0t24 0t16 0V318H156Z" fill="#9cc9ef" opacity=".8"/>
+<circle cx="214" cy="262" r="15" fill="#fff" stroke="#4b5560" stroke-width="2.5"/><path d="M207 253L224 262L207 271Z" fill="#4b5560"/>
+${t2(150,RU()?346:350,'Kondensatpumpe','дренажный насос','r3m')}
+${t2(152,226,'Zulauf','вход','r3s te')}${t2(142,320,'Druckausgang','выход','r3s te')}
+<rect x="274" y="230" width="128" height="${RU()?118:108}" rx="10" fill="#f6f8f9" stroke="#8f9ba3" stroke-width="1.5"/>
+${['L','N','PE'].map((l,i)=>`<text x="${298+40*i}" y="302" class="r3m tm">${l}</text>`).join('')}
+${t2(282,326,'Pumpe · Klemmen','насос · клеммы','r3m')}
+<rect x="30" y="262" width="22" height="148" rx="4" fill="#9aa5ad"/>${t2(60,RU()?378:388,'Abwasser (Siphon)','канализация (сифон)','r3m')}`},
   elek:{vb:[420,390],ports:{uk_L:TP(36,100),uk_N:TP(70,100),uk_PE:TP(104,100),i_L:TP(180,124),i_N:TP(225,124),i_PE:TP(270,124),i_S1:TP(315,124),i_S2:TP(360,124),n_L:TP(40,292),n_N:TP(80,292),n_PE:TP(120,292),o_L:TP(190,292),o_N:TP(235,292),o_PE:TP(280,292),o_S1:TP(325,292),o_S2:TP(370,292)},
     mid:{v_br:204,v_bl:210,v_gnge:216,v_sw:222,v_gr:228,n_br:202,n_bl:210,n_gnge:218},
     bg:()=>`<rect width="420" height="168" fill="#f2efe9"/><rect y="192" width="420" height="200" fill="#dce9f3"/>
@@ -1025,8 +1043,8 @@ ${t2(396,RU()?362:370,'Außengerät','наружный блок','r3l te')}`}
 };
 function route5(v,id,a,b){
   const R=RS[v],A=R.ports[a],B=R.ports[b];
-  if(id==='drn')return 'M90 112V190H190V202';
-  if(id==='dps')return 'M140 262H104V340H74';
+  if(id==='drn')return 'M90 112V184H166V220';
+  if(id==='dps')return 'M140 300H104V340H74';
   const [t,u]=A.y<B.y?[A,B]:[B,A],m=R.mid[id]||(t.y+u.y)/2;
   return `M${t.x} ${t.y+12}V${m}H${u.x}V${u.y-12}`;
 }
@@ -1051,6 +1069,20 @@ function render5(){
     g+='</g>';
   }
   s5.innerHTML=g;
+}
+
+function finHTML(v){
+  const L=[['var(--red)',['Der Verdichter im Außengerät drückt heißes Gas in den Verflüssiger. Der Lüfter bläst die Wärme nach draußen.','Компрессор в наружном блоке гонит горячий газ в конденсатор. Вентилятор выдувает тепло наружу.']],
+    ['#f08c1e',['Die dünne Flüssigkeitsleitung bringt das Kältemittel zum Innengerät.','Тонкая жидкостная линия несёт хладагент к внутреннему блоку.']],
+    ['var(--blue)',['Im Verdampfer verdampft es, wird kalt und kühlt die Raumluft.','В испарителе он испаряется, становится холодным и охлаждает воздух.']],
+    ['#6aa9ef',['Die dicke Saugleitung bringt das Gas zurück zum Verdichter. Der Kreislauf beginnt von vorn.','Толстая всасывающая линия возвращает газ к компрессору. Контур начинается снова.']],
+    ['#3d97f0',['Am kalten Verdampfer entsteht Wasser. Die Kondensatpumpe pumpt es zum Abwasser.','На холодном испарителе образуется вода. Дренажный насос откачивает её в канализацию.']],
+    ['#7a4a25',['Strom: Unterverteilung → Außengerät → Innengerät → Pumpe. Über S1/S2 sprechen die Geräte miteinander.','Питание: щит → наружный блок → внутренний блок → насос. По S1/S2 блоки общаются.']]];
+  const D=v==='demo';
+  return `<div class="dh"><button class="back" data-v="hub">← <span>${HT('back')}</span></button><h2>${HX(D?['So läuft eine Klimaanlage','Так работает кондиционер']:['Die Anlage läuft ✓','Система работает ✓'])}</h2></div>
+<p class="note">${HX(D?['Das ist eine fertig montierte Split-Klimaanlage im Betrieb. Die bewegten Linien zeigen, wohin das Kältemittel, das Wasser und der Strom fließen. Lies dir an, was passiert:','Это готовый смонтированный сплит-кондиционер в работе. Движущиеся линии показывают, куда идут хладагент, вода и ток. Прочитай, что происходит:']:['Du hast alles richtig gemacht. So arbeitet deine Anlage jetzt:','Ты всё сделал правильно. Вот как теперь работает твоя система:'])}</p>
+<ul class="leg fin">${L.map(([c,t])=>`<li><i style="background:${c}"></i><span>${HX(t)}</span></li>`).join('')}</ul>
+${D?`<button class="gogo" data-v="k0">${HX(['Lass uns das System kennenlernen ▶','Давай изучим систему ▶'])}</button>`:`<button class="gogo" data-v="hub">${HX(['Zur Übersicht','К обзору'])}</button>`}`;
 }
 
 function render2(){
@@ -1396,6 +1428,7 @@ const ps2=k=>PS2[k]||(P[k].k==='term'&&GS[P[k].g]?[`${GS[P[k].g][0]} · ${P[k].l
 const expPort=()=>{if(!sel||!SOLL[sel])return null;const e=SOLL[sel];return first?e.find(x=>x!==first):e[0]};
 function guideSync(){
   if(fx||qz)return;
+  if(S.view==='ibn'&&S.run&&!S.finSeen){S.finSeen=1;S.view='fin';window.scrollTo({top:0})}
   const c=curSt();
   if(VIEWS[S.view]&&c!==S.view){if(c==='ibn'){S.view='hub';sel=first=null;say('g_mdone',null,'ok');window.scrollTo({top:0})}else{S.view=c;sel=first=null;say('g_next',{s:U['a_'+c]},'ok')}}
   if(VIEWS[S.view]){const np=nextPart();if(sel!==np){sel=np;first=null}if(np&&PART[np].cab)S.cab=PART[np].cab}
@@ -1428,11 +1461,12 @@ function renderDock(){
     const c=curSt(),started=Object.keys(S.conn).length>0;
     const k0ok=k0Done(),mont=montageDone();
     const sts=GST.map(a=>{const n=areaN(a),t=VIEWS[a].parts.length;return `<li class="${n===t?'ok':''}">${n===t?'✓':n+'/'+t} ${HT('a_'+a)}</li>`}).join('');
-    const card=(cls,num,ti,de,ok,lock,play,extra)=>`<article class="pcard ${cls}${ok?' done':''}${lock?' lock':''}"><header><span class="pn">${ok?'✓':num}</span><h2>${HX(ti)}</h2></header><p>${HX(de)}</p>${extra||''}<button class="play" data-v="${play}"${lock?' disabled':''}>${HX(lock?['🔒 Erst den Teil davor','🔒 Сначала предыдущую часть']:ok?['↻ Nochmal ansehen','↻ Посмотреть ещё раз']:(play!=='k0'&&started&&!mont&&play!=='ibn')?['▶ Weiter','▶ Дальше']:['▶ Play','▶ Начать'])}</button></article>`;
+    const card=(cls,num,ti,de,ok,lock,play,extra)=>`<article class="pcard ${cls}${ok?' done':''}${lock?' lock':''}"><header><span class="pn">${ok?'✓':num}</span><h2>${HX(ti)}</h2></header><p>${HX(de)}</p>${extra||''}<button class="play" data-v="${play}"${lock?' disabled':''}>${HX(lock?['🔒 Erst den Teil davor','🔒 Сначала предыдущую часть']:ok&&play==='fin'?['▶ Anlage in Betrieb ansehen','▶ Посмотреть работу системы']:ok?['↻ Nochmal ansehen','↻ Посмотреть ещё раз']:(play!=='k0'&&started&&!mont&&play!=='ibn')?['▶ Weiter','▶ Дальше']:['▶ Play','▶ Начать'])}</button></article>`;
     $('areas').innerHTML=
-      card('pc1',1,['Teil 1 · Kältekreislauf','Часть 1 · Холодильный контур'],['Wie funktioniert Kälte? Die 4 Bauteile, ein Puzzle, der Kreislauf in Bewegung und 5 Fragen.','Как работает холод? 4 детали, пазл, контур в движении и 5 вопросов.'],k0ok,false,'k0')
+      `<article class="pcard pc0"><header><span class="pn">▶</span><h2>${HX(['Start · So sieht es aus','Старт · Как это выглядит'])}</h2></header><p>${HX(['Erst zuschauen: eine fertige Klimaanlage im Betrieb, mit Kältekreis, Lüfter und Kondensatpumpe.','Сначала посмотри: готовый кондиционер в работе — контур, вентилятор и дренажный насос.'])}</p><button class="play" data-v="demo">${HX(['▶ Anschauen','▶ Смотреть'])}</button></article>`
+     +card('pc1',1,['Teil 1 · Kältekreislauf','Часть 1 · Холодильный контур'],['Wie funktioniert Kälte? Die 4 Bauteile, ein Puzzle, der Kreislauf in Bewegung und 5 Fragen.','Как работает холод? 4 детали, пазл, контур в движении и 5 вопросов.'],k0ok,false,'k0')
      +card('pc2',2,['Teil 2 · Montage Split-Klima','Часть 2 · Монтаж сплит-системы'],['Eine Split-Klimaanlage Schritt für Schritt anschließen.','Подключить сплит-систему шаг за шагом.'],mont,!k0ok,mont?'hub':(k0ok?curSt():'hub'),`<ul class="psts">${sts}</ul>`)
-     +card('pc3',3,['Teil 3 · Inbetriebnahme','Часть 3 · Пусконаладка'],['Druckprobe mit Stickstoff, Vakuum ziehen, Probelauf. Mit Monteurhilfe und Vakuumpumpe.','Опрессовка азотом, вакуумирование, пробный пуск. С манометрическим коллектором и вакуумным насосом.'],S.run,!mont,'ibn');
+     +card('pc3',3,['Teil 3 · Inbetriebnahme','Часть 3 · Пусконаладка'],['Druckprobe mit Stickstoff, Vakuum ziehen, Probelauf. Mit Monteurhilfe und Vakuumpumpe.','Опрессовка азотом, вакуумирование, пробный пуск. С манометрическим коллектором и вакуумным насосом.'],S.run,!mont,S.run?'fin':'ibn');
   }else if(VIEWS[v]){
     const A=VIEWS[v];
     $('aT').innerHTML=HT('a_'+v);$('aC').textContent=`${areaN(v)}/${A.parts.length}`;
@@ -1475,7 +1509,7 @@ function render(){
   document.querySelectorAll('[data-t]').forEach(e=>{if(e.closest('svg')||e.hasAttribute('data-one'))e.textContent=Ts(e.dataset.t);else e.innerHTML=HT(e.dataset.t)});
   sc.querySelectorAll('.ru2').forEach(e=>e.remove());
   if(S.lang==='both')sc.querySelectorAll('text[data-t]').forEach(e=>{if(e.getAttribute('transform'))return;const u=U[e.dataset.t];if(!Array.isArray(u))return;const r=typeof u[1]==='function'?'':u[1];if(!r)return;const n=document.createElementNS('http://www.w3.org/2000/svg','text');for(const at of ['x','class'])if(e.getAttribute(at))n.setAttribute(at,e.getAttribute(at));n.setAttribute('y',(+e.getAttribute('y')||0)+12);n.classList.add('ru2');n.textContent=r;e.after(n)});
-  document.body.className='v-'+(v==='hub'?'hub':v==='ibn'?'ibn':v==='k0'?'k0':'area')+(v==='rohr'?' vr':'')+(v==='kond'||v==='elek'?' vs':'');
+  document.body.className='v-'+(v==='hub'?'hub':v==='ibn'?'ibn':v==='k0'?'k0':v==='fin'||v==='demo'?'fin':'area')+(v==='rohr'?' vr':'')+(v==='kond'||v==='elek'?' vs':'');
   if(v==='k0'&&!K0)K0=k0Fresh();
   const [on,t]=status();
   $('lamp').className='lamp'+(on?' ok':'');$('st').textContent=t;
@@ -1483,10 +1517,10 @@ function render(){
   meta();
   const vb=area?area.vb:[0,0,520,1000];
   sc.setAttribute('viewBox',vb.join(' '));sc.style.setProperty('--ar',vb[2]/vb[3]);sc.style.aspectRatio=vb[2]+'/'+vb[3];
-  sc.classList.toggle('run',S.run);sc.classList.toggle('hubv',v==='hub');
-  $('led').setAttribute('fill',S.run?'var(--grn)':S.st.ein?'var(--amb)':'var(--red)');
-  $('pled').setAttribute('fill',S.st.pump?'var(--grn)':S.st.ein?'var(--amb)':'var(--red)');
-  $('lever').setAttribute('y',S.st.ein?385:398);$('lever').setAttribute('fill',S.st.ein?'var(--grn)':'var(--red)');
+  const RUN=S.run||v==='demo';sc.classList.toggle('run',RUN);sc.classList.toggle('hubv',v==='hub');
+  $('led').setAttribute('fill',RUN?'var(--grn)':S.st.ein?'var(--amb)':'var(--red)');
+  $('pled').setAttribute('fill',S.st.pump||v==='demo'?'var(--grn)':S.st.ein?'var(--amb)':'var(--red)');
+  $('lever').setAttribute('y',S.st.ein||v==='demo'?385:398);$('lever').setAttribute('fill',S.st.ein||v==='demo'?'var(--grn)':'var(--red)');
   let gh='';
   if(v==='hub')for(const id of ORDER){
     if(S.conn[id])continue;const p=PART[id],e=ordered(id,SOLL[id]),d=route(id,e[0],e[1]);
@@ -1496,7 +1530,7 @@ function render(){
   $('ghost').innerHTML=gh;
   let c='';
   for(const id of ORDER){
-    let e=S.conn[id];if(!e)continue;
+    let e=v==='demo'?SOLL[id]:S.conn[id];if(!e)continue;
     const p=PART[id];e=ordered(id,e);
     const d=route(id,e[0],e[1]);
     c+=`<g class="${area&&!area.parts.includes(id)?'dimg':''}">`;
@@ -1528,7 +1562,7 @@ function render(){
   $('ports').innerHTML=h;
   $('hot').innerHTML=v==='hub'?hotHTML().replace(/<g class="bdg[\s\S]*?<\/g>/g,''):'';
   renderDock();
-  render2();render3();render4();render5();if(v==='k0')$('dK0').innerHTML=k0HTML();
+  render2();render3();render4();render5();if(v==='k0')$('dK0').innerHTML=k0HTML();if(v==='fin'||v==='demo')$('dFin').innerHTML=finHTML(v);
   $('win').hidden=!S.run;
   if(S.run){$('wt').innerHTML=HT('winT',{t:fmt(S.t1-S.t0),n:S.err});$('wq').innerHTML=S.qs.a?HT('winQ',{a:S.qs.a,r:S.qs.r}):''}
   drawFlare();renderQuiz();renderD2();
@@ -1536,7 +1570,7 @@ function render(){
 }
 const montageDone=()=>PARTS.every(p=>S.conn[p.id])&&!!S.fl.liq&&!!S.fl.suc;
 function setView(v){
-  if(v!=='hub'&&v!=='k0'&&v!==curSt())v=curSt();
+  if(v!=='hub'&&v!=='k0'&&v!=='demo'&&!(v==='fin'&&S.run)&&v!==curSt())v=curSt();
   if(v==='k0'&&(!K0||K0.ph==='done'))K0=k0Fresh();
   if(v==='ibn'&&!montageDone()){say('need_m',null,'err');render();return}
   S.view=v;sel=first=sel2=first2=rm=null;render();

@@ -39,6 +39,10 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 - Web-App über GitHub Pages läuft seit 13.12.2026 (erster erfolgreicher Lauf). Repo dafür öffentlich, weil Pages für private Repos einen bezahlten Plan braucht. Im Repo deshalb keine Namen, Kundendaten, Preise oder Zugangsdaten. Hinweis: Der allererste Lauf hing 10 Minuten in „deployment_queued“ und brach ab, der zweite ging durch.
 - Leitungen-Ansicht (`#sc3`, viewBox 420×400) überarbeitet 13.12.2026 abends: Innengerät als Wandgerät, Außengerät mit Lüfter, Anschlüsse oben am Außengerät, alles mit RU-Untertitel. Passt aufs Handy (390×700) komplett.
 - Kondensat und Elektrik haben seit 13.12.2026 abends eigene, aufgeräumte Bilder (`#sc5`, `render5()`, Daten in `RS`: Anschlusspunkte, Hintergrund, Kabelhöhen `mid`). Kondensat: Innengerät mit Kondensatablauf, Klemmen Innengerät, Kondensatpumpe (Zulauf, Druckausgang, L/N/PE), Abwasser. Elektrik: Unterverteilung, Innengerät-Klemmen, Wand, Außengerät mit Gruppen „Netz 230 V“ und „zum Innengerät“. Das alte Gesamtbild `#sc` wird in Teil 2 nicht mehr gezeigt.
+- Handy: In Teil 1, Teil 2 und der Anlagen-Ansicht ist die Seite fest auf Bildschirmhöhe (Flex-Layout), Bild schrumpft, unterer Bereich scrollt selbst. Kein Seitenscrollen mehr nötig (13.12.2026, nach „komme unten nicht hin“).
+- Kondensatpumpe als Pumpe gezeichnet (Motor „M“, Tank mit Wasser, Pumpensymbol), Klemmen der Pumpe in eigenem Kasten.
+- Startkarte „Start · So sieht es aus“ (`demo`): ganzes Anlagenbild `#sc` mit allen Teilen angeschlossen (SOLL) und laufender Animation, Erklärung unten, Knopf „Lass uns das System kennenlernen“ → Teil 1.
+- Nach erfolgreicher Inbetriebnahme öffnet sich einmal automatisch dieselbe Ansicht als „Die Anlage läuft ✓“ (`fin`, `S.finSeen`); auf Karte 3 danach „Anlage in Betrieb ansehen“. Ablauf `fin` nach echter IBN noch nicht im Test durchgespielt.
 - Unten im Lernmodus ein „von → nach“-Kasten (`.route`) mit dem aktuellen Ziel hervorgehoben.
 - In Teil 2 ist die Statuszeile ausgeblendet, nur Meldungen erscheinen oben. Unten Schrittzähler „x/15“ rechts, kürzere Hinweise (`PS2`).
 - Bei DE+RU bekommen die Beschriftungen im Hauptbild (`#sc`, `data-t`) eine kleine russische Zeile darunter (`.ru2`).
@@ -58,5 +62,6 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 - Die Anleitung steckt zusätzlich im Trainer (`const GUIDE`). Bei Änderungen beide Stellen von Hand angleichen.
 
 ## Offene Ideen
+- Wunsch: in der Start-Animation auch Drücke zeigen, die sich ändern (Hoch-/Niederdruck-Anzeige). Noch nicht gebaut.
 - Eingebaute Anleitung (`GUIDE`) und schriftliche Anleitung (Claude-Doc) beschreiben Teil 1 noch nicht und das Doc noch die freie Reihenfolge. Nachziehen.
 - Lernfragen aus Teil 1 sind nicht in der Lernkartei (`QB`/`LK`). Rückmeldung aus der Praxis steht noch aus.
