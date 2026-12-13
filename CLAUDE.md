@@ -19,7 +19,10 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 3. Das Repo ist die Quelle. Das Artifact nie direkt ändern, ohne das Repo nachzuziehen.
 
 ## Aufbau (alles in index.html)
-- Geführter Durchlauf (seit 13.12.2026): keine Wahl, ein Teil nach dem anderen. Reihenfolge `GORD` = Teile aus `VIEWS.rohr`, `.kond`, `.elek`. `guideSync()` (am Anfang von `render()`) wählt das aktuelle Teil und wechselt die Station automatisch. Falscher Anschluss → Fehler `g_wrong`. Lernmodus: nur der nächste Anschluss blinkt, Rest blass (`.dimp`); Prüfmodus: kein Hinweis.
+- Drei Teile, klar getrennt mit Farbe: Teil 1 Grundlagen Kältekreis (lila), Teil 2 Montage (blau), Teil 3 Inbetriebnahme (orange).
+- Teil 1 (`K0C`, `K0S`, `K0Q`, `render4()` in `#sc4`, Dock `#dK0`, Zustand `K0`): 4 Bauteil-Karten (Verdichter, Verflüssiger, Expansionsventil, Verdampfer) → Puzzle (Bauteil wählen, Platz antippen, falsch = Erklärung) → Kreislauf läuft, 4 Abschnitte antippen (Druck-, Flüssigkeits-, Einspritz-, Saugleitung) → Brücke zur Split-Klima → 5 Fragen. Erledigt wird in localStorage `mt-k0` gemerkt; auf der Startseite mit ↻ wiederholbar. Teil 2 startet erst danach.
+- „Was ist das?“-Knopf am aktuellen Teil in Teil 2 (Texte in `GL`, je Teil bzw. Kabelart).
+- Geführter Durchlauf Teil 2 (seit 13.12.2026): keine Wahl, ein Teil nach dem anderen. Reihenfolge `GORD` = Teile aus `VIEWS.rohr`, `.kond`, `.elek`. `guideSync()` (am Anfang von `render()`) wählt das aktuelle Teil und wechselt die Station automatisch. Falscher Anschluss → Fehler `g_wrong`. Lernmodus: nur der nächste Anschluss blinkt, Rest blass (`.dimp`); Prüfmodus: kein Hinweis.
 - Startseite: Anlagenbild, Stationsliste 1–4 mit Häkchen, ein grüner Knopf „Los geht’s“ / „Weiter: …“. Bereichsknöpfe und Bild-Badges entfernt.
 - Station unten: Fortschrittsbalken, „Schritt x von 15“, aktuelles Teil, Hinweis-Satz.
 - Stationen: Leitungen (Saug- und Flüssigkeitsleitung, Bördeln; eigene kompakte Ansicht `#sc3`, gezeichnet in `render3()`, Anschlusspunkte in `R3`), Kondensat und Pumpe, Elektrik (L, N, PE, S1, S2; erst Leitung wählen, dann Adern).
@@ -27,7 +30,7 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 - Menü: Sprache (DE, RU, DE+RU), Modus (Lernen mit Tipps, Prüfung ohne Tipps), Neustart, Rohrdimensionen, Kältekreis, Meldungen, Merkheft, Lernstand, Anleitung.
 - Lernfragen: rund 50 Fragen DE/RU, 3 bis 4 pro Durchgang, passend zum letzten Schritt. Falsch beantwortete kommen bevorzugt wieder. Nach jeder Antwort ein Merksatz.
 - Hilfe-Knopf „? Hilfe“: blinkt beim ersten Öffnen, nach zwei Fehlern hintereinander und nach 40 Sekunden ohne Aktion. Öffnet die Anleitung beim passenden Abschnitt.
-- Gespeichert im Browser (nur auf diesem Gerät): `mt-lang` (Sprache), `mt-lk` (Lernstand), `mt-help` (Anleitung gesehen).
+- Gespeichert im Browser (nur auf diesem Gerät): `mt-lang` (Sprache), `mt-lk` (Lernstand), `mt-help` (Anleitung gesehen), `mt-k0` (Teil 1 erledigt).
 
 ## Aktueller Stand (13.12.2026)
 - Handy-Layout kompakter (Kopf, Statusleiste, Tasten unten), Hinweistext auf der Startseite am Handy ausgeblendet. Artifact-Version `1797192828-f931`.
@@ -49,4 +52,5 @@ Lernspiel zur Einarbeitung neuer Monteure bei Klima24 (zuerst für einen Elektri
 - Die Anleitung steckt zusätzlich im Trainer (`const GUIDE`). Bei Änderungen beide Stellen von Hand angleichen.
 
 ## Offene Ideen
-- Keine offenen Wünsche festgehalten. Rückmeldung aus der Praxis steht noch aus.
+- Eingebaute Anleitung (`GUIDE`) und schriftliche Anleitung (Claude-Doc) beschreiben Teil 1 noch nicht und das Doc noch die freie Reihenfolge. Nachziehen.
+- Lernfragen aus Teil 1 sind nicht in der Lernkartei (`QB`/`LK`). Rückmeldung aus der Praxis steht noch aus.
